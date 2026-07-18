@@ -18,12 +18,7 @@
       "screenshots": [],
       "link": "https://medlens.live",
       "github": "",
-      "techStack": [
-        "React",
-        "Python",
-        "FastAPI",
-        "Supabase"
-      ],
+      "techStack": ["React", "Python", "FastAPI", "Supabase"],
       "year": 2025,
       "status": "Live",
       "role": "Full-Stack Developer",
@@ -114,12 +109,7 @@
       "screenshots": [],
       "link": "https://alsafeerexpo.com",
       "github": "",
-      "techStack": [
-        "Next.js",
-        "Supabase",
-        "Resend",
-        "Vercel"
-      ],
+      "techStack": ["Next.js", "Supabase", "Resend", "Vercel"],
       "year": 2026,
       "status": "Live",
       "role": "Solo Developer & Technical Consultant (Freelance)",
@@ -143,13 +133,7 @@
       "screenshots": [],
       "link": "https://shm-rho.vercel.app",
       "github": "",
-      "techStack": [
-        "TypeScript",
-        "React",
-        "Express",
-        "Tailwind",
-        "PostgreSQL"
-      ],
+      "techStack": ["TypeScript", "React", "Express", "Tailwind", "PostgreSQL"],
       "year": 2025,
       "status": "Live",
       "role": "Full-Stack Developer",
@@ -172,13 +156,7 @@
       "screenshots": [],
       "link": "#",
       "github": "https://github.com/byseif21/portfolio-website",
-      "techStack": [
-        "Vite",
-        "JavaScript",
-        "HTML5",
-        "CSS3",
-        "PostCSS"
-      ],
+      "techStack": ["Vite", "JavaScript", "HTML5", "CSS3", "PostCSS"],
       "year": 2025,
       "status": "Live",
       "role": "Solo Developer",
@@ -202,12 +180,7 @@
       "screenshots": [],
       "link": "https://byseif21.github.io/StylezaFD/",
       "github": "https://github.com/byseif21/DEPI-E-Commerce-.NET-project",
-      "techStack": [
-        "C#",
-        "ASP.NET Core MVC",
-        "Entity Framework Core",
-        "SQL Server"
-      ],
+      "techStack": ["C#", "ASP.NET Core MVC", "Entity Framework Core", "SQL Server"],
       "year": 2025,
       "status": "Live",
       "role": "Full-Stack Developer",
@@ -230,13 +203,7 @@
       "screenshots": [],
       "link": "https://monkeytype.com",
       "github": "https://github.com/search?q=repo%3Amonkeytypegame%2Fmonkeytype+byseif21&type=pullrequests",
-      "techStack": [
-        "TypeScript",
-        "Express",
-        "SCSS",
-        "Firebase",
-        "MongoDB"
-      ],
+      "techStack": ["TypeScript", "Express", "SCSS", "Firebase", "MongoDB"],
       "year": 2025,
       "status": "Open Source",
       "role": "Open Source Contributor",
@@ -261,13 +228,7 @@
       "screenshots": [],
       "link": "https://pr-ism21.vercel.app/",
       "github": "",
-      "techStack": [
-        "JavaScript (ESM)",
-        "Vite",
-        "Chart.js",
-        "GitHub Search API",
-        "CSS"
-      ],
+      "techStack": ["JavaScript (ESM)", "Vite", "Chart.js", "GitHub Search API", "CSS"],
       "year": 2026,
       "status": "Live",
       "role": "Solo Developer",
@@ -292,14 +253,7 @@
       "screenshots": [],
       "link": "https://gencv21.netlify.app/",
       "github": "https://github.com/byseif21/GenCV",
-      "techStack": [
-        "JavaScript (ESM)",
-        "HTML5",
-        "CSS3",
-        "Netlify Functions",
-        "jsPDF",
-        "pdf.js"
-      ],
+      "techStack": ["JavaScript (ESM)", "HTML5", "CSS3", "Netlify Functions", "jsPDF", "pdf.js"],
       "year": 2026,
       "status": "Live",
       "role": "Solo Developer",
@@ -325,13 +279,7 @@
       "screenshots": [],
       "link": "https://byseif21.github.io/FPS-medical-game/",
       "github": "https://github.com/byseif21/FPS-medical-game",
-      "techStack": [
-        "JavaScript",
-        "Three.js",
-        "HTML5",
-        "CSS3",
-        "Electron"
-      ],
+      "techStack": ["JavaScript", "Three.js", "HTML5", "CSS3", "Electron"],
       "year": 2025,
       "status": "Live",
       "role": "Solo Developer",
@@ -355,11 +303,7 @@
       "screenshots": [],
       "link": "",
       "github": "",
-      "techStack": [
-        "HTML5",
-        "CSS3",
-        "JavaScript (ES6)"
-      ],
+      "techStack": ["HTML5", "CSS3", "JavaScript (ES6)"],
       "year": 2023,
       "status": "Archived",
       "role": "Frontend Developer",
@@ -415,13 +359,7 @@
       "screenshots": [],
       "link": "javascript:void(0);",
       "github": "https://github.com/byseif21/eRmovie",
-      "techStack": [
-        "C#",
-        "ASP.NET MVC",
-        "Bootstrap",
-        "Entity Framework",
-        "SQL Server"
-      ],
+      "techStack": ["C#", "ASP.NET MVC", "Bootstrap", "Entity Framework", "SQL Server"],
       "year": 2023,
       "status": "Private",
       "role": "Full-Stack Developer",
