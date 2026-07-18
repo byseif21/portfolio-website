@@ -1244,14 +1244,28 @@ html.modal-open {
   .project-card {
     max-width: 100%;
     min-width: unset;
-    width: 85%;
+    width: 100%;
+    margin-left: 0;
     max-height: fit-content;
   }
 
   .certificate-card {
     max-width: 100%;
     min-width: unset;
-    width: 90%;
+    width: 100%;
+  }
+
+  .certificates-grid {
+    margin: 10px 0;
+  }
+
+  .load-more-btn {
+    margin-left: 0;
+  }
+
+  .project-card:hover,
+  .certificate-card:hover {
+    transform: translateY(-4px);
   }
 
   .project-card h3 {

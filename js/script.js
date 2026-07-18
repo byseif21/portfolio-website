@@ -466,8 +466,9 @@ function switchTab(newTabIndex) {
 
   // Higher index = going right → current exits left, new enters from right
   const goingRight = newTabIndex > currentTabIndex;
-  const exitX = goingRight ? '-100%' : '100%';
-  const enterX = goingRight ? '100%' : '-100%';
+  const GAP = 24; // gutter between panels so full-width cards don't touch mid-slide
+  const exitX = goingRight ? `calc(-100% - ${GAP}px)` : `calc(100% + ${GAP}px)`;
+  const enterX = goingRight ? `calc(100% + ${GAP}px)` : `calc(-100% - ${GAP}px)`;
   const DURATION = 380;
   const transition = `transform ${DURATION}ms cubic-bezier(0.4, 0, 0.2, 1)`;
 
