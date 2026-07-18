@@ -192,7 +192,7 @@ html {
   transition: opacity 0.6s ease;
 }
 
-#welcome-screen h1 {
+#welcome-screen .welcome-title {
   margin: 15px;
   font-size: 4rem;
   font-weight: bold;
@@ -202,7 +202,7 @@ html {
   color: #bfcee2;
 }
 
-#welcome-screen h2 {
+#welcome-screen .welcome-subtitle {
   margin: 5px;
   font-size: 4rem;
   font-weight: bold;
@@ -223,11 +223,11 @@ html {
 }
 
 @media screen and (max-width: 768px) {
-  #welcome-screen h1 {
+  #welcome-screen .welcome-title {
     font-size: 2.5rem;
   }
 
-  #welcome-screen h2 {
+  #welcome-screen .welcome-subtitle {
     font-size: 2.5rem;
   }
 
