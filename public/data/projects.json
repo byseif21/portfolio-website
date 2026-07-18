@@ -18,13 +18,114 @@
       "screenshots": [],
       "link": "https://medlens.live",
       "github": "",
-      "techStack": ["React", "Python", "FastAPI", "Supabase"],
+      "techStack": [
+        "React",
+        "Python",
+        "FastAPI",
+        "Supabase"
+      ],
       "year": 2025,
       "status": "Live",
       "role": "Full-Stack Developer",
       "type": "AI / Healthcare System",
       "duration": "~9 months",
       "team": "Team of 3"
+    },
+    {
+      "id": 12,
+      "title": "KEDO Store - Headless E-Commerce with 3D/AR",
+      "description": "A headless online store with on-phone 3D/AR product previews and inventory tracked down to each component (BOM).",
+      "longDescription": "KEDO Store is a headless online store built on Medusa v2, with a Next.js and TypeScript storefront. Everything runs on our own server, including the PostgreSQL database.\n\nOne of its main features is a 3D product viewer built with React-Three-Fiber and model-viewer. Shoppers can rotate a product and preview it in their own space using AR, straight from their phone.\n\nThe homepage, navigation, collections and media are all editable from the admin, so the team can run the store day to day without touching code. It also handles product variants with colour swatches and add-ons, tracks stock down to each component (BOM), and works fully in Arabic and English with proper right-to-left layout.\n\nCart, checkout and customer accounts support cash on delivery, and the whole store is deployed on our server with CI.",
+      "features": [
+        "3D product viewer with AR that works across phones",
+        "Store content editable from the admin (homepage, nav, collections, media)",
+        "Product variants with colour swatches and add-ons",
+        "Stock tracked down to each component (BOM)",
+        "Arabic and English with full right-to-left layout",
+        "Cart, checkout and accounts with cash on delivery",
+        "Runs on a dedicated server with CI"
+      ],
+      "image": "img/projects/kedo.webp",
+      "video": "img/projects/kedo.mp4",
+      "screenshots": [],
+      "link": "https://kedo-store.com",
+      "github": "",
+      "techStack": [
+        "Medusa",
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL",
+        "React Three Fiber",
+        "Cloudinary"
+      ],
+      "year": 2026,
+      "status": "Live",
+      "role": "Solo Full-Stack Developer (Freelance)",
+      "type": "E-Commerce Platform",
+      "duration": "~2 months",
+      "team": "Solo"
+    },
+    {
+      "id": 13,
+      "title": "Taqreerk - AI Arabic Report Generator (SaaS)",
+      "description": "An AI subscription service that turns a prompt into a ready-to-download Arabic PDF report, with paid tiers and ZATCA-compliant invoicing.",
+      "longDescription": "Taqreerk is a subscription service that generates Arabic PDF reports from a prompt. Someone describes what they need, and it produces a finished report with correct right-to-left Arabic layout, ready to download.\n\nIt is built as a full product: subscription tiers with online payments, ZATCA-compliant (Phase 1) invoicing, user accounts, and email notifications.\n\nThe app is self-hosted and runs on its own managed server.",
+      "features": [
+        "Turns a prompt into a right-to-left Arabic PDF report",
+        "Subscription tiers with online payments",
+        "ZATCA-compliant (Phase 1) invoicing",
+        "User accounts and email notifications",
+        "Self-hosted on a managed server"
+      ],
+      "image": "img/projects/taqreerk.webp",
+      "video": "",
+      "screenshots": [],
+      "link": "https://taqreerk.com",
+      "github": "",
+      "techStack": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Node.js",
+        "Express",
+        "PostgreSQL",
+        "Puppeteer"
+      ],
+      "year": 2026,
+      "status": "Live",
+      "role": "Solo Full-Stack Developer (Freelance)",
+      "type": "AI / SaaS Platform",
+      "duration": "~1 month",
+      "team": "Solo"
+    },
+    {
+      "id": 14,
+      "title": "Alsafeer Expo - Bilingual Web App & Email Marketing",
+      "description": "A bilingual company web app with fully editable content from an admin page, plus email and marketing setup for an expo business.",
+      "longDescription": "Alsafeer Expo is a bilingual Arabic and English web app for an expo company, built with Next.js and Supabase and hosted on Vercel. Its content is fully editable from an admin page, so the team can update the site themselves without touching code.\n\nThe work also went past the app itself and covered the company email and marketing infrastructure as part of the setup.\n\nEverything was handed over with documentation covering the whole stack, so the team could keep running it on their own.",
+      "features": [
+        "Bilingual Arabic and English web app",
+        "Fully editable content from an admin page",
+        "Email and marketing infrastructure setup",
+        "Handover documentation covering the whole stack"
+      ],
+      "image": "img/projects/alsafeer.webp",
+      "video": "",
+      "screenshots": [],
+      "link": "https://alsafeerexpo.com",
+      "github": "",
+      "techStack": [
+        "Next.js",
+        "Supabase",
+        "Resend",
+        "Vercel"
+      ],
+      "year": 2026,
+      "status": "Live",
+      "role": "Solo Developer & Technical Consultant (Freelance)",
+      "type": "Web App / Consulting",
+      "duration": "~2 weeks",
+      "team": "Solo"
     },
     {
       "id": 7,
@@ -42,7 +143,13 @@
       "screenshots": [],
       "link": "https://shm-rho.vercel.app",
       "github": "",
-      "techStack": ["TypeScript", "React", "Express", "Tailwind", "PostgreSQL"],
+      "techStack": [
+        "TypeScript",
+        "React",
+        "Express",
+        "Tailwind",
+        "PostgreSQL"
+      ],
       "year": 2025,
       "status": "Live",
       "role": "Full-Stack Developer",
@@ -65,7 +172,13 @@
       "screenshots": [],
       "link": "#",
       "github": "https://github.com/byseif21/portfolio-website",
-      "techStack": ["Vite", "JavaScript", "HTML5", "CSS3", "PostCSS"],
+      "techStack": [
+        "Vite",
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "PostCSS"
+      ],
       "year": 2025,
       "status": "Live",
       "role": "Solo Developer",
@@ -89,7 +202,12 @@
       "screenshots": [],
       "link": "https://byseif21.github.io/StylezaFD/",
       "github": "https://github.com/byseif21/DEPI-E-Commerce-.NET-project",
-      "techStack": ["C#", "ASP.NET Core MVC", "Entity Framework Core", "SQL Server"],
+      "techStack": [
+        "C#",
+        "ASP.NET Core MVC",
+        "Entity Framework Core",
+        "SQL Server"
+      ],
       "year": 2025,
       "status": "Live",
       "role": "Full-Stack Developer",
@@ -112,7 +230,13 @@
       "screenshots": [],
       "link": "https://monkeytype.com",
       "github": "https://github.com/search?q=repo%3Amonkeytypegame%2Fmonkeytype+byseif21&type=pullrequests",
-      "techStack": ["TypeScript", "Express", "SCSS", "Firebase", "MongoDB"],
+      "techStack": [
+        "TypeScript",
+        "Express",
+        "SCSS",
+        "Firebase",
+        "MongoDB"
+      ],
       "year": 2025,
       "status": "Open Source",
       "role": "Open Source Contributor",
@@ -122,7 +246,7 @@
     },
     {
       "id": 9,
-      "title": "PRism — GitHub Contribution Dashboard",
+      "title": "PRism - GitHub Contribution Dashboard",
       "description": "A single-page dashboard that analyses a contributor's pull request history in any GitHub repository — categorising PRs by type, tracking merge ratios, and visualising contribution velocity.",
       "longDescription": "PRism inspects a contributor's pull request history in any GitHub repository through the Search API. Each PR is classified by conventional-commit type (fix, feat, refactor, chore, etc.) using title pattern matching, and the dashboard reports merged / closed / open ratios alongside time-series velocity. A compare mode benchmarks two users in the same repository side-by-side, and an optional Personal Access Token unlocks the higher authenticated rate limit for analysing large repositories. Results are cached client-side so re-scans of the same repo are instant.",
       "features": [
@@ -137,7 +261,13 @@
       "screenshots": [],
       "link": "https://pr-ism21.vercel.app/",
       "github": "",
-      "techStack": ["JavaScript (ESM)", "Vite", "Chart.js", "GitHub Search API", "CSS"],
+      "techStack": [
+        "JavaScript (ESM)",
+        "Vite",
+        "Chart.js",
+        "GitHub Search API",
+        "CSS"
+      ],
       "year": 2026,
       "status": "Live",
       "role": "Solo Developer",
@@ -147,7 +277,7 @@
     },
     {
       "id": 10,
-      "title": "GenCV — AI-Assisted CV Builder",
+      "title": "GenCV - AI-Assisted CV Builder",
       "description": "A browser-based CV builder with an AI editing assistant, real-time ATS scoring, and import flows that extract content from existing PDFs or pasted text.",
       "longDescription": "GenCV is a web application for creating and maintaining CVs entirely in the browser. It pairs a template engine with an AI chat assistant for content suggestions and an AI-powered import flow that extracts and unifies data from an uploaded PDF or pasted plain text. A real-time ATS compatibility scorer surfaces structural and keyword issues as the document is edited. Users can switch between multiple template layouts with live preview and export the final document client-side using jsPDF. AI calls are proxied through Netlify Functions to keep API keys off the client.",
       "features": [
@@ -162,7 +292,14 @@
       "screenshots": [],
       "link": "https://gencv21.netlify.app/",
       "github": "https://github.com/byseif21/GenCV",
-      "techStack": ["JavaScript (ESM)", "HTML5", "CSS3", "Netlify Functions", "jsPDF", "pdf.js"],
+      "techStack": [
+        "JavaScript (ESM)",
+        "HTML5",
+        "CSS3",
+        "Netlify Functions",
+        "jsPDF",
+        "pdf.js"
+      ],
       "year": 2026,
       "status": "Live",
       "role": "Solo Developer",
@@ -172,7 +309,7 @@
     },
     {
       "id": 11,
-      "title": "onTarget — Medical 3D Targeting Game",
+      "title": "onTarget - Medical 3D Targeting Game",
       "description": "A 3D first-person targeting game built around a medical training premise — treat diseased cells and spare healthy tissue. Runs in the browser and as a packaged desktop app via Electron.",
       "longDescription": "onTarget is a 3D first-person game with a medical training premise: the player administers targeted treatment to diseased cells (red) while avoiding healthy ones (green). It is rendered with Three.js and split into two timed phases — a scattered-distribution warm-up followed by a precision-targeting round — with separate per-phase and combined scoring. The HUD reports the active phase, a 30-second timer, and live score, and a local top-scores screen persists results across sessions. The same build is wrapped with Electron and shipped as a desktop application alongside the web demo.",
       "features": [
@@ -188,7 +325,13 @@
       "screenshots": [],
       "link": "https://byseif21.github.io/FPS-medical-game/",
       "github": "https://github.com/byseif21/FPS-medical-game",
-      "techStack": ["JavaScript", "Three.js", "HTML5", "CSS3", "Electron"],
+      "techStack": [
+        "JavaScript",
+        "Three.js",
+        "HTML5",
+        "CSS3",
+        "Electron"
+      ],
       "year": 2025,
       "status": "Live",
       "role": "Solo Developer",
@@ -212,7 +355,11 @@
       "screenshots": [],
       "link": "",
       "github": "",
-      "techStack": ["HTML5", "CSS3", "JavaScript (ES6)"],
+      "techStack": [
+        "HTML5",
+        "CSS3",
+        "JavaScript (ES6)"
+      ],
       "year": 2023,
       "status": "Archived",
       "role": "Frontend Developer",
@@ -268,7 +415,13 @@
       "screenshots": [],
       "link": "javascript:void(0);",
       "github": "https://github.com/byseif21/eRmovie",
-      "techStack": ["C#", "ASP.NET MVC", "Bootstrap", "Entity Framework", "SQL Server"],
+      "techStack": [
+        "C#",
+        "ASP.NET MVC",
+        "Bootstrap",
+        "Entity Framework",
+        "SQL Server"
+      ],
       "year": 2023,
       "status": "Private",
       "role": "Full-Stack Developer",

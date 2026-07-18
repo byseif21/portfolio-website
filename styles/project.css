@@ -229,6 +229,14 @@
   margin: 0;
 }
 
+.project-description p {
+  margin: 0 0 1.1em;
+}
+
+.project-description p:last-child {
+  margin-bottom: 0;
+}
+
 /* Features list */
 .project-features {
   list-style: none;

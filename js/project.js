@@ -142,9 +142,19 @@ function renderProject(project) {
     .map((t) => `<span>${t}</span>`)
     .join('');
 
-  // Description: prefer longDescription
-  document.getElementById('project-description').textContent =
-    project.longDescription || project.description || '';
+  // Description: prefer longDescription, render each paragraph separately
+  const descEl = document.getElementById('project-description');
+  descEl.innerHTML = '';
+  const descText = project.longDescription || project.description || '';
+  descText
+    .split(/\n\s*\n/)
+    .map((para) => para.trim())
+    .filter(Boolean)
+    .forEach((para) => {
+      const p = document.createElement('p');
+      p.textContent = para;
+      descEl.appendChild(p);
+    });
 
   // Features
   if (project.features && project.features.length) {
