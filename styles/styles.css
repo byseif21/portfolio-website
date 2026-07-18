@@ -1551,8 +1551,12 @@ footer p {
     min-width: fit-content;
   }
 
+  .project-card .card-media {
+    height: auto;
+  }
+
   .project-card img {
-    height: unset;
+    height: auto;
   }
 }
 
