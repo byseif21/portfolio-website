@@ -68,8 +68,55 @@ function statusBadge(status) {
   return `<span class="badge ${s.cls}"><i class="fas ${s.icon}"></i> ${s.label}</span>`;
 }
 
+function setMeta(selector, attr, value) {
+  const el = document.head.querySelector(selector);
+  if (el && value) el.setAttribute(attr, value);
+}
+
+function updateSeo(project) {
+  const url = `https://seifsoliman.me/project?id=${project.id}`;
+  const title = `${project.title} — Seif Soliman`;
+  const desc = (project.description || project.longDescription || '').slice(0, 300);
+  const image = /^https?:\/\//.test(project.image || '')
+    ? project.image
+    : `https://seifsoliman.me/${assetUrl(project.image)}`;
+
+  document.title = title;
+  setMeta('meta[name="description"]', 'content', desc);
+  setMeta('link[rel="canonical"]', 'href', url);
+  setMeta('meta[property="og:title"]', 'content', title);
+  setMeta('meta[property="og:description"]', 'content', desc);
+  setMeta('meta[property="og:image"]', 'content', image);
+  setMeta('meta[name="twitter:image"]', 'content', image);
+  // add og:url if missing
+  let ogUrl = document.head.querySelector('meta[property="og:url"]');
+  if (!ogUrl) {
+    ogUrl = document.createElement('meta');
+    ogUrl.setAttribute('property', 'og:url');
+    document.head.appendChild(ogUrl);
+  }
+  ogUrl.setAttribute('content', url);
+
+  // Per-project structured data
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: project.title,
+    description: desc,
+    url,
+    image,
+    dateCreated: project.year ? String(project.year) : undefined,
+    keywords: (project.techStack || []).join(', '),
+    author: { '@type': 'Person', name: 'Seif Soliman Mohammed', url: 'https://seifsoliman.me/' },
+  };
+  const script = document.createElement('script');
+  script.type = 'application/ld+json';
+  script.textContent = JSON.stringify(ld);
+  document.head.appendChild(script);
+}
+
 function renderProject(project) {
-  document.title = `${project.title} — Seif Soliman Mohammed`;
+  updateSeo(project);
 
   // Hero
   const img = document.getElementById('project-img');

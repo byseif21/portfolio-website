@@ -56,7 +56,7 @@ function assetUrl(path) {
   }
 
   // First visit: run typing effect on the welcome screen
-  const words2 = ['www.seifsoliman.com'];
+  const words2 = ['www.seifsoliman.me'];
   const dynamicText2 = document.querySelector('.myweblink');
   let wordIndex2 = 0,
     charIndex2 = 0,

@@ -1,0 +1,17 @@
+{
+  "name": "Seif Soliman — Full Stack Developer",
+  "short_name": "Seif Soliman",
+  "description": "Portfolio of Seif Soliman (byseif21), Full-Stack Developer & Software Engineer.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#030014",
+  "theme_color": "#030014",
+  "icons": [
+    {
+      "src": "/img/Seif1.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
