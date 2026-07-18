@@ -1,31 +1,6 @@
-function assetUrl(path) {
-  if (!path) return '';
-  if (/^(https?:)?\//.test(path)) return path;
-  return String(path).replace(/^\/+/, '');
-}
+import { assetUrl, initSiteHeader, initPageTransitions } from './common.js';
 
-(function setupPageTransitions() {
-  document.body.classList.remove('page-leaving');
-  document.body.classList.add('page-loaded');
-
-  function attachTransition(el) {
-    const href = el.getAttribute('href');
-    if (!href || href.startsWith('#') || href.startsWith('javascript:') || el.target === '_blank')
-      return;
-    el.addEventListener('click', (e) => {
-      const url = new URL(href, window.location.href);
-      if (url.origin !== window.location.origin) return;
-      e.preventDefault();
-      document.body.classList.add('page-leaving');
-      setTimeout(() => {
-        window.location.href = url.href;
-      }, 250);
-    });
-  }
-
-  document.querySelectorAll('a[href]').forEach(attachTransition);
-  window._attachTransition = attachTransition;
-})();
+window._attachTransition = initPageTransitions();
 
 async function loadProject() {
   const id = Number(new URLSearchParams(window.location.search).get('id'));
@@ -282,13 +257,6 @@ function showNotFound() {
   });
 }
 
-export function initSiteHeader() {
-  const header = document.querySelector('.site-header');
-  if (!header) return;
-  const update = () => header.classList.toggle('scrolled', window.scrollY > 0);
-  window.addEventListener('scroll', update, { passive: true });
-  update();
-}
 initSiteHeader();
 
 loadProject();

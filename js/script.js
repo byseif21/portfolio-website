@@ -1,3 +1,5 @@
+import { assetUrl, initPageTransitions } from './common.js';
+
 document.addEventListener('DOMContentLoaded', () => {
   const blobs = document.querySelectorAll('.blob');
   let currentScroll = 0;
@@ -14,12 +16,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   window.addEventListener('scroll', handleScroll);
 });
-
-function assetUrl(path) {
-  if (!path) return '';
-  if (/^(https?:)?\//.test(path)) return path;
-  return String(path).replace(/^\/+/, '');
-}
 
 // Welcome screen — single source of truth for first vs. return visits
 (function manageWelcomeScreen() {
@@ -449,7 +445,6 @@ window.addEventListener('click', (event) => {
 });
 
 const tabButtons = document.querySelectorAll('.tab-btn');
-const tabContents = document.querySelectorAll('.tab-content');
 const tabContainerEl = document.querySelector('.tab-container');
 let currentTabIndex = Array.from(tabButtons).findIndex((btn) => btn.classList.contains('active'));
 if (currentTabIndex < 0) currentTabIndex = 0;
@@ -544,32 +539,7 @@ if (tabButtons.length) {
   updateNavbarBg();
 
   // Smooth page transitions on cross-page navigation
-  (function setupPageTransitions() {
-    document.body.classList.remove('page-leaving');
-    document.body.classList.add('page-loaded');
-
-    document.querySelectorAll('a[href]').forEach((link) => {
-      const href = link.getAttribute('href');
-      if (!href || href.startsWith('#') || href.startsWith('javascript:')) return;
-      link.addEventListener('click', (e) => {
-        if (link.target === '_blank') return;
-        const url = new URL(href, window.location.href);
-        if (url.origin !== window.location.origin) return;
-        e.preventDefault();
-        const originalHref = window.location.href;
-        document.body.classList.add('page-leaving');
-        setTimeout(() => {
-          window.location.href = url.href;
-        }, 250);
-        // Fallback: restore state if navigation fails
-        setTimeout(() => {
-          if (window.location.href === originalHref) {
-            document.body.classList.remove('page-leaving');
-          }
-        }, 3000);
-      });
-    });
-  })();
+  initPageTransitions();
 }
 
 // Contact form
