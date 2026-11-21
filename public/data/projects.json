@@ -61,6 +61,52 @@
       "team": "Solo"
     },
     {
+      "id": 15,
+      "title": "Istaqdim - Domestic Worker Recruitment Marketplace",
+      "description": "An app and website where families in Jordan find domestic workers from licensed recruitment offices and contact the office directly.",
+      "longDescription": "Istaqdim is a marketplace for domestic worker recruitment in Jordan. Families browse workers from licensed recruitment offices and contact the office on WhatsApp or by phone. It is free for families and does not need an account. Offices pay a monthly subscription to list their workers.\n\nI built the whole thing on my own. That includes the iOS and Android app with Expo, the website with Next.js, and the dashboards. Offices manage their workers, CVs, photos, videos and subscription from their own dashboard. Labour supply companies and travel agencies have their own dashboards too, and the client manages everything from an admin panel. It all runs on one Fastify API with PostgreSQL.\n\nMany CVs include the worker's passport on the first page, so uploaded CVs go through an AI step that hides the passport pages and writes a first draft of the worker's bio. Card payments go through the bank's payment gateway, and a subscription is only activated after the server confirms the payment with the bank. Offices can also pay by bank transfer or CliQ and upload a receipt for the admin to review.\n\nThe app and website support Arabic and English with right-to-left layout, the website is server-rendered for SEO, and the app has push notifications and over-the-air updates. Work started in July 2026, and the app was published on both stores in November 2026.",
+      "features": [
+        "iOS and Android app, and the website",
+        "Office dashboard for workers, CVs, photos, videos, stats and subscription",
+        "Admin panel for approvals, plans, payments and push notifications",
+        "AI step that hides passport pages in CVs before publishing",
+        "Card payments through the bank's gateway, verified with the bank",
+        "Bank transfer and CliQ payments with receipt upload and admin review",
+        "Arabic and English with right-to-left layout",
+        "Push notifications and over-the-air app updates",
+        "Server-rendered pages, sitemap and a blog for SEO"
+      ],
+      "image": "img/projects/istaqdim.webp",
+      "video": "img/projects/istaqdim.mp4",
+      "screenshots": [
+        "img/projects/istaqdim-web-home-en.webp",
+        "img/projects/istaqdim-web-workers.webp",
+        "img/projects/istaqdim-web-offices.webp",
+        "img/projects/istaqdim-web-blog.webp",
+        "img/projects/istaqdim-mobile.webp",
+        "img/projects/istaqdim-appstore.webp",
+        "img/projects/istaqdim-googleplay.webp"
+      ],
+      "link": "https://istaqdim.com",
+      "github": "",
+      "techStack": [
+        "Expo / React Native",
+        "Next.js",
+        "TypeScript",
+        "Fastify",
+        "PostgreSQL",
+        "Drizzle",
+        "Cloudflare R2",
+        "Tailwind"
+      ],
+      "year": 2026,
+      "status": "Live",
+      "role": "Solo Full-Stack & Mobile Developer (Freelance)",
+      "type": "Marketplace Platform (Web, iOS, Android)",
+      "duration": "~4 months",
+      "team": "Solo"
+    },
+    {
       "id": 13,
       "title": "Taqreerk - AI Arabic Report Generator (SaaS)",
       "description": "An AI subscription service that turns a prompt into a ready-to-download Arabic PDF report, with paid tiers and ZATCA-compliant invoicing.",
