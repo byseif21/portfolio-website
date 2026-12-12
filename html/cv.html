@@ -11,7 +11,7 @@
     />
     <meta name="author" content="Seif Soliman Mohammed" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="theme-color" content="#030014" />
+    <meta name="theme-color" content="#e3e1dc" />
     <link rel="canonical" href="https://seifsoliman.me/cv" />
 
     <meta property="og:type" content="profile" />
@@ -29,114 +29,90 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://seifsoliman.me/img/seif-soliman.jpg" />
 
-    <link rel="stylesheet" href="/styles/styles.css" />
-    <link rel="stylesheet" href="/styles/cv.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap"
       rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
     />
+    <link rel="stylesheet" href="/styles/home.css" />
+    <link rel="stylesheet" href="/styles/cv.css" />
     <link rel="icon" href="/img/favicon.ico" type="image/x-icon" />
     <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon" />
     <link rel="apple-touch-icon" href="/img/seif-soliman.jpg" />
     <link rel="manifest" href="/site.webmanifest" />
+    <script>
+      try {
+        document.documentElement.classList.add('js');
+        var t = localStorage.getItem('theme');
+        if (t) document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
   </head>
   <body>
-    <!-- Background Blobs -->
-    <div class="blob-container">
-      <div class="blob blob1"></div>
-      <div class="blob blob2"></div>
-      <div class="blob blob3"></div>
-      <div class="blob blob4"></div>
-    </div>
+    <a class="skip" href="#cv">Skip to content</a>
+    <div class="progress" id="progress" aria-hidden="true"></div>
 
-    <!-- Grid Overlay -->
-    <div class="grid-overlay"></div>
-
-    <header class="site-header">
-      <div class="container">
-        <a class="logo" href="/">21</a>
-        <nav class="cv-nav">
-          <a href="/#contact" class="nav-link">Contact</a>
-          <a href="/" class="nav-link">Back to Portfolio</a>
-        </nav>
-      </div>
+    <header class="bar" id="top">
+      <a class="mark" href="/">Seif Soliman</a>
+      <nav aria-label="Primary">
+        <a href="/#work">Work</a>
+        <a href="/#stack">Stack</a>
+        <a href="/#about">About</a>
+        <a href="/#experience">Experience</a>
+        <a href="/#certificates">Certificates</a>
+        <a href="/cv" aria-current="page">CV</a>
+        <button class="theme" id="theme" type="button" aria-label="Switch to dark theme">
+          <span aria-hidden="true"></span>
+        </button>
+        <a class="pill" href="/#contact">Contact</a>
+      </nav>
     </header>
 
-    <!-- For a loading screen -->
-    <div class="loading-screen">
-      <div class="glow-effect"></div>
-      <div class="loader-container">
-        <div class="spinner"></div>
-        <div class="loading-text-container">
-          <div class="text-glow"></div>
-          <span class="loading-text">Loading...</span>
-        </div>
-      </div>
-    </div>
-
-    <main class="cv-main">
-      <section class="hero container">
-        <div class="hero-content">
-          <h1>Curriculum Vitae</h1>
-          <p class="tagline">
-            Full Stack Developer — Building robust, scalable, and delightful digital products.
-          </p>
-          <div class="meta">
-            <span><i class="fa-solid fa-location-dot"></i> Alexandria, Egypt</span>
-            <span><i class="fa-solid fa-envelope"></i> byseif21@gmail.com</span>
-            <span><i class="fa-brands fa-github"></i> github.com/byseif21</span>
-          </div>
+    <main class="wrap" id="cv">
+      <header class="cv-head">
+        <h1>Curriculum Vitae</h1>
+        <p class="cv-sub" id="tagline">
+          Full Stack Developer. Building robust, scalable, and delightful digital products.
+        </p>
+        <p class="cv-links">
           <a
-            class="btn primary"
+            class="pill"
             href="https://drive.google.com/file/d/1YEh2i_sf_qytVzCmkX-4lGp1e9acKUiT/view?usp=drive_link"
             target="_blank"
             rel="noopener"
-            >Download CV</a
+            >Download the PDF</a
           >
+        </p>
+      </header>
+
+      <dl class="cv-facts">
+        <div>
+          <dt>Based in</dt>
+          <dd>Alexandria, Egypt</dd>
         </div>
-      </section>
+        <div>
+          <dt>Email</dt>
+          <dd><a id="email" href="mailto:byseif21@gmail.com">byseif21@gmail.com</a></dd>
+        </div>
+        <div>
+          <dt>GitHub</dt>
+          <dd><a href="https://github.com/byseif21" rel="me noopener">github.com/byseif21</a></dd>
+        </div>
+      </dl>
 
-      <!-- Timeline Map Section -->
-      <section class="map container">
-        <div class="map-line" aria-hidden="true"></div>
-
-        <!-- Template for timeline node -->
-        <template id="timeline-node-template">
-          <div class="node">
-            <div class="pin"></div>
-            <div class="card">
-              <span class="eyebrow"></span>
-              <h3></h3>
-              <p class="location"></p>
-              <ul class="chips"></ul>
-              <div class="details"></div>
-            </div>
-          </div>
-        </template>
-      </section>
-
-      <section class="cta container">
-        <h2>Want the PDF version?</h2>
-        <p>You can download the latest PDF of my CV here.</p>
-        <a
-          class="btn primary"
-          href="https://drive.google.com/file/d/1YEh2i_sf_qytVzCmkX-4lGp1e9acKUiT/view?usp=drive_link"
-          target="_blank"
-          rel="noopener"
-          >Download CV</a
-        >
+      <section class="cv-xp" aria-labelledby="xp-title">
+        <h2 id="xp-title">Experience</h2>
+        <div id="jobs"></div>
       </section>
     </main>
 
-    <footer class="cv-footer">
-      <div class="container">
-        <p>&copy; 2026 Seif Soliman Mohammed</p>
-        <div class="social-links">
-          <a href="https://www.linkedin.com/in/-seif-soliman/"><i class="fab fa-linkedin"></i></a>
-          <a href="https://github.com/byseif21"><i class="fab fa-github"></i></a>
-          <a href="https://www.instagram.com/byseif21/"><i class="fab fa-instagram"></i></a>
-        </div>
-      </div>
+    <footer class="foot wrap">
+      <p>&copy; 2026 Seif Soliman Mohammed. All rights reserved.</p>
+      <nav aria-label="Social" id="socials">
+        <a href="https://github.com/byseif21" rel="me noopener">GitHub</a>
+        <a href="#top">Back to top</a>
+      </nav>
     </footer>
 
     <script type="module" src="/js/cv.js"></script>
