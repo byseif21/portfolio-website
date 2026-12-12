@@ -24,7 +24,9 @@
       "role": "Full-Stack Developer",
       "type": "AI / Healthcare System",
       "duration": "~9 months",
-      "team": "Team of 3"
+      "team": "Team of 3",
+      "start": "2025-11",
+      "end": "2026-08"
     },
     {
       "id": 12,
@@ -137,7 +139,9 @@
       "role": "Solo Full-Stack Developer (Freelance)",
       "type": "AI / SaaS Platform",
       "duration": "~1 month",
-      "team": "Solo"
+      "team": "Solo",
+      "start": "2026-04",
+      "end": "2026-05"
     },
     {
       "id": 14,
@@ -208,7 +212,9 @@
       "role": "Solo Developer",
       "type": "Personal Portfolio",
       "duration": "Ongoing",
-      "team": "Solo"
+      "team": "Solo",
+      "start": "2025-02",
+      "end": "present"
     },
     {
       "id": 5,
@@ -232,7 +238,10 @@
       "role": "Full-Stack Developer",
       "type": "E-Commerce Platform",
       "duration": "~12 months",
-      "team": "Team of 5"
+      "team": "Team of 5",
+      "start": "2025-03",
+      "end": "2026-03",
+      "employer": "Digital Egypt Pioneers Initiative (DEPI)"
     },
     {
       "id": 4,
@@ -255,7 +264,9 @@
       "role": "Open Source Contributor",
       "type": "Open Source Contribution",
       "duration": "Ongoing",
-      "team": "Global Community"
+      "team": "Global Community",
+      "start": "2025-03",
+      "end": "2026-04"
     },
     {
       "id": 9,
@@ -280,7 +291,9 @@
       "role": "Solo Developer",
       "type": "Developer Tool",
       "duration": "~1 month",
-      "team": "Solo"
+      "team": "Solo",
+      "start": "2026-04",
+      "end": "2026-04"
     },
     {
       "id": 10,
@@ -305,7 +318,9 @@
       "role": "Solo Developer",
       "type": "Web Application",
       "duration": "~3 months",
-      "team": "Solo"
+      "team": "Solo",
+      "start": "2026-03",
+      "end": "2026-05"
     },
     {
       "id": 11,
@@ -331,7 +346,9 @@
       "role": "Solo Developer",
       "type": "3D Web Game",
       "duration": "~2 months",
-      "team": "Solo"
+      "team": "Solo",
+      "start": "2025-04",
+      "end": "2025-04"
     },
     {
       "id": 3,
