@@ -1,5 +1,6 @@
 import { $, esc, isWide, MONTHS, monthsOf, nowT, parsePeriod, reduce, short } from './util.js';
 import { state } from './state.js';
+import { toYear } from '../shared/dates.js';
 
 // career map: projects as bars (or dots when only the year is known) over a time axis,
 // with the roles underneath. the quiet early years are squeezed so recent work has room.
@@ -23,19 +24,14 @@ export function renderCareer(roles) {
   const dated = [];
   const undated = new Map();
   state.projects.forEach((p) => {
-    const m = String(p.start || '').match(/^(\d{4})-(\d{1,2})/);
-    if (!m) return undated.set(p.year, [...(undated.get(p.year) || []), p]);
-    const a = +m[1] + (+m[2] - 1) / 12;
+    const a = toYear(p.start);
+    if (a === null) return undated.set(p.year, [...(undated.get(p.year) || []), p]);
     const e = String(p.end || '')
       .trim()
       .toLowerCase();
-    const em = e.match(/^(\d{4})-(\d{1,2})/);
-    const b = em
-      ? +em[1] + +em[2] / 12
-      : e === 'present'
-        ? now + 1 / 12
-        : a + monthsOf(p.duration, a) / 12;
-    dated.push({ p, a, b: Math.min(Math.max(b, a + 1 / 12), t1) });
+    const b =
+      toYear(e, true) ?? (e === 'present' ? now + 1 / 12 : a + monthsOf(p.duration, a) / 12);
+    dated.push({ p, a, b: Math.min(Math.max(b, a + 1 / 24), t1) });
   });
   dated.sort((x, y) => x.a - y.a);
   // short bars grow to fit their label, so pack rows by where each pill really ends on screen.
@@ -49,15 +45,15 @@ export function renderCareer(roles) {
     rowsEnd[r] = Math.max(pct(d.b), left + labelPct(d.p)) + 0.8;
     d.row = r;
   });
-  const linked = state.projects.some((p) => p.employer);
-  const roleOf = (p) =>
-    roles.findIndex(
-      (r) =>
-        r.organization.trim().toLowerCase() ===
-        String(p.employer || '')
-          .trim()
-          .toLowerCase()
+  // A project can belong to one organization or several (employer is a string or a list).
+  const rolesOf = (p) => {
+    const names = [p.employer ?? []].flat().map((n) => String(n).trim().toLowerCase());
+    return roles.flatMap((r, i) =>
+      names.includes(r.organization.trim().toLowerCase()) ? [i] : []
     );
+  };
+
+  const linked = state.projects.some((p) => rolesOf(p).length);
 
   const barsLane = dated.length
     ? `<div class="cm-lane cm-dated" style="height:${rowsEnd.length * 1.6 + 1.6}rem"><span class="cm-cap">Projects with a start date</span>${dated
@@ -111,7 +107,7 @@ export function renderCareer(roles) {
 
   const els = new Map([...box.querySelectorAll('[data-id]')].map((d) => [+d.dataset.id, d]));
   const light = (i) => {
-    const mine = state.projects.filter((q) => roleOf(q) === i).map((q) => q.id);
+    const mine = state.projects.filter((q) => rolesOf(q).includes(i)).map((q) => q.id);
     if (!mine.length) return;
     box.classList.add('on');
     els.forEach((d, id) => d.classList.toggle('hit', mine.includes(id)));

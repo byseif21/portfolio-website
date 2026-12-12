@@ -104,25 +104,31 @@ collections:
               - { name: duration, label: Duration, widget: string }
               - {
                   name: start,
-                  label: Start month,
+                  label: Start date,
                   widget: string,
                   required: false,
-                  hint: 'Optional. Format YYYY-MM, for example 2025-03. Used to draw the project on the career map.',
+                  hint: 'Optional. YYYY-MM, or YYYY-MM-DD when you know the day, for example 2025-03-20. Used to draw the project on the career map.',
                 }
               - {
                   name: end,
-                  label: End month,
+                  label: End date,
                   widget: string,
                   required: false,
-                  hint: 'Optional. YYYY-MM, or the word present if still going. If empty, the duration field is used.',
+                  hint: 'Optional. YYYY-MM or YYYY-MM-DD, or the word present if still going. If empty, the duration field is used.',
                 }
               - {
-                  name: employer,
-                  label: Built during (role),
+                  name: madeFor,
+                  label: Made for,
                   widget: string,
                   required: false,
-                  hint: 'Optional. Type the organization exactly as written in Experience, for example Freelance. Lights the project up when that role is hovered on the map.',
+                  hint: 'Optional. Why you built it, for example Freelance client work, Open-source contribution, Graduation project or Personal practice. Shown on the project page.',
                 }
+              - name: employer
+                label: Built during (roles)
+                widget: list
+                required: false
+                hint: 'Optional. Add each organization exactly as written in Experience, for example Freelance. The project lights up when that role is hovered on the map.'
+                field: { name: organization, label: Organization, widget: string }
               - { name: team, label: Team, widget: string }
 
   - name: certificates
