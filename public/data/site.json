@@ -1,0 +1,76 @@
+{
+  "name": "Seif Soliman",
+  "tagline": "Full-stack developer. I build the interface, the server and the data behind it.",
+  "lead": "Hi, I'm Seif Soliman Mohammed, a Computer Networks and Communications Engineering graduate driven by a passion for software engineering, with a keen focus on full-stack development.",
+  "about": "I specialize in crafting intuitive and engaging digital solutions, always striving for innovation and excellence in every project I undertake.",
+  "email": "byseif21@gmail.com",
+  "photo": "img/seif-soliman.jpg",
+  "startYear": 2022,
+  "socials": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/byseif21"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/-seif-soliman/"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/byseif21/"
+    }
+  ],
+  "layers": [
+    {
+      "name": "Interface",
+      "tools": [
+        "React",
+        "Next.js",
+        "Expo / React Native",
+        "Tailwind",
+        "Bootstrap",
+        "HTML",
+        "CSS",
+        "SCSS",
+        "PostCSS",
+        "Chart.js",
+        "Three.js",
+        "React Three Fiber",
+        "JavaScript"
+      ]
+    },
+    {
+      "name": "Server",
+      "tools": [
+        "TypeScript",
+        "Python",
+        "FastAPI",
+        "Node.js",
+        "Express",
+        "Fastify",
+        "C#",
+        "ASP.NET",
+        "Entity Framework",
+        "Drizzle",
+        "Medusa",
+        "Puppeteer"
+      ]
+    },
+    {
+      "name": "Data",
+      "tools": [
+        "PostgreSQL",
+        "SQL Server",
+        "MongoDB",
+        "Firebase",
+        "Supabase",
+        "Cloudflare R2",
+        "Cloudinary"
+      ]
+    },
+    {
+      "name": "Tooling & hosting",
+      "tools": []
+    }
+  ]
+}

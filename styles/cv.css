@@ -60,7 +60,7 @@
   box-shadow: 0 8px 30px rgba(34, 211, 238, 0.25);
 }
 
-/* Map Timeline */
+/* map Timeline */
 .map {
   position: relative;
   padding: 2rem 0 4rem;
@@ -164,14 +164,14 @@
   padding: 2rem 1rem 4rem;
 }
 
-/* Reduced motion preference */
+/* reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
   .node .card {
     transform: none !important;
   }
 }
 
-/* Responsive */
+/* responsive */
 @media (max-width: 900px) {
   .node {
     grid-template-columns: 1fr;

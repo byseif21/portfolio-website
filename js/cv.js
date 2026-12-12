@@ -2,7 +2,7 @@ import { initSiteHeader, initPageTransitions } from './common.js';
 
 initSiteHeader();
 
-// Intersection observer for animating timeline nodes
+// intersection observer for animating timeline nodes
 const io = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
@@ -14,7 +14,7 @@ const io = new IntersectionObserver(
   { threshold: 0.2 }
 );
 
-// Subtle wobble effect on scroll for cards
+// subtle wobble effect on scroll for cards
 window.addEventListener('scroll', () => {
   const scrolled = window.scrollY;
   document.querySelectorAll('.node .card').forEach((card, i) => {
@@ -23,24 +23,25 @@ window.addEventListener('scroll', () => {
   });
 });
 
-// Fetch utility
+// fetch utility
 async function fetchJSONData(url) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`Failed to fetch ${url}: ${res.status}`);
   return res.json();
 }
 
-// Initialize CV rendering
+// initialize CV rendering
 (async function initCV() {
   try {
-    const experience = await fetchJSONData('/data/experience.json');
+    const data = await fetchJSONData('/data/experience.json');
+    const experience = Array.isArray(data) ? data : data.items;
     renderTimeline(experience);
   } catch (e) {
     console.error('Error initializing CV page:', e);
   }
 })();
 
-// Smooth page transitions for CV: fade-in on load, fade-out on navigation
+// smooth page transitions for CV: fade-in on load, fade-out on navigation
 window.addEventListener('load', () => {
   document.body.classList.remove('page-leaving');
   document.body.classList.add('page-loaded');
@@ -48,7 +49,7 @@ window.addEventListener('load', () => {
   if (loadingScreen) loadingScreen.style.display = 'none';
 });
 
-// Fallback: ensure loader is hidden even if load is delayed
+// fallback: ensure loader is hidden even if load is delayed
 setTimeout(() => {
   const loadingScreen = document.querySelector('.loading-screen');
   if (loadingScreen) loadingScreen.style.display = 'none';
@@ -56,16 +57,16 @@ setTimeout(() => {
 
 initPageTransitions();
 
-// Render the timeline using the HTML template
+// render the timeline using the HTML template
 function renderTimeline(items) {
   const mapSection = document.querySelector('.map.container');
   const tpl = document.getElementById('timeline-node-template');
   if (!mapSection || !tpl) return;
 
-  // Preserve the timeline line if it exists
+  // preserve the timeline line if it exists
   const line = mapSection.querySelector('.map-line');
 
-  // Clear and re-append preserved elements
+  // clear and re-append preserved elements
   mapSection.innerHTML = '';
   if (line) mapSection.appendChild(line);
   mapSection.appendChild(tpl);
@@ -82,7 +83,7 @@ function renderTimeline(items) {
     const chips = clone.querySelector('.chips');
     const details = clone.querySelector('.details');
 
-    // Guard against template structure mismatch
+    // guard against template structure mismatch
     if (!node || !eyebrow || !titleEl || !locationEl || !chips || !details) {
       return;
     }
@@ -94,7 +95,7 @@ function renderTimeline(items) {
     titleEl.textContent = titleParts.join(' — ');
     locationEl.textContent = item.location || '';
 
-    // Skills chips (unique, limited)
+    // skills chips (unique, limited)
     const skills = Array.from(new Set((item.projects || []).flatMap((p) => p.skills || []))).slice(
       0,
       8
@@ -107,7 +108,7 @@ function renderTimeline(items) {
       chips.appendChild(li);
     });
 
-    // Project details and achievements
+    // project details and achievements
     details.innerHTML = '';
     (item.projects || []).forEach((pr) => {
       const t = document.createElement('p');
@@ -133,6 +134,6 @@ function renderTimeline(items) {
 
   mapSection.appendChild(fragment);
 
-  // Observe nodes for animation
+  // observe nodes for animation
   mapSection.querySelectorAll('.node').forEach((n) => io.observe(n));
 }

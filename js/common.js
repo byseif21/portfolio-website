@@ -1,4 +1,4 @@
-// Shared helpers used across the home, project, and CV pages.
+// shared helpers used across the home, project, and CV pages.
 
 export function assetUrl(path) {
   if (!path) return '';
@@ -14,8 +14,8 @@ export function initSiteHeader() {
   update();
 }
 
-// Fade on navigation + restore visibility on bfcache back/forward.
-// Returns attachTransition for links added after init.
+// fade on navigation + restore visibility on bfcache back/forward.
+// returns attachTransition for links added after init.
 export function initPageTransitions() {
   document.body.classList.remove('page-leaving');
   document.body.classList.add('page-loaded');

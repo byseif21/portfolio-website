@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', handleScroll);
 });
 
-// Welcome screen — single source of truth for first vs. return visits
+// welcome screen — single source of truth for first vs. return visits
 (function manageWelcomeScreen() {
   const welcomeScreen = document.getElementById('welcome-screen');
   const mainContent = document.getElementById('main-content');
@@ -44,14 +44,14 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (hasVisited) {
-    // Return visit: skip welcome screen entirely
+    // return visit: skip welcome screen entirely
     if (welcomeScreen) welcomeScreen.style.display = 'none';
     if (mainContent) mainContent.style.display = 'block';
     if (typeof initializePage === 'function') initializePage();
     return;
   }
 
-  // First visit: run typing effect on the welcome screen
+  // first visit: run typing effect on the welcome screen
   const words2 = ['www.seifsoliman.me'];
   const dynamicText2 = document.querySelector('.myweblink');
   let wordIndex2 = 0,
@@ -80,16 +80,16 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   typeEffect2();
 
-  // Gate 1: all static assets loaded
+  // gate 1: all static assets loaded
   const windowLoadPromise = new Promise((resolve) => {
     if (document.readyState === 'complete') resolve();
     else window.addEventListener('load', resolve, { once: true });
   });
 
-  // Gate 2: minimum display time so the welcome screen is always seen
+  // gate 2: minimum display time so the welcome screen is always seen
   const minTimePromise = new Promise((resolve) => setTimeout(resolve, 3500));
 
-  // Gate 3: pre-fetch JSON data and preload all card images in the background
+  // gate 3: pre-fetch JSON data and preload all card images in the background
   const cardImagesPromise = Promise.all([
     fetch('/data/projects.json')
       .then((r) => r.json())
@@ -193,11 +193,11 @@ function initializePage() {
       const projectsGrid = document.querySelector('#projects .projects-grid');
       const isExpanded = visibleProjects >= projects.length;
 
-      // Block double-clicks without touching opacity (opacity changes cause a visible flash)
+      // block double-clicks without touching opacity (opacity changes cause a visible flash)
       loadMoreButton.style.pointerEvents = 'none';
 
       if (isExpanded) {
-        // Scroll up immediately so the user isn't left stranded below the fold
+        // scroll up immediately so the user isn't left stranded below the fold
         const portfolioSection = document.getElementById('portfolio');
         if (portfolioSection)
           portfolioSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -221,7 +221,7 @@ function initializePage() {
           extras.forEach((card) => card.remove());
           visibleProjects = 2;
           updateLoadMoreBtn(false);
-          // Layout has now moved the button up by collapseAmount naturally,
+          // layout has now moved the button up by collapseAmount naturally,
           // so clearing the transform keeps it visually in the same spot
           loadMoreButton.style.transition = 'none';
           void loadMoreButton.offsetWidth;
@@ -247,7 +247,7 @@ function initializePage() {
             card.style.opacity = '1';
             card.style.transform = 'translateY(0)';
           });
-          // Clear inline styles after animation so CSS hover effects aren't blocked
+          // clear inline styles after animation so CSS hover effects aren't blocked
           setTimeout(
             () => {
               card.style.transition = '';
@@ -459,7 +459,7 @@ function switchTab(newTabIndex) {
   const currentTab = document.querySelector('.tab-content.active');
   if (!newTab || !currentTab) return;
 
-  // Higher index = going right → current exits left, new enters from right
+  // higher index = going right → current exits left, new enters from right
   const goingRight = newTabIndex > currentTabIndex;
   const GAP = 24; // gutter between panels so full-width cards don't touch mid-slide
   const exitX = goingRight ? `calc(-100% - ${GAP}px)` : `calc(100% + ${GAP}px)`;
@@ -471,10 +471,10 @@ function switchTab(newTabIndex) {
   newButton.classList.add('active');
   isAnimatingTabs = true;
 
-  // Lock the container height so it doesn't collapse while both tabs are absolute
+  // lock the container height so it doesn't collapse while both tabs are absolute
   if (tabContainerEl) tabContainerEl.style.height = `${currentTab.offsetHeight}px`;
 
-  // Lock the current tab's visible state inline BEFORE removing .active —
+  // lock the current tab's visible state inline BEFORE removing .active —
   // otherwise .tab-content { opacity: 0 } would snap it invisible immediately.
   currentTab.style.opacity = '1';
   currentTab.style.transform = 'translateX(0)';
@@ -484,7 +484,7 @@ function switchTab(newTabIndex) {
   currentTab.style.width = '100%';
   currentTab.classList.remove('active');
 
-  // Snap new tab off-screen, fully visible, no transition yet
+  // snap new tab off-screen, fully visible, no transition yet
   newTab.style.transition = 'none';
   newTab.style.transform = `translateX(${enterX})`;
   newTab.style.opacity = '1';
@@ -494,7 +494,7 @@ function switchTab(newTabIndex) {
   newTab.style.width = '100%';
   newTab.style.pointerEvents = 'none';
 
-  // Force browser to paint the off-screen start position before animating
+  // force browser to paint the off-screen start position before animating
   void newTab.offsetWidth;
 
   currentTab.style.transition = transition;
@@ -538,11 +538,11 @@ if (tabButtons.length) {
   window.addEventListener('scroll', updateNavbarBg, { passive: true });
   updateNavbarBg();
 
-  // Smooth page transitions on cross-page navigation
+  // smooth page transitions on cross-page navigation
   initPageTransitions();
 }
 
-// Contact form
+// contact form
 document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('contact-form');
   const formStatus = document.getElementById('form-status');

@@ -102,6 +102,27 @@ collections:
               - { name: role, label: Role, widget: string }
               - { name: type, label: Type, widget: string }
               - { name: duration, label: Duration, widget: string }
+              - {
+                  name: start,
+                  label: Start month,
+                  widget: string,
+                  required: false,
+                  hint: 'Optional. Format YYYY-MM, for example 2025-03. Used to draw the project on the career map.',
+                }
+              - {
+                  name: end,
+                  label: End month,
+                  widget: string,
+                  required: false,
+                  hint: 'Optional. YYYY-MM, or the word present if still going. If empty, the duration field is used.',
+                }
+              - {
+                  name: employer,
+                  label: Built during (role),
+                  widget: string,
+                  required: false,
+                  hint: 'Optional. Type the organization exactly as written in Experience, for example Freelance. Lights the project up when that role is hovered on the map.',
+                }
               - { name: team, label: Team, widget: string }
 
   - name: certificates
@@ -161,3 +182,88 @@ collections:
                   public_folder: '/img/TechStack',
                   hint: 'SVG recommended.',
                 }
+
+  - name: site
+    label: Site settings
+    description: Your name, bio, photo, email, links and how tools are grouped.
+    files:
+      - name: profile
+        label: Profile and links
+        file: public/data/site.json
+        format: json
+        fields:
+          - { name: name, label: Name, widget: string }
+          - { name: tagline, label: Tagline (home page, under the name), widget: string }
+          - { name: lead, label: About, first paragraph, widget: text }
+          - { name: about, label: About, second paragraph, widget: text }
+          - { name: email, label: Contact email, widget: string }
+          - {
+              name: photo,
+              label: Profile photo,
+              widget: image,
+              media_folder: '/public/img',
+              public_folder: '/img',
+              hint: 'Square, about 600x600.',
+            }
+          - {
+              name: startYear,
+              label: Year you started (for the years counter),
+              widget: number,
+              value_type: int,
+            }
+          - name: socials
+            label: Social links
+            widget: list
+            summary: '{{fields.label}}'
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: url, label: URL, widget: string }
+          - name: layers
+            label: Tool groups
+            widget: list
+            summary: '{{fields.name}}'
+            hint: 'Tools not listed in any group go into the last group.'
+            fields:
+              - { name: name, label: Group name, widget: string }
+              - name: tools
+                label: Tools
+                widget: list
+                required: false
+                field: { name: tool, label: Tool, widget: string }
+
+  - name: experience
+    label: Experience
+    description: Jobs and internships shown on the home page and the CV.
+    files:
+      - name: experience
+        label: Experience
+        file: public/data/experience.json
+        format: json
+        fields:
+          - name: items
+            label: Roles
+            label_singular: Role
+            widget: list
+            summary: '{{fields.role}} · {{fields.period}}'
+            fields:
+              - { name: period, label: Period (e.g. Feb 2025 – Present), widget: string }
+              - { name: role, label: Role, widget: string }
+              - { name: organization, label: Organization, widget: string }
+              - { name: location, label: Location, widget: string, required: false }
+              - name: projects
+                label: What I worked on
+                widget: list
+                summary: '{{fields.title}}'
+                fields:
+                  - { name: title, label: Title, widget: string }
+                  - { name: description, label: Description, widget: text }
+                  - name: achievements
+                    label: Achievements
+                    widget: list
+                    required: false
+                    field: { name: achievement, label: Achievement, widget: string }
+                  - name: skills
+                    label: Skills
+                    widget: list
+                    required: false
+                    field: { name: skill, label: Skill, widget: string }

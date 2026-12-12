@@ -12,7 +12,7 @@ const rootRewritePlugin = {
       } else if (req.url.startsWith('/project')) {
         req.url = '/html/project.html' + req.url.slice('/project'.length);
       } else if (req.url === '/admin') {
-        // Redirect to the trailing-slash form so relative paths (config.yml, etc.) resolve correctly.
+        // redirect to the trailing-slash form so relative paths (config.yml, etc.) resolve correctly.
         res.writeHead(301, { Location: '/admin/' });
         res.end();
         return;

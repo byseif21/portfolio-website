@@ -72,7 +72,7 @@ function updateSeo(project) {
   }
   ogUrl.setAttribute('content', url);
 
-  // Per-project structured data
+  // per-project structured data
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
@@ -93,13 +93,13 @@ function updateSeo(project) {
 function renderProject(project) {
   updateSeo(project);
 
-  // Hero
+  // hero
   const img = document.getElementById('project-img');
   img.src = assetUrl(project.image);
   img.alt = project.title;
   document.getElementById('project-breadcrumb-title').textContent = project.title;
 
-  // Meta row: status, year, role
+  // meta row: status, year, role
   const metaRow = document.getElementById('project-meta-row');
   let metaHTML = '';
   if (project.status) metaHTML += statusBadge(project.status);
@@ -109,15 +109,15 @@ function renderProject(project) {
     metaHTML += `<span class="badge badge-role"><i class="fas fa-user-cog"></i> ${project.role}</span>`;
   metaRow.innerHTML = metaHTML;
 
-  // Title
+  // title
   document.getElementById('project-title').textContent = project.title;
 
-  // Tech stack
+  // tech stack
   document.getElementById('project-tech-stack').innerHTML = (project.techStack || [])
     .map((t) => `<span>${t}</span>`)
     .join('');
 
-  // Description: prefer longDescription, render each paragraph separately
+  // description: prefer longDescription, render each paragraph separately
   const descEl = document.getElementById('project-description');
   descEl.innerHTML = '';
   const descText = project.longDescription || project.description || '';
@@ -131,7 +131,7 @@ function renderProject(project) {
       descEl.appendChild(p);
     });
 
-  // Features
+  // features
   if (project.features && project.features.length) {
     const featuresSection = document.getElementById('project-features-section');
     const featuresList = document.getElementById('project-features');
@@ -139,7 +139,7 @@ function renderProject(project) {
     featuresSection.style.display = '';
   }
 
-  // Info card — type, duration, team, tech count (not duplicating the badges)
+  // info card — type, duration, team, tech count (not duplicating the badges)
   const infoRows = [
     project.type && ['fa-layer-group', 'Type', project.type],
     project.duration && ['fa-clock', 'Dev Time', project.duration],
@@ -159,7 +159,7 @@ function renderProject(project) {
       .join('');
   }
 
-  // Action buttons
+  // action buttons
   const demoDomains = ['github.io', 'netlify.app', 'vercel.app', 'herokuapp.com'];
   const hasLink = project.link && project.link !== '#' && !project.link.startsWith('javascript:');
   const isDemo = hasLink && demoDomains.some((d) => project.link.includes(d));
@@ -181,7 +181,7 @@ function renderProject(project) {
   actionsEl.innerHTML = buttonsHTML;
   actionsEl.querySelectorAll('a[href]').forEach(window._attachTransition);
 
-  // Screenshots gallery
+  // screenshots gallery
   const shots = (project.screenshots || []).filter(Boolean);
   if (shots.length) {
     const gallerySection = document.getElementById('project-gallery-section');
@@ -198,7 +198,7 @@ function renderProject(project) {
     setupLightbox(shots.map(assetUrl));
   }
 
-  // Show content
+  // show content
   document.getElementById('project-detail').style.display = '';
   requestAnimationFrame(() => {
     document.getElementById('project-main').classList.add('visible');
