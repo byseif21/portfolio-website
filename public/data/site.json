@@ -72,5 +72,30 @@
       "name": "Tooling & hosting",
       "tools": []
     }
+  ],
+  "languages": [
+    {
+      "name": "Arabic",
+      "level": "Native"
+    },
+    {
+      "name": "English",
+      "level": "B1"
+    },
+    {
+      "name": "French",
+      "level": "A2"
+    },
+    {
+      "name": "German",
+      "level": "A1"
+    }
+  ],
+  "hobbies": [
+    "Listening to music and making it",
+    "Sport, football most of all",
+    "Travelling",
+    "Reading",
+    "Learning new topics"
   ]
 }

@@ -37,6 +37,45 @@ function job(item) {
   </article>`;
 }
 
+const LEVELS = { native: 5, c2: 5, c1: 4, b2: 4, b1: 3, a2: 2, a1: 1 };
+const NAMES = {
+  native: 'Native',
+  c2: 'Proficient',
+  c1: 'Advanced',
+  b2: 'Upper intermediate',
+  b1: 'Intermediate',
+  a2: 'Elementary',
+  a1: 'Beginner',
+};
+
+function language(l) {
+  const key = String(l.level).trim().toLowerCase();
+  const on = LEVELS[key] ?? 0;
+  const dots = Array.from({ length: 5 }, (_, i) => `<i${i < on ? ' class="on"' : ''}></i>`).join(
+    ''
+  );
+  const code = key === 'native' ? '' : `${esc(l.level)} · `;
+  return `<li>
+    <span class="lang">${esc(l.name)}</span>
+    <span class="dots" aria-hidden="true">${dots}</span>
+    <span class="lvl">${code}${esc(NAMES[key] ?? '')}</span>
+  </li>`;
+}
+
+function renderMore(site) {
+  const langs = site.languages ?? [];
+  const hobbies = site.hobbies ?? [];
+  if (langs.length) {
+    $('langs').innerHTML = langs.map(language).join('');
+    $('langs-box').hidden = false;
+  }
+  if (hobbies.length) {
+    $('hobbies').innerHTML = hobbies.map((h) => `<li>${esc(h)}</li>`).join('');
+    $('hobbies-box').hidden = false;
+  }
+  $('more').hidden = !langs.length && !hobbies.length;
+}
+
 (async function init() {
   try {
     const [data, site] = await Promise.all([
@@ -45,6 +84,7 @@ function job(item) {
     ]);
     const items = Array.isArray(data) ? data : data.items;
     $('jobs').innerHTML = items.map(job).join('');
+    renderMore(site);
     if (site.tagline) $('tagline').textContent = site.tagline;
     if (site.email) {
       $('email').href = `mailto:${site.email}`;

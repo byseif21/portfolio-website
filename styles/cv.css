@@ -158,3 +158,76 @@
     position: static;
   }
 }
+
+/* ---------- Languages and hobbies ---------- */
+.cv-more {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: clamp(2rem, 5vw, 7rem);
+  padding-top: clamp(3rem, 6vw, 8rem);
+}
+.cv-more[hidden],
+.cv-more [hidden] {
+  display: none;
+}
+.cv-more h2 {
+  font-stretch: 68%;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.9;
+  font-size: clamp(2rem, 3.6vw, 5rem);
+  margin-bottom: 1.4rem;
+}
+.cv-langs ul,
+.cv-hobbies ul {
+  border-top: 2px solid var(--fg);
+}
+.cv-langs li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--rule);
+}
+.cv-langs .lang {
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+.cv-langs .dots {
+  display: flex;
+  gap: 0.3rem;
+}
+.cv-langs .dots i {
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 2px solid var(--fg);
+  border-radius: 50%;
+}
+.cv-langs .dots i.on {
+  background: var(--fg);
+}
+.cv-langs .lvl {
+  min-width: 11ch;
+  text-align: right;
+  color: var(--mute);
+}
+.cv-hobbies li {
+  font-stretch: 68%;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1;
+  font-size: clamp(1.6rem, 2.8vw, 4rem);
+  padding-block: 0.7rem;
+  border-bottom: 1px solid var(--rule);
+  transition: color 0.2s;
+}
+.cv-hobbies li:hover {
+  color: var(--sig);
+}
+
+@media (max-width: 900px) {
+  .cv-more {
+    grid-template-columns: 1fr;
+  }
+}

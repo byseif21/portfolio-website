@@ -224,6 +224,19 @@ collections:
             fields:
               - { name: label, label: Label, widget: string }
               - { name: url, label: URL, widget: string }
+          - name: languages
+            label: Languages (CV page)
+            widget: list
+            required: false
+            summary: '{{fields.name}} · {{fields.level}}'
+            fields:
+              - { name: name, label: Language, widget: string }
+              - { name: level, label: 'Level (Native, C2, C1, B2, B1, A2 or A1)', widget: string }
+          - name: hobbies
+            label: Outside the code (CV page)
+            widget: list
+            required: false
+            field: { name: hobby, label: Hobby, widget: string }
           - name: layers
             label: Tool groups
             widget: list
