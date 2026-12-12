@@ -1,9 +1,7 @@
-import { $ } from './util.js';
-
 // light and dark theme, and the scroll progress bar.
 export function initTheme() {
   const root = document.documentElement;
-  const themeBtn = $('theme');
+  const themeBtn = document.getElementById('theme');
   const isDark = () =>
     root.dataset.theme
       ? root.dataset.theme === 'dark'
@@ -26,7 +24,7 @@ export function initTheme() {
   });
   syncTheme();
 
-  const bar = $('progress');
+  const bar = document.getElementById('progress');
   function onScroll() {
     const max = document.documentElement.scrollHeight - innerHeight;
     bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;

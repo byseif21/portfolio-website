@@ -1,5 +1,6 @@
 // small helpers shared by the home page modules.
 
+export { asset, esc, short } from '../shared/text.js';
 export const $ = (id) => document.getElementById(id);
 export const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const canHover = matchMedia('(hover: hover)').matches;
@@ -12,13 +13,6 @@ export const norm = (t) =>
     .replace('CSS3', 'CSS')
     .replace(/^ASP\.NET.*/, 'ASP.NET')
     .replace(/^Entity Framework.*/, 'Entity Framework');
-export const short = (p) => p.title.split(' - ')[0];
-export const asset = (p) => '/' + encodeURI(String(p).replace(/^\//, ''));
-export const esc = (s) =>
-  String(s ?? '').replace(
-    /[&<>"]/g,
-    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]
-  );
 
 export const MONTHS = [
   'jan',
