@@ -60,7 +60,10 @@
       "role": "Solo Full-Stack Developer (Freelance)",
       "type": "E-Commerce Platform",
       "duration": "~2 months",
-      "team": "Solo"
+      "team": "Solo",
+      "start": "2026-05",
+      "end": "2026-07",
+      "employer": "Freelance"
     },
     {
       "id": 15,
@@ -106,7 +109,10 @@
       "role": "Solo Full-Stack & Mobile Developer (Freelance)",
       "type": "Marketplace Platform (Web, iOS, Android)",
       "duration": "~4 months",
-      "team": "Solo"
+      "team": "Solo",
+      "start": "2026-07",
+      "end": "2026-12",
+      "employer": "Freelance"
     },
     {
       "id": 13,
@@ -141,7 +147,8 @@
       "duration": "~1 month",
       "team": "Solo",
       "start": "2026-04",
-      "end": "2026-05"
+      "end": "2026-05",
+      "employer": "Freelance"
     },
     {
       "id": 14,
@@ -165,7 +172,10 @@
       "role": "Solo Developer & Technical Consultant (Freelance)",
       "type": "Web App / Consulting",
       "duration": "~2 weeks",
-      "team": "Solo"
+      "team": "Solo",
+      "start": "2026-04",
+      "end": "2026-05",
+      "employer": "Freelance"
     },
     {
       "id": 7,
@@ -189,7 +199,9 @@
       "role": "Full-Stack Developer",
       "type": "Web Application",
       "duration": "~15 months",
-      "team": "Solo"
+      "team": "Solo",
+      "start": "2025-07",
+      "end": "2026-10"
     },
     {
       "id": 6,
@@ -240,7 +252,7 @@
       "duration": "~12 months",
       "team": "Team of 5",
       "start": "2025-03",
-      "end": "2026-03",
+      "end": "2025-05",
       "employer": "Digital Egypt Pioneers Initiative (DEPI)"
     },
     {
@@ -367,12 +379,14 @@
       "link": "",
       "github": "",
       "techStack": ["HTML5", "CSS3", "JavaScript (ES6)"],
-      "year": 2023,
+      "year": 2025,
       "status": "Archived",
       "role": "Frontend Developer",
       "type": "Client Website",
       "duration": "~1 week",
-      "team": "Solo"
+      "team": "Solo",
+      "start": "2025-03",
+      "end": "2025-03"
     },
     {
       "id": 2,
@@ -404,7 +418,9 @@
       "role": "Full-Stack Developer",
       "type": "E-Commerce Platform",
       "duration": "~8 months",
-      "team": "Solo"
+      "team": "Solo",
+      "start": "2022-03",
+      "end": "2022-10"
     },
     {
       "id": 1,
@@ -428,7 +444,9 @@
       "role": "Full-Stack Developer",
       "type": "Web Application",
       "duration": "~6 weeks",
-      "team": "Solo"
+      "team": "Solo",
+      "start": "2023-01",
+      "end": "2023-02"
     }
   ]
 }

@@ -38,11 +38,15 @@ export function renderCareer(roles) {
     dated.push({ p, a, b: Math.min(Math.max(b, a + 1 / 12), t1) });
   });
   dated.sort((x, y) => x.a - y.a);
+  // short bars grow to fit their label, so pack rows by where each pill really ends on screen.
+  const TRACK_REM = 110;
+  const labelPct = (p) => ((short(p).length * 0.62 + 2) / TRACK_REM) * 100;
   const rowsEnd = [];
   dated.forEach((d) => {
-    let r = rowsEnd.findIndex((end) => end <= d.a);
+    const left = pct(d.a);
+    let r = rowsEnd.findIndex((end) => end <= left);
     if (r === -1) r = rowsEnd.push(0) - 1;
-    rowsEnd[r] = d.b + 0.12;
+    rowsEnd[r] = Math.max(pct(d.b), left + labelPct(d.p)) + 0.8;
     d.row = r;
   });
   const linked = state.projects.some((p) => p.employer);
