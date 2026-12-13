@@ -263,6 +263,33 @@ collections:
                     fields:
                       - { name: label, label: Text on the card, widget: string }
                       - { name: note, label: Small text under it, widget: string, required: false }
+                      - name: audio
+                        label: Audio track
+                        widget: file
+                        required: false
+                        hint: 'For tracks you made. Upload the whole track. Only the part between start and end plays.'
+                        media_library:
+                          name: cloudinary
+                          config:
+                            cloud_name: szbnwqtm
+                            api_key: '892979873776127'
+                      - {
+                          name: start,
+                          label: Audio starts at (seconds),
+                          widget: number,
+                          value_type: float,
+                          min: 0,
+                          required: false,
+                        }
+                      - {
+                          name: end,
+                          label: Audio stops at (seconds),
+                          widget: number,
+                          value_type: float,
+                          min: 0,
+                          required: false,
+                          hint: 'Leave empty to play 20 seconds from the start.',
+                        }
                       - name: image
                         label: Image
                         widget: image

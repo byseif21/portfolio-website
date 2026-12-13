@@ -1,11 +1,14 @@
 // hovering part of a hobby throws that part's cards under the cursor, piling up as the mouse moves.
 // without a mouse (touch, keyboard, reduced motion) a click opens the same cards as a row.
 import { esc } from '../shared/text.js';
+import { createClipPlayer } from './clip.js';
 
 const STEP = 64; // pixels of mouse travel between two cards
 const MAX = 6; // cards on screen at once
 const HOLD = 520; // milliseconds a resting mouse waits before the next card
 const TILES = ['sig', 'fg', 'card'];
+const clip = createClipPlayer();
+document.addEventListener('visibilitychange', () => document.hidden && clip.stop());
 
 const shuffled = (list) => {
   const a = [...list];
@@ -66,7 +69,27 @@ export function initTrail(hobbies, list) {
     row.querySelectorAll('.part').forEach((btn) => {
       const items = groups[+btn.dataset.g].items;
       const strip = row.querySelector(`.strip[data-g="${btn.dataset.g}"]`);
-      strip.innerHTML = items.map((it, i) => `<li class="card">${cardHtml(it, i)}</li>`).join('');
+      strip.innerHTML = items
+        .map((it, i) =>
+          it.audio
+            ? `<li class="card"><button type="button" class="play" data-i="${i}" aria-label="Play ${esc(it.label ?? '')}">${cardHtml(it, i)}</button></li>`
+            : `<li class="card">${cardHtml(it, i)}</li>`
+        )
+        .join('');
+      strip.addEventListener('click', async (e) => {
+        const b = e.target.closest('.play');
+        if (!b) return;
+        const it = items[+b.dataset.i];
+        if (clip.current() === it) {
+          clip.stop();
+          return;
+        }
+        const off = () => b.classList.remove('playing');
+        document
+          .querySelectorAll('.card .play.playing')
+          .forEach((x) => x.classList.remove('playing'));
+        if (await clip.play(it, off)) b.classList.add('playing');
+      });
       btn.addEventListener('click', () => {
         const open = strip.classList.toggle('open');
         btn.setAttribute('aria-expanded', String(open));
@@ -79,7 +102,9 @@ export function initTrail(hobbies, list) {
       let count = 0;
       let order = [];
       let timer = 0;
+      let clipAt = 0;
       const live = [];
+      const hasAudio = items.some((it) => it.audio);
       const drop = (el) => {
         el.classList.add('out');
         setTimeout(() => el.remove(), 350);
@@ -90,9 +115,20 @@ export function initTrail(hobbies, list) {
         el.style.left = `${x}px`;
         el.style.top = `${y}px`;
         el.style.setProperty('--tilt', `${(Math.random() * 16 - 8).toFixed(1)}deg`);
-        el.innerHTML = cardHtml(order[count % order.length], count);
+        const item = order[count % order.length];
+        el.innerHTML = cardHtml(item, count);
         count++;
         layer.append(el);
+        // A track starts playing with its card, unless another one has only just started.
+        if (item.audio && (!clip.playing() || performance.now() - clipAt > 1500)) {
+          clip
+            .play(item, () => el.classList.remove('playing'))
+            .then((ok) => {
+              if (!ok) return;
+              clipAt = performance.now();
+              el.classList.add('playing');
+            });
+        }
         live.push(el);
         if (live.length > MAX) drop(live.shift());
         last = [x, y];
@@ -105,7 +141,7 @@ export function initTrail(hobbies, list) {
         spawn(...ptr);
         // keep dealing cards while the mouse rests, so it never needs to move.
         timer = setInterval(() => {
-          if (performance.now() - at < HOLD) return;
+          if (performance.now() - at < HOLD || (hasAudio && clip.playing())) return;
           const jitter = () => (Math.random() - 0.5) * 60;
           spawn(ptr[0] + jitter(), ptr[1] + jitter());
         }, 150);
@@ -114,7 +150,15 @@ export function initTrail(hobbies, list) {
         ptr = [e.clientX, e.clientY];
         if (last && Math.hypot(ptr[0] - last[0], ptr[1] - last[1]) >= STEP) spawn(...ptr);
       });
+      if (hasAudio) {
+        // browsers only allow sound after a click, so a click on the words starts the next track.
+        btn.addEventListener('click', () => {
+          if (clip.playing() || !ptr) return;
+          spawn(ptr[0], ptr[1]);
+        });
+      }
       btn.addEventListener('pointerleave', () => {
+        if (hasAudio) clip.stop();
         clearInterval(timer);
         live.splice(0).forEach(drop);
         last = null;
