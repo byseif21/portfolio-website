@@ -218,57 +218,68 @@
             {
               "label": "To Pimp a Butterfly",
               "note": "Kendrick Lamar, 2015",
-              "section": "Favourite albums"
+              "section": "Favourite albums",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_center,w_500,f_auto,q_auto/v1797141313/music-albums/to-pimp-a-butterfly.jpg"
             },
             {
               "label": "good kid, m.A.A.d city",
               "note": "Kendrick Lamar, 2012",
-              "section": "Favourite albums"
+              "section": "Favourite albums",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_center,w_500,f_auto,q_auto/v1797141317/music-albums/good-kid-m-a-a-d-city.jpg"
             },
             {
               "label": "Blonde",
               "note": "Frank Ocean, 2016",
-              "section": "Favourite albums"
+              "section": "Favourite albums",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_center,w_500,f_auto,q_auto/v1797141428/music-albums/blonde.jpg"
             },
             {
               "label": "Channel Orange",
               "note": "Frank Ocean, 2012",
-              "section": "Favourite albums"
+              "section": "Favourite albums",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_center,w_500,f_auto,q_auto/v1797141432/music-albums/channel-orange.jpg"
             },
             {
               "label": "The Dark Side of the Moon",
               "note": "Pink Floyd, 1973",
-              "section": "Favourite albums"
+              "section": "Favourite albums",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_center,w_500,f_auto,q_auto/v1797141437/music-albums/the-dark-side-of-the-moon.jpg"
             },
             {
               "label": "Wish You Were Here",
               "note": "Pink Floyd, 1975",
-              "section": "Favourite albums"
+              "section": "Favourite albums",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_center,w_500,f_auto,q_auto/v1797141326/music-albums/wish-you-were-here.jpg"
             },
             {
               "label": "Souvlaki",
               "note": "Slowdive, 1993",
-              "section": "Favourite albums"
+              "section": "Favourite albums",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_center,w_500,f_auto,q_auto/v1797141329/music-albums/souvlaki.jpg"
             },
             {
               "label": "Ultraviolence",
               "note": "Lana Del Rey, 2014",
-              "section": "Favourite albums"
+              "section": "Favourite albums",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_center,w_500,f_auto,q_auto/v1797141332/music-albums/ultraviolence.jpg"
             },
             {
               "label": "IGOR",
               "note": "Tyler, the Creator, 2019",
-              "section": "Favourite albums"
+              "section": "Favourite albums",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_center,w_500,f_auto,q_auto/v1797141442/music-albums/igor.jpg"
             },
             {
               "label": "Love Deluxe",
               "note": "Sade, 1992",
-              "section": "Favourite albums"
+              "section": "Favourite albums",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_center,w_500,f_auto,q_auto/v1797141337/music-albums/love-deluxe.jpg"
             },
             {
               "label": "Graduation",
               "note": "Kanye West, 2007",
-              "section": "Favourite albums"
+              "section": "Favourite albums",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_center,w_500,f_auto,q_auto/v1797141340/music-albums/graduation.jpg"
             }
           ]
         },
