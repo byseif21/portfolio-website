@@ -88,14 +88,7 @@
               "label": "Marwan Pablo",
               "section": "Artists",
               "note": "Arabic artist",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797145971/music-people/marwan-pablo.jpg"
-            },
-            {
-              "label": "The Weeknd",
-              "section": "Artists",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140123/music-people/the-weeknd.jpg",
-              "credit": "Brian Ziff, CC BY-SA 4.0",
-              "creditUrl": "https://commons.wikimedia.org/wiki/File:The_Weeknd_Portrait_by_Brian_Ziff.jpg"
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797154577/Main-Cover.jpg"
             },
             {
               "label": "Frank Ocean",
@@ -126,6 +119,13 @@
               "creditUrl": "https://commons.wikimedia.org/wiki/File:Lana_Del_Rey_Seattle.jpg"
             },
             {
+              "label": "The Weeknd",
+              "section": "Artists",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140123/music-people/the-weeknd.jpg",
+              "credit": "Brian Ziff, CC BY-SA 4.0",
+              "creditUrl": "https://commons.wikimedia.org/wiki/File:The_Weeknd_Portrait_by_Brian_Ziff.jpg"
+            },
+            {
               "label": "Gigi Perez",
               "section": "Artists",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140135/music-people/gigi-perez.jpg",
@@ -149,14 +149,14 @@
             {
               "label": "Lil Peep",
               "section": "Artists",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140170/music-people/lil-peep.png",
-              "credit": "Miller Rodríguez (Pretty Puke), CC BY-SA 3.0",
-              "creditUrl": "https://commons.wikimedia.org/wiki/File:Lil-Peep_PrettyPuke_Photoshoot.png"
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797153868/ab6761610000e5eb3d9d59e200e82fa53d8781a1.jpg",
+              "credit": "",
+              "creditUrl": ""
             },
             {
               "label": "Lil Darkie",
               "section": "Artists",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797145971/music-people/lil-darkie.jpg"
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797153801/huge_avatar.jpg"
             },
             {
               "label": "Celeste",
@@ -168,7 +168,7 @@
             {
               "label": "Saint Avangeline",
               "section": "Artists",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797145970/music-people/saint-avangeline.jpg"
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797155205/d7a4ce15f480312ea0053416ffe72a17.409x409x1.jpg"
             },
             {
               "label": "Joji",
@@ -191,9 +191,18 @@
               "creditUrl": "https://commons.wikimedia.org/wiki/File:Libanesiska_indiegruppen_Mashrou%E2%80%99_Leila.jpg"
             },
             {
+              "label": "Cairokee",
+              "section": "Bands",
+              "note": "Arabic band",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797142532/music-people/cairokee.jpg",
+              "credit": "Tamer Gunner, CC BY-SA 4.0",
+              "creditUrl": "https://commons.wikimedia.org/wiki/File:Cairokee.band.jpg"
+            },
+            {
               "label": "Al Massrieen",
               "section": "Bands",
-              "note": "Arabic band"
+              "note": "Arabic band",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797153670/images_2.jpg"
             },
             {
               "label": "Akher Zapheer",
@@ -202,6 +211,14 @@
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140203/music-people/akher-zapheer.jpg",
               "credit": "Stringsaeed, CC BY-SA 4.0",
               "creditUrl": "https://commons.wikimedia.org/wiki/File:Akher_Zapheer_2016.jpg"
+            },
+            {
+              "label": "JadaL",
+              "section": "Bands",
+              "note": "Arabic band",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797143477/music-people/jadal.jpg",
+              "credit": "Enas El Masry, CC BY-SA 4.0",
+              "creditUrl": "https://commons.wikimedia.org/wiki/File:Contemporary_Arabic_Rock_Lead_Singer_Mahmoud_Radaideh_of_Jadal_Band.jpg"
             },
             {
               "label": "The Neighbourhood",
@@ -266,22 +283,6 @@
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797142471/music-people/radiohead.jpg",
               "credit": "Raph_PH, CC BY 4.0",
               "creditUrl": "https://commons.wikimedia.org/wiki/File:RadioheadO2211125_composite.jpg"
-            },
-            {
-              "label": "JadaL",
-              "section": "Bands",
-              "note": "Arabic band",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797143477/music-people/jadal.jpg",
-              "credit": "Enas El Masry, CC BY-SA 4.0",
-              "creditUrl": "https://commons.wikimedia.org/wiki/File:Contemporary_Arabic_Rock_Lead_Singer_Mahmoud_Radaideh_of_Jadal_Band.jpg"
-            },
-            {
-              "label": "Cairokee",
-              "section": "Bands",
-              "note": "Arabic band",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797142532/music-people/cairokee.jpg",
-              "credit": "Tamer Gunner, CC BY-SA 4.0",
-              "creditUrl": "https://commons.wikimedia.org/wiki/File:Cairokee.band.jpg"
             },
             {
               "label": "Empire of the Sun",
@@ -426,12 +427,6 @@
           "phrase": "movies",
           "items": [
             {
-              "label": "Dune: Part Two",
-              "note": "10/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143918/music-screen/dune-part-two.jpg",
-              "shape": "poster"
-            },
-            {
               "label": "The Shawshank Redemption",
               "note": "10/10",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143950/music-screen/the-shawshank-redemption.jpg",
@@ -444,45 +439,9 @@
               "shape": "poster"
             },
             {
-              "label": "Oppenheimer",
-              "note": "10/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143959/music-screen/oppenheimer.jpg",
-              "shape": "poster"
-            },
-            {
               "label": "Fight Club",
               "note": "10/10",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143963/music-screen/fight-club.jpg",
-              "shape": "poster"
-            },
-            {
-              "label": "The Perks of Being a Wallflower",
-              "note": "10/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144024/music-screen/the-perks-of-being-a-wallflower.jpg",
-              "shape": "poster"
-            },
-            {
-              "label": "The Elephant Man",
-              "note": "10/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144028/music-screen/the-elephant-man.jpg",
-              "shape": "poster"
-            },
-            {
-              "label": "The Odyssey",
-              "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144033/music-screen/the-odyssey.jpg",
-              "shape": "poster"
-            },
-            {
-              "label": "Dune",
-              "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144037/music-screen/dune.jpg",
-              "shape": "poster"
-            },
-            {
-              "label": "Interstellar",
-              "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144042/music-screen/interstellar.jpg",
               "shape": "poster"
             },
             {
@@ -492,21 +451,75 @@
               "shape": "poster"
             },
             {
+              "label": "The Elephant Man",
+              "note": "10/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144028/music-screen/the-elephant-man.jpg",
+              "shape": "poster"
+            },
+            {
+              "label": "Oppenheimer",
+              "note": "10/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143959/music-screen/oppenheimer.jpg",
+              "shape": "poster"
+            },
+            {
+              "label": "Dune: Part Two",
+              "note": "10/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143918/music-screen/dune-part-two.jpg",
+              "shape": "poster"
+            },
+            {
+              "label": "Dune",
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144037/music-screen/dune.jpg",
+              "shape": "poster"
+            },
+            {
+              "label": "The Odyssey",
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144033/music-screen/the-odyssey.jpg",
+              "shape": "poster"
+            },
+            {
+              "label": "Interstellar",
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144042/music-screen/interstellar.jpg",
+              "shape": "poster"
+            },
+            {
               "label": "Seven",
               "note": "9/10",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144078/music-screen/seven.jpg",
               "shape": "poster"
             },
             {
-              "label": "Whiplash",
-              "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144082/music-screen/whiplash.jpg",
+              "label": "The Perks of Being a Wallflower",
+              "note": "10/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144024/music-screen/the-perks-of-being-a-wallflower.jpg",
               "shape": "poster"
             },
             {
               "label": "The Silence of the Lambs",
               "note": "9/10",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144087/music-screen/the-silence-of-the-lambs.jpg",
+              "shape": "poster"
+            },
+            {
+              "label": "Heretic",
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144203/music-screen/heretic.jpg",
+              "shape": "poster"
+            },
+            {
+              "label": "Joker",
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144207/music-screen/joker.jpg",
+              "shape": "poster"
+            },
+            {
+              "label": "Whiplash",
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144082/music-screen/whiplash.jpg",
               "shape": "poster"
             },
             {
@@ -534,33 +547,9 @@
               "shape": "poster"
             },
             {
-              "label": "The Godfather Part II",
-              "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144136/music-screen/the-godfather-part-ii.jpg",
-              "shape": "poster"
-            },
-            {
-              "label": "Spider-Man",
-              "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144141/music-screen/spider-man.jpg",
-              "shape": "poster"
-            },
-            {
               "label": "Mulholland Drive",
               "note": "9/10",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144198/music-screen/mulholland-drive.png",
-              "shape": "poster"
-            },
-            {
-              "label": "Heretic",
-              "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144203/music-screen/heretic.jpg",
-              "shape": "poster"
-            },
-            {
-              "label": "Joker",
-              "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144207/music-screen/joker.jpg",
               "shape": "poster"
             },
             {
@@ -570,9 +559,24 @@
               "shape": "poster"
             },
             {
-              "label": "WALL·E",
+              "label": "Waves",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797145459/music-screen/waves.jpg",
+              "shape": "poster"
+            },
+            {
+              "label": "All the Bright Places",
               "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144256/music-screen/wall-e.jpg",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144374/music-screen/all-the-bright-places.jpg",
+              "shape": "poster"
+            },
+            {
+              "label": "Hot Summer Nights",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797145464/music-screen/hot-summer-nights.jpg",
+              "shape": "poster"
+            },
+            {
+              "label": "14+",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797145468/music-screen/14.jpg",
               "shape": "poster"
             },
             {
@@ -588,45 +592,24 @@
               "shape": "poster"
             },
             {
-              "label": "Miracle in Cell No. 7",
-              "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144371/music-screen/miracle-in-cell-no-7.jpg",
-              "shape": "poster"
-            },
-            {
-              "label": "All the Bright Places",
-              "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144374/music-screen/all-the-bright-places.jpg",
-              "shape": "poster"
-            },
-            {
               "label": "Surf's Up",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797145455/music-screen/surf-s-up.jpg",
               "shape": "poster"
             },
             {
-              "label": "Waves",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797145459/music-screen/waves.jpg",
-              "shape": "poster"
-            },
-            {
-              "label": "Hot Summer Nights",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797145464/music-screen/hot-summer-nights.jpg",
-              "shape": "poster"
-            },
-            {
-              "label": "14+",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797145468/music-screen/14.jpg",
-              "shape": "poster"
-            },
-            {
-              "label": "Kingdom of Heaven",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797145472/music-screen/kingdom-of-heaven.jpg",
+              "label": "WALL·E",
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144256/music-screen/wall-e.jpg",
               "shape": "poster"
             },
             {
               "label": "Treasure Planet",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797145503/music-screen/treasure-planet.jpg",
+              "shape": "poster"
+            },
+            {
+              "label": "Kingdom of Heaven",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797145472/music-screen/kingdom-of-heaven.jpg",
               "shape": "poster"
             }
           ]
@@ -637,56 +620,42 @@
             {
               "label": "Breaking Bad",
               "note": "10/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143582/music-screen/breaking-bad.jpg",
-              "shape": "square"
-            },
-            {
-              "label": "Attack on Titan",
-              "note": "10/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143585/music-screen/attack-on-titan.jpg",
-              "shape": "square"
-            },
-            {
-              "label": "The Wire",
-              "note": "10/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143588/music-screen/the-wire.jpg",
-              "shape": "square"
-            },
-            {
-              "label": "Game of Thrones",
-              "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143590/music-screen/game-of-thrones.jpg",
-              "shape": "square"
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143582/music-screen/breaking-bad.jpg"
             },
             {
               "label": "Better Call Saul",
               "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143593/music-screen/better-call-saul.jpg",
-              "shape": "square"
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143593/music-screen/better-call-saul.jpg"
+            },
+            {
+              "label": "The Wire",
+              "note": "10/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143588/music-screen/the-wire.jpg"
+            },
+            {
+              "label": "Game of Thrones",
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797155488/135455.jpg"
             },
             {
               "label": "A Knight of the Seven Kingdoms",
               "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143596/music-screen/a-knight-of-the-seven-kingdoms.jpg",
-              "shape": "square"
-            },
-            {
-              "label": "The Last of Us",
-              "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143599/music-screen/the-last-of-us.jpg",
-              "shape": "square"
-            },
-            {
-              "label": "Peaky Blinders",
-              "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143602/music-screen/peaky-blinders.jpg",
-              "shape": "square"
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143596/music-screen/a-knight-of-the-seven-kingdoms.jpg"
             },
             {
               "label": "Twin Peaks",
               "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143604/music-screen/twin-peaks.jpg",
-              "shape": "square"
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797154927/MV5BMTExNzk2NjcxNTNeQTJeQWpwZ15BbWU4MDcxOTczOTIx._V1_.jpg"
+            },
+            {
+              "label": "Attack on Titan",
+              "note": "10/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797153195/MV5BZjliODY5MzQtMmViZC00MTZmLWFhMWMtMjMwM2I3OGY1MTRiXkEyXkFqcGc._V1_.jpg"
+            },
+            {
+              "label": "Peaky Blinders",
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143602/music-screen/peaky-blinders.jpg"
             },
             {
               "label": "Banshee",
@@ -695,21 +664,21 @@
             {
               "label": "The Penguin",
               "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143609/music-screen/the-penguin.jpg",
-              "shape": "square"
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143609/music-screen/the-penguin.jpg"
             },
             {
               "label": "Snowfall",
               "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143613/music-screen/snowfall.jpg",
-              "shape": "square"
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797153053/y7ntzl7msias6o7dvdbng7xfycr.avif"
             },
             {
-              "label": "Ein Sehreya",
-              "note": "9/10"
+              "label": "Wayne",
+              "audio": "",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797153115/CIACEPACOgUxLjEuOQ.webp"
             },
             {
-              "label": "Wayne"
+              "label": "The Sopranos",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797153430/images_1.jpg"
             }
           ]
         }
