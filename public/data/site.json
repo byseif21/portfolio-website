@@ -155,6 +155,32 @@
               "creditUrl": "https://commons.wikimedia.org/wiki/File:Lil-Peep_PrettyPuke_Photoshoot.png"
             },
             {
+              "label": "Lil Darkie",
+              "section": "Artists"
+            },
+            {
+              "label": "Celeste",
+              "section": "Artists",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797142625/music-people/celeste.jpg",
+              "credit": "Fab_Photo_29, CC BY-SA 2.0",
+              "creditUrl": "https://commons.wikimedia.org/wiki/File:Festival_des_Vieilles_Charrues_2022_-_Celeste_-_048.jpg"
+            },
+            {
+              "label": "Saint Avangeline",
+              "section": "Artists"
+            },
+            {
+              "label": "Joji",
+              "section": "Artists",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797142621/music-people/joji.png",
+              "credit": "Samuel Kenwright, CC BY 2.0",
+              "creditUrl": "https://commons.wikimedia.org/wiki/File:Joji_Performing_Live_in_2018_(cropped).png"
+            },
+            {
+              "label": "Avenoir",
+              "section": "Artists"
+            },
+            {
               "label": "Mashrou’ Leila",
               "section": "Bands",
               "note": "Arabic band",
@@ -214,6 +240,59 @@
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140187/music-people/slowdive.jpg",
               "credit": "Bene Riobó, CC BY-SA 3.0",
               "creditUrl": "https://commons.wikimedia.org/wiki/File:Slowdive_Primavera.jpg"
+            },
+            {
+              "label": "Arctic Monkeys",
+              "section": "Bands",
+              "note": "Band",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797142457/music-people/arctic-monkeys.jpg",
+              "credit": "Bill Ebbesen, CC BY 3.0",
+              "creditUrl": "https://commons.wikimedia.org/wiki/File:Arctic_Monkeys_-_Orange_Stage_-_Roskilde_Festival_2014.jpg"
+            },
+            {
+              "label": "Nirvana",
+              "section": "Bands",
+              "note": "Band",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797142463/music-people/nirvana.jpg",
+              "credit": "P.B. Rage from USA, CC BY-SA 2.0",
+              "creditUrl": "https://commons.wikimedia.org/wiki/File:Nirvana_around_1992.jpg"
+            },
+            {
+              "label": "Radiohead",
+              "section": "Bands",
+              "note": "Band",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797142471/music-people/radiohead.jpg",
+              "credit": "Raph_PH, CC BY 4.0",
+              "creditUrl": "https://commons.wikimedia.org/wiki/File:RadioheadO2211125_composite.jpg"
+            },
+            {
+              "label": "JadaL",
+              "section": "Bands",
+              "note": "Arabic band"
+            },
+            {
+              "label": "Cairokee",
+              "section": "Bands",
+              "note": "Arabic band",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797142532/music-people/cairokee.jpg",
+              "credit": "Tamer Gunner, CC BY-SA 4.0",
+              "creditUrl": "https://commons.wikimedia.org/wiki/File:Cairokee.band.jpg"
+            },
+            {
+              "label": "Empire of the Sun",
+              "section": "Bands",
+              "note": "Band",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797142538/music-people/empire-of-the-sun.jpg",
+              "credit": "Stusev, CC BY 2.0",
+              "creditUrl": "https://commons.wikimedia.org/wiki/File:Empireofthesun1.jpg"
+            },
+            {
+              "label": "One Direction",
+              "section": "Bands",
+              "note": "Band",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797142573/music-people/one-direction.jpg",
+              "credit": "javierosh (Flickr), CC BY 2.0",
+              "creditUrl": "https://commons.wikimedia.org/wiki/File:OnedirectionWWATchile_(cropped).jpg"
             },
             {
               "label": "To Pimp a Butterfly",
