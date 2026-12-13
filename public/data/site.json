@@ -178,6 +178,225 @@
       ]
     },
     {
+      "name": "Movies and series",
+      "groups": [
+        {
+          "phrase": "movies",
+          "items": [
+            {
+              "label": "Dune: Part Two",
+              "note": "10/10"
+            },
+            {
+              "label": "The Shawshank Redemption",
+              "note": "10/10"
+            },
+            {
+              "label": "The Godfather",
+              "note": "10/10"
+            },
+            {
+              "label": "Oppenheimer",
+              "note": "10/10"
+            },
+            {
+              "label": "Fight Club",
+              "note": "10/10"
+            },
+            {
+              "label": "The Lion King",
+              "note": "10/10"
+            },
+            {
+              "label": "The Perks of Being a Wallflower",
+              "note": "10/10"
+            },
+            {
+              "label": "The Elephant Man",
+              "note": "10/10"
+            },
+            {
+              "label": "The Odyssey",
+              "note": "9/10"
+            },
+            {
+              "label": "Dune",
+              "note": "9/10"
+            },
+            {
+              "label": "Interstellar",
+              "note": "9/10"
+            },
+            {
+              "label": "The Dark Knight",
+              "note": "9/10"
+            },
+            {
+              "label": "Seven",
+              "note": "9/10"
+            },
+            {
+              "label": "Whiplash",
+              "note": "9/10"
+            },
+            {
+              "label": "The Silence of the Lambs",
+              "note": "9/10"
+            },
+            {
+              "label": "The Wolf of Wall Street",
+              "note": "9/10"
+            },
+            {
+              "label": "Léon: The Professional",
+              "note": "9/10"
+            },
+            {
+              "label": "Scarface",
+              "note": "9/10"
+            },
+            {
+              "label": "Harry Potter and the Prisoner of Azkaban",
+              "note": "9/10"
+            },
+            {
+              "label": "The Godfather Part II",
+              "note": "9/10"
+            },
+            {
+              "label": "Spider-Man",
+              "note": "9/10"
+            },
+            {
+              "label": "Mulholland Drive",
+              "note": "9/10"
+            },
+            {
+              "label": "Heretic",
+              "note": "9/10"
+            },
+            {
+              "label": "Joker",
+              "note": "9/10"
+            },
+            {
+              "label": "Baby Driver",
+              "note": "9/10"
+            },
+            {
+              "label": "Cars",
+              "note": "9/10"
+            },
+            {
+              "label": "Ratatouille",
+              "note": "9/10"
+            },
+            {
+              "label": "Toy Story",
+              "note": "9/10"
+            },
+            {
+              "label": "WALL·E",
+              "note": "9/10"
+            },
+            {
+              "label": "The Others",
+              "note": "9/10"
+            },
+            {
+              "label": "Up",
+              "note": "9/10"
+            },
+            {
+              "label": "How to Train Your Dragon",
+              "note": "9/10"
+            },
+            {
+              "label": "Monsters, Inc.",
+              "note": "9/10"
+            },
+            {
+              "label": "Star Wars: Episode III - Revenge of the Sith",
+              "note": "9/10"
+            },
+            {
+              "label": "Toy Story 3",
+              "note": "9/10"
+            },
+            {
+              "label": "Kung Fu Panda",
+              "note": "9/10"
+            },
+            {
+              "label": "Miracle in Cell No. 7",
+              "note": "9/10"
+            },
+            {
+              "label": "All the Bright Places",
+              "note": "9/10"
+            }
+          ]
+        },
+        {
+          "phrase": "series",
+          "items": [
+            {
+              "label": "Breaking Bad",
+              "note": "10/10"
+            },
+            {
+              "label": "Attack on Titan",
+              "note": "10/10"
+            },
+            {
+              "label": "The Wire",
+              "note": "10/10"
+            },
+            {
+              "label": "Game of Thrones",
+              "note": "9/10"
+            },
+            {
+              "label": "Better Call Saul",
+              "note": "9/10"
+            },
+            {
+              "label": "A Knight of the Seven Kingdoms",
+              "note": "9/10"
+            },
+            {
+              "label": "The Last of Us",
+              "note": "9/10"
+            },
+            {
+              "label": "Peaky Blinders",
+              "note": "9/10"
+            },
+            {
+              "label": "Twin Peaks",
+              "note": "9/10"
+            },
+            {
+              "label": "Banshee",
+              "note": "9/10"
+            },
+            {
+              "label": "The Penguin",
+              "note": "9/10"
+            },
+            {
+              "label": "Snowfall",
+              "note": "9/10"
+            },
+            {
+              "label": "Ein Sehreya",
+              "note": "9/10"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Sport, football most of all",
       "groups": []
     },
