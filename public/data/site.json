@@ -20,57 +20,11 @@
       "url": "https://www.instagram.com/byseif21/"
     }
   ],
-  "layers": [
+  "education": [
     {
-      "name": "Interface",
-      "tools": [
-        "React",
-        "Next.js",
-        "Expo / React Native",
-        "Tailwind",
-        "Bootstrap",
-        "HTML",
-        "CSS",
-        "SCSS",
-        "PostCSS",
-        "Chart.js",
-        "Three.js",
-        "React Three Fiber",
-        "JavaScript"
-      ]
-    },
-    {
-      "name": "Server",
-      "tools": [
-        "TypeScript",
-        "Python",
-        "FastAPI",
-        "Node.js",
-        "Express",
-        "Fastify",
-        "C#",
-        "ASP.NET",
-        "Entity Framework",
-        "Drizzle",
-        "Medusa",
-        "Puppeteer"
-      ]
-    },
-    {
-      "name": "Data",
-      "tools": [
-        "PostgreSQL",
-        "SQL Server",
-        "MongoDB",
-        "Firebase",
-        "Supabase",
-        "Cloudflare R2",
-        "Cloudinary"
-      ]
-    },
-    {
-      "name": "Tooling & hosting",
-      "tools": []
+      "degree": "Computer Networks and Communications Engineering",
+      "school": "KMA",
+      "years": "2021 – 2026"
     }
   ],
   "languages": [
@@ -177,7 +131,42 @@
         },
         {
           "phrase": "making it",
-          "items": []
+          "items": [
+            {
+              "audio": "https://res.cloudinary.com/szbnwqtm/video/upload/v1797135889/BITCH_DONT_KILL_MY_VIBE_KENDRICK.mp3",
+              "label": "B*h Don't K*ll My Vibe remake",
+              "note": "K.",
+              "start": 115,
+              "end": 143,
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797136347/artworks-y16xy2sfIpMnplQP-9BvhaA-t500x500.jpg"
+            },
+            {
+              "audio": "https://res.cloudinary.com/szbnwqtm/video/upload/v1797135876/father_stretch_my_hands.mp3",
+              "label": "Father Starch My Hands",
+              "note": "Ye",
+              "image": "/img/music/father-stretch-my-hands.svg"
+            },
+            {
+              "label": "Perfect 6",
+              "note": "Me",
+              "audio": "https://res.cloudinary.com/szbnwqtm/video/upload/v1797135881/Perfect_6.mp3",
+              "start": 130,
+              "end": 160,
+              "image": "/img/music/perfect-6.svg"
+            },
+            {
+              "audio": "https://res.cloudinary.com/szbnwqtm/video/upload/v1797135874/Project_19.mp3",
+              "label": "Project_19",
+              "note": "Me",
+              "image": "/img/music/project-19.svg"
+            },
+            {
+              "label": "Project_16",
+              "note": "Me",
+              "audio": "https://res.cloudinary.com/szbnwqtm/video/upload/v1797135875/Project_16.mp3",
+              "image": "/img/music/project-16.svg"
+            }
+          ]
         }
       ]
     },
@@ -439,11 +428,57 @@
       "groups": []
     }
   ],
-  "education": [
+  "layers": [
     {
-      "degree": "Computer Networks and Communications Engineering",
-      "school": "KMA",
-      "years": "2021 – 2026"
+      "name": "Interface",
+      "tools": [
+        "React",
+        "Next.js",
+        "Expo / React Native",
+        "Tailwind",
+        "Bootstrap",
+        "HTML",
+        "CSS",
+        "SCSS",
+        "PostCSS",
+        "Chart.js",
+        "Three.js",
+        "React Three Fiber",
+        "JavaScript"
+      ]
+    },
+    {
+      "name": "Server",
+      "tools": [
+        "TypeScript",
+        "Python",
+        "FastAPI",
+        "Node.js",
+        "Express",
+        "Fastify",
+        "C#",
+        "ASP.NET",
+        "Entity Framework",
+        "Drizzle",
+        "Medusa",
+        "Puppeteer"
+      ]
+    },
+    {
+      "name": "Data",
+      "tools": [
+        "PostgreSQL",
+        "SQL Server",
+        "MongoDB",
+        "Firebase",
+        "Supabase",
+        "Cloudflare R2",
+        "Cloudinary"
+      ]
+    },
+    {
+      "name": "Tooling & hosting",
+      "tools": []
     }
   ]
 }
