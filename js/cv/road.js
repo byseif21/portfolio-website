@@ -111,7 +111,9 @@ export function initRoad({ roles, projects }) {
   const root = $('road');
   const cv = $('road-canvas');
   const ctx = cv?.getContext('2d');
-  if (!root || !ctx || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!root || !ctx) return;
+  // phones and reduced motion get the plain list instead.
+  if (matchMedia('(prefers-reduced-motion: reduce), (max-width: 800px)').matches) return;
 
   const items = buildItems(roles, projects);
   if (items.length < 2) return;
@@ -155,7 +157,7 @@ export function initRoad({ roles, projects }) {
   const cardEl = $('road-card');
   const thumb = $('road-thumb');
   const hint = $('road-hint');
-  track.style.setProperty('--len', clamp(total / 4, 600, 1200));
+  track.style.setProperty('--len', clamp(total / 7, 450, 800));
 
   const stops = $('road-stops');
   stops.innerHTML = items
@@ -472,7 +474,7 @@ export function initRoad({ roles, projects }) {
       const idx = Math.floor(pos / SEG);
       bgShift += segs[idx].curve * speed * 90;
       const playerX =
-        Math.sin(pos / 420) * 0.22 * Math.min(1, Math.abs(speed) * 6) + segs[idx].curve * -0.012;
+        Math.sin(pos / 420) * 0.07 * Math.min(1, Math.abs(speed) * 6) + segs[idx].curve * -0.006;
       draw(pos, speed, playerX);
       hud(pos);
       dirty = false;
