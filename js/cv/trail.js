@@ -10,6 +10,9 @@ const TILES = ['sig', 'fg', 'card'];
 const clip = createClipPlayer();
 document.addEventListener('visibilitychange', () => document.hidden && clip.stop());
 
+const SHAPES = { square: ' sq', poster: ' po' };
+const shapeOf = (item) => SHAPES[item.shape] ?? '';
+
 const shuffled = (list) => {
   const a = [...list];
   for (let i = a.length - 1; i > 0; i--) {
@@ -85,8 +88,8 @@ export function initTrail(hobbies, list) {
                 const quiet = !!it.note && title.toLowerCase().startsWith(it.note.toLowerCase());
                 const html = cardHtml(it, i, quiet);
                 return it.audio
-                  ? `<li class="card${it.shape === 'square' ? ' sq' : ''}"><button type="button" class="play" data-i="${i}" aria-label="Play ${esc(it.label ?? '')}">${html}</button></li>`
-                  : `<li class="card${it.shape === 'square' ? ' sq' : ''}">${html}</li>`;
+                  ? `<li class="card${shapeOf(it)}"><button type="button" class="play" data-i="${i}" aria-label="Play ${esc(it.label ?? '')}">${html}</button></li>`
+                  : `<li class="card${shapeOf(it)}">${html}</li>`;
               })
               .join('')
           );
@@ -145,7 +148,7 @@ export function initTrail(hobbies, list) {
         el.style.top = `${y}px`;
         el.style.setProperty('--tilt', `${(Math.random() * 16 - 8).toFixed(1)}deg`);
         const item = order[count % order.length];
-        if (item.shape === 'square') el.classList.add('sq');
+        if (shapeOf(item)) el.classList.add(shapeOf(item).trim());
         el.innerHTML = cardHtml(item, count);
         count++;
         layer.append(el);

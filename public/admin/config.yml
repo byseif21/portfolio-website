@@ -287,10 +287,10 @@ collections:
                           name: shape,
                           label: Card shape,
                           widget: select,
-                          options: [portrait, square],
+                          options: [portrait, square, poster],
                           default: portrait,
                           required: false,
-                          hint: 'Use square for album covers so nothing is cut off.',
+                          hint: 'Square for album covers, poster for film posters, so nothing is cut off.',
                         }
                       - {
                           name: section,

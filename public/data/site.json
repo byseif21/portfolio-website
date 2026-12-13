@@ -79,7 +79,10 @@
             {
               "label": "Lege-Cy",
               "section": "Artists",
-              "note": "Arabic artist"
+              "note": "Arabic artist",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797143474/music-people/lege-cy.jpg",
+              "credit": "Legecyland, CC BY-SA 4.0",
+              "creditUrl": "https://commons.wikimedia.org/wiki/File:Lege-Cy.jpg"
             },
             {
               "label": "Marwan Pablo",
@@ -178,7 +181,10 @@
             },
             {
               "label": "Avenoir",
-              "section": "Artists"
+              "section": "Artists",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797143443/music-people/avenoir.jpg",
+              "credit": "AvenoirXO, CC BY-SA 4.0",
+              "creditUrl": "https://commons.wikimedia.org/wiki/File:Avenoir_Pic.jpg"
             },
             {
               "label": "Mashrou’ Leila",
@@ -268,7 +274,10 @@
             {
               "label": "JadaL",
               "section": "Bands",
-              "note": "Arabic band"
+              "note": "Arabic band",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797143477/music-people/jadal.jpg",
+              "credit": "Enas El Masry, CC BY-SA 4.0",
+              "creditUrl": "https://commons.wikimedia.org/wiki/File:Contemporary_Arabic_Rock_Lead_Singer_Mahmoud_Radaideh_of_Jadal_Band.jpg"
             },
             {
               "label": "Cairokee",
@@ -422,155 +431,231 @@
           "items": [
             {
               "label": "Dune: Part Two",
-              "note": "10/10"
+              "note": "10/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143918/music-screen/dune-part-two.jpg",
+              "shape": "poster"
             },
             {
               "label": "The Shawshank Redemption",
-              "note": "10/10"
+              "note": "10/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143950/music-screen/the-shawshank-redemption.jpg",
+              "shape": "poster"
             },
             {
               "label": "The Godfather",
-              "note": "10/10"
+              "note": "10/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143954/music-screen/the-godfather.jpg",
+              "shape": "poster"
             },
             {
               "label": "Oppenheimer",
-              "note": "10/10"
+              "note": "10/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143959/music-screen/oppenheimer.jpg",
+              "shape": "poster"
             },
             {
               "label": "Fight Club",
-              "note": "10/10"
+              "note": "10/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143963/music-screen/fight-club.jpg",
+              "shape": "poster"
             },
             {
               "label": "The Lion King",
-              "note": "10/10"
+              "note": "10/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143967/music-screen/the-lion-king.jpg",
+              "shape": "poster"
             },
             {
               "label": "The Perks of Being a Wallflower",
-              "note": "10/10"
+              "note": "10/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144024/music-screen/the-perks-of-being-a-wallflower.jpg",
+              "shape": "poster"
             },
             {
               "label": "The Elephant Man",
-              "note": "10/10"
+              "note": "10/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144028/music-screen/the-elephant-man.jpg",
+              "shape": "poster"
             },
             {
               "label": "The Odyssey",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144033/music-screen/the-odyssey.jpg",
+              "shape": "poster"
             },
             {
               "label": "Dune",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144037/music-screen/dune.jpg",
+              "shape": "poster"
             },
             {
               "label": "Interstellar",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144042/music-screen/interstellar.jpg",
+              "shape": "poster"
             },
             {
               "label": "The Dark Knight",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144074/music-screen/the-dark-knight.jpg",
+              "shape": "poster"
             },
             {
               "label": "Seven",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144078/music-screen/seven.jpg",
+              "shape": "poster"
             },
             {
               "label": "Whiplash",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144082/music-screen/whiplash.jpg",
+              "shape": "poster"
             },
             {
               "label": "The Silence of the Lambs",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144087/music-screen/the-silence-of-the-lambs.jpg",
+              "shape": "poster"
             },
             {
               "label": "The Wolf of Wall Street",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144091/music-screen/the-wolf-of-wall-street.png",
+              "shape": "poster"
             },
             {
               "label": "Léon: The Professional",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144123/music-screen/l-on-the-professional.jpg",
+              "shape": "poster"
             },
             {
               "label": "Scarface",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144127/music-screen/scarface.jpg",
+              "shape": "poster"
             },
             {
               "label": "Harry Potter and the Prisoner of Azkaban",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144132/music-screen/harry-potter-and-the-prisoner-of-azkaban.jpg",
+              "shape": "poster"
             },
             {
               "label": "The Godfather Part II",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144136/music-screen/the-godfather-part-ii.jpg",
+              "shape": "poster"
             },
             {
               "label": "Spider-Man",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144141/music-screen/spider-man.jpg",
+              "shape": "poster"
             },
             {
               "label": "Mulholland Drive",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144198/music-screen/mulholland-drive.png",
+              "shape": "poster"
             },
             {
               "label": "Heretic",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144203/music-screen/heretic.jpg",
+              "shape": "poster"
             },
             {
               "label": "Joker",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144207/music-screen/joker.jpg",
+              "shape": "poster"
             },
             {
               "label": "Baby Driver",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144211/music-screen/baby-driver.jpg",
+              "shape": "poster"
             },
             {
               "label": "Cars",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144216/music-screen/cars.jpg",
+              "shape": "poster"
             },
             {
               "label": "Ratatouille",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144247/music-screen/ratatouille.jpg",
+              "shape": "poster"
             },
             {
               "label": "Toy Story",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144251/music-screen/toy-story.jpg",
+              "shape": "poster"
             },
             {
               "label": "WALL·E",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144256/music-screen/wall-e.jpg",
+              "shape": "poster"
             },
             {
               "label": "The Others",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144260/music-screen/the-others.jpg",
+              "shape": "poster"
             },
             {
               "label": "Up",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144265/music-screen/up.jpg",
+              "shape": "poster"
             },
             {
               "label": "How to Train Your Dragon",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144322/music-screen/how-to-train-your-dragon.jpg",
+              "shape": "poster"
             },
             {
               "label": "Monsters, Inc.",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144326/music-screen/monsters-inc.jpg",
+              "shape": "poster"
             },
             {
               "label": "Star Wars: Episode III - Revenge of the Sith",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144330/music-screen/star-wars-episode-iii-revenge-of-the-sith.jpg",
+              "shape": "poster"
             },
             {
               "label": "Toy Story 3",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144335/music-screen/toy-story-3.jpg",
+              "shape": "poster"
             },
             {
               "label": "Kung Fu Panda",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144339/music-screen/kung-fu-panda.jpg",
+              "shape": "poster"
             },
             {
               "label": "Miracle in Cell No. 7",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144371/music-screen/miracle-in-cell-no-7.jpg",
+              "shape": "poster"
             },
             {
               "label": "All the Bright Places",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144374/music-screen/all-the-bright-places.jpg",
+              "shape": "poster"
             }
           ]
         },
@@ -579,39 +664,57 @@
           "items": [
             {
               "label": "Breaking Bad",
-              "note": "10/10"
+              "note": "10/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143582/music-screen/breaking-bad.jpg",
+              "shape": "square"
             },
             {
               "label": "Attack on Titan",
-              "note": "10/10"
+              "note": "10/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143585/music-screen/attack-on-titan.jpg",
+              "shape": "square"
             },
             {
               "label": "The Wire",
-              "note": "10/10"
+              "note": "10/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143588/music-screen/the-wire.jpg",
+              "shape": "square"
             },
             {
               "label": "Game of Thrones",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143590/music-screen/game-of-thrones.jpg",
+              "shape": "square"
             },
             {
               "label": "Better Call Saul",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143593/music-screen/better-call-saul.jpg",
+              "shape": "square"
             },
             {
               "label": "A Knight of the Seven Kingdoms",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143596/music-screen/a-knight-of-the-seven-kingdoms.jpg",
+              "shape": "square"
             },
             {
               "label": "The Last of Us",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143599/music-screen/the-last-of-us.jpg",
+              "shape": "square"
             },
             {
               "label": "Peaky Blinders",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143602/music-screen/peaky-blinders.jpg",
+              "shape": "square"
             },
             {
               "label": "Twin Peaks",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143604/music-screen/twin-peaks.jpg",
+              "shape": "square"
             },
             {
               "label": "Banshee",
@@ -619,11 +722,15 @@
             },
             {
               "label": "The Penguin",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143609/music-screen/the-penguin.jpg",
+              "shape": "square"
             },
             {
               "label": "Snowfall",
-              "note": "9/10"
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143613/music-screen/snowfall.jpg",
+              "shape": "square"
             },
             {
               "label": "Ein Sehreya",
