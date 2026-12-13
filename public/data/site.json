@@ -53,48 +53,33 @@
           "phrase": "listening to music",
           "items": [
             {
-              "label": "Mashrou’ Leila",
-              "section": "Arabic bands",
-              "note": "Arabic band"
-            },
-            {
-              "label": "Al Massrieen",
-              "section": "Arabic bands",
-              "note": "Arabic band"
-            },
-            {
-              "label": "Akher Zapheer",
-              "section": "Arabic bands",
-              "note": "Arabic band"
-            },
-            {
               "label": "Fairuz",
-              "section": "Arabic artists",
+              "section": "Artists",
               "note": "Arabic artist"
             },
             {
               "label": "George Wassouf",
-              "section": "Arabic artists",
+              "section": "Artists",
               "note": "Arabic artist"
             },
             {
               "label": "Kadim Al Sahir",
-              "section": "Arabic artists",
+              "section": "Artists",
               "note": "Arabic artist"
             },
             {
               "label": "Lege-Cy",
-              "section": "Arabic artists",
+              "section": "Artists",
               "note": "Arabic artist"
             },
             {
               "label": "Marwan Pablo",
-              "section": "Arabic artists",
+              "section": "Artists",
               "note": "Arabic artist"
             },
             {
               "label": "Mousa Sam",
-              "section": "Arabic artists",
+              "section": "Artists",
               "note": "Arabic artist"
             },
             {
@@ -132,6 +117,21 @@
             {
               "label": "Lil Peep",
               "section": "Artists"
+            },
+            {
+              "label": "Mashrou’ Leila",
+              "section": "Bands",
+              "note": "Arabic band"
+            },
+            {
+              "label": "Al Massrieen",
+              "section": "Bands",
+              "note": "Arabic band"
+            },
+            {
+              "label": "Akher Zapheer",
+              "section": "Bands",
+              "note": "Arabic band"
             },
             {
               "label": "The Neighbourhood",
