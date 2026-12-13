@@ -271,6 +271,19 @@ collections:
                       - { name: label, label: Text on the card, widget: string }
                       - { name: note, label: Small text under it, widget: string, required: false }
                       - {
+                          name: credit,
+                          label: Photo credit,
+                          widget: string,
+                          required: false,
+                          hint: 'For free-licence photos, like: Jane Doe, CC BY 2.0. Shown as a small line under the opened row.',
+                        }
+                      - {
+                          name: creditUrl,
+                          label: Photo credit link,
+                          widget: string,
+                          required: false,
+                        }
+                      - {
                           name: section,
                           label: Section,
                           widget: string,

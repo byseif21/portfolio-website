@@ -92,6 +92,19 @@ export function initTrail(hobbies, list) {
           );
         })
         .join('');
+      // free-licence photos have to be credited, so the opened row lists them under the cards.
+      const credits = items.filter((it) => it.image && it.credit);
+      if (credits.length) {
+        const links = credits.map((it) =>
+          it.creditUrl
+            ? `<a href="${esc(it.creditUrl)}" target="_blank" rel="noopener">${esc(it.label)}</a> (${esc(it.credit)})`
+            : `${esc(it.label)} (${esc(it.credit)})`
+        );
+        strip.insertAdjacentHTML(
+          'beforeend',
+          `<li class="strip-credit">Photos: ${links.join(', ')}.</li>`
+        );
+      }
       strip.addEventListener('click', async (e) => {
         const b = e.target.closest('.play');
         if (!b) return;

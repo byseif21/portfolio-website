@@ -55,17 +55,26 @@
             {
               "label": "Fairuz",
               "section": "Artists",
-              "note": "Arabic artist"
+              "note": "Arabic artist",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140116/music-people/fairuz.jpg",
+              "credit": "Wissam Chidiak, CC BY-SA 3.0",
+              "creditUrl": "https://commons.wikimedia.org/wiki/File:Fairuz_in_btd_concert_2001.jpg"
             },
             {
               "label": "George Wassouf",
               "section": "Artists",
-              "note": "Arabic artist"
+              "note": "Arabic artist",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140118/music-people/george-wassouf.jpg",
+              "credit": "Ahmed Zayer, CC BY 2.0",
+              "creditUrl": "https://commons.wikimedia.org/wiki/File:George_Wassouf.jpg"
             },
             {
               "label": "Kadim Al Sahir",
               "section": "Artists",
-              "note": "Arabic artist"
+              "note": "Arabic artist",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140121/music-people/kadim-al-sahir.jpg",
+              "credit": "Public domain",
+              "creditUrl": "https://commons.wikimedia.org/wiki/File:Kazem_Main.jpg"
             },
             {
               "label": "Lege-Cy",
@@ -84,44 +93,74 @@
             },
             {
               "label": "The Weeknd",
-              "section": "Artists"
+              "section": "Artists",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140123/music-people/the-weeknd.jpg",
+              "credit": "Brian Ziff, CC BY-SA 4.0",
+              "creditUrl": "https://commons.wikimedia.org/wiki/File:The_Weeknd_Portrait_by_Brian_Ziff.jpg"
             },
             {
               "label": "Frank Ocean",
-              "section": "Artists"
+              "section": "Artists",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140126/music-people/frank-ocean.jpg",
+              "credit": "Andras Ladocsi, CC BY-SA 4.0",
+              "creditUrl": "https://commons.wikimedia.org/wiki/File:Frank_Ocean_2022_Blonded.jpg"
             },
             {
               "label": "Kendrick Lamar",
-              "section": "Artists"
+              "section": "Artists",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140128/music-people/kendrick-lamar.jpg",
+              "credit": "Fuzheado, CC BY-SA 4.0",
+              "creditUrl": "https://commons.wikimedia.org/wiki/File:Pulitzer2018-portraits-kendrick-lamar.jpg"
             },
             {
               "label": "Adele",
-              "section": "Artists"
+              "section": "Artists",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140130/music-people/adele.jpg",
+              "credit": "Marc E., CC BY 2.0",
+              "creditUrl": "https://commons.wikimedia.org/wiki/File:Adele_2016.jpg"
             },
             {
               "label": "Lana Del Rey",
-              "section": "Artists"
+              "section": "Artists",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140133/music-people/lana-del-rey.jpg",
+              "credit": "Mike Monaghan from Seattle, United States, CC BY 2.0",
+              "creditUrl": "https://commons.wikimedia.org/wiki/File:Lana_Del_Rey_Seattle.jpg"
             },
             {
               "label": "Gigi Perez",
-              "section": "Artists"
+              "section": "Artists",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140135/music-people/gigi-perez.jpg",
+              "credit": "Justin Higuchi, CC BY 2.0",
+              "creditUrl": "https://commons.wikimedia.org/wiki/File:Gigi_Perez_@_Moroccan_Lounge_10_08_2024_(54229461564).jpg"
             },
             {
               "label": "Billie Eilish",
-              "section": "Artists"
+              "section": "Artists",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140138/music-people/billie-eilish.jpg",
+              "credit": "Raph_PH, CC BY 4.0",
+              "creditUrl": "https://commons.wikimedia.org/wiki/File:BillieEilishO2140725-39_-_54665577407_(cropped).jpg"
             },
             {
               "label": "Brent Faiyaz",
-              "section": "Artists"
+              "section": "Artists",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140167/music-people/brent-faiyaz.jpg",
+              "credit": "Shaheenanisha, CC BY-SA 4.0",
+              "creditUrl": "https://commons.wikimedia.org/wiki/File:Brent_Faiyaz.jpg"
             },
             {
               "label": "Lil Peep",
-              "section": "Artists"
+              "section": "Artists",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140170/music-people/lil-peep.png",
+              "credit": "Miller Rodríguez (Pretty Puke), CC BY-SA 3.0",
+              "creditUrl": "https://commons.wikimedia.org/wiki/File:Lil-Peep_PrettyPuke_Photoshoot.png"
             },
             {
               "label": "Mashrou’ Leila",
               "section": "Bands",
-              "note": "Arabic band"
+              "note": "Arabic band",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140172/music-people/mashrou-leila.jpg",
+              "credit": "Anteger11, CC BY-SA 4.0",
+              "creditUrl": "https://commons.wikimedia.org/wiki/File:Libanesiska_indiegruppen_Mashrou%E2%80%99_Leila.jpg"
             },
             {
               "label": "Al Massrieen",
@@ -131,32 +170,50 @@
             {
               "label": "Akher Zapheer",
               "section": "Bands",
-              "note": "Arabic band"
+              "note": "Arabic band",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140203/music-people/akher-zapheer.jpg",
+              "credit": "Stringsaeed, CC BY-SA 4.0",
+              "creditUrl": "https://commons.wikimedia.org/wiki/File:Akher_Zapheer_2016.jpg"
             },
             {
               "label": "The Neighbourhood",
               "section": "Bands",
-              "note": "Band"
+              "note": "Band",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140177/music-people/the-neighbourhood.jpg",
+              "credit": "Stefan Brending (2eight), CC BY-SA 4.0",
+              "creditUrl": "https://commons.wikimedia.org/wiki/File:2018_RiP_-_The_Neighbourhood_-_by_2eight_-_8SC8869.jpg"
             },
             {
               "label": "Pink Floyd",
               "section": "Bands",
-              "note": "Band"
+              "note": "Band",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140180/music-people/pink-floyd.jpg",
+              "credit": "Public domain",
+              "creditUrl": "https://commons.wikimedia.org/wiki/File:Pink_Floyd,_1971_(HQ).jpg"
             },
             {
               "label": "Mazzy Star",
               "section": "Bands",
-              "note": "Band"
+              "note": "Band",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140182/music-people/mazzy-star.jpg",
+              "credit": "Paul Hudson from United Kingdom, CC BY 2.0",
+              "creditUrl": "https://commons.wikimedia.org/wiki/File:Mazzy_Star.jpg"
             },
             {
               "label": "The Smiths",
               "note": "Band",
-              "section": "Bands"
+              "section": "Bands",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140184/music-people/the-smiths.jpg",
+              "credit": "Public domain",
+              "creditUrl": "https://commons.wikimedia.org/wiki/File:The_Smiths_(1984_Sire_publicity_photo)_002.jpg"
             },
             {
               "label": "Slowdive",
               "note": "Band",
-              "section": "Bands"
+              "section": "Bands",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140187/music-people/slowdive.jpg",
+              "credit": "Bene Riobó, CC BY-SA 3.0",
+              "creditUrl": "https://commons.wikimedia.org/wiki/File:Slowdive_Primavera.jpg"
             },
             {
               "label": "To Pimp a Butterfly",
