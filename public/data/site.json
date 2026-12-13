@@ -460,12 +460,6 @@
               "shape": "poster"
             },
             {
-              "label": "The Lion King",
-              "note": "10/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143967/music-screen/the-lion-king.jpg",
-              "shape": "poster"
-            },
-            {
               "label": "The Perks of Being a Wallflower",
               "note": "10/10",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144024/music-screen/the-perks-of-being-a-wallflower.jpg",
@@ -580,24 +574,6 @@
               "shape": "poster"
             },
             {
-              "label": "Cars",
-              "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144216/music-screen/cars.jpg",
-              "shape": "poster"
-            },
-            {
-              "label": "Ratatouille",
-              "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144247/music-screen/ratatouille.jpg",
-              "shape": "poster"
-            },
-            {
-              "label": "Toy Story",
-              "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144251/music-screen/toy-story.jpg",
-              "shape": "poster"
-            },
-            {
               "label": "WALL·E",
               "note": "9/10",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144256/music-screen/wall-e.jpg",
@@ -610,39 +586,9 @@
               "shape": "poster"
             },
             {
-              "label": "Up",
-              "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144265/music-screen/up.jpg",
-              "shape": "poster"
-            },
-            {
-              "label": "How to Train Your Dragon",
-              "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144322/music-screen/how-to-train-your-dragon.jpg",
-              "shape": "poster"
-            },
-            {
-              "label": "Monsters, Inc.",
-              "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144326/music-screen/monsters-inc.jpg",
-              "shape": "poster"
-            },
-            {
               "label": "Star Wars: Episode III - Revenge of the Sith",
               "note": "9/10",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144330/music-screen/star-wars-episode-iii-revenge-of-the-sith.jpg",
-              "shape": "poster"
-            },
-            {
-              "label": "Toy Story 3",
-              "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144335/music-screen/toy-story-3.jpg",
-              "shape": "poster"
-            },
-            {
-              "label": "Kung Fu Panda",
-              "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144339/music-screen/kung-fu-panda.jpg",
               "shape": "poster"
             },
             {
@@ -655,6 +601,36 @@
               "label": "All the Bright Places",
               "note": "9/10",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144374/music-screen/all-the-bright-places.jpg",
+              "shape": "poster"
+            },
+            {
+              "label": "Surf's Up",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797145455/music-screen/surf-s-up.jpg",
+              "shape": "poster"
+            },
+            {
+              "label": "Waves",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797145459/music-screen/waves.jpg",
+              "shape": "poster"
+            },
+            {
+              "label": "Hot Summer Nights",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797145464/music-screen/hot-summer-nights.jpg",
+              "shape": "poster"
+            },
+            {
+              "label": "14+",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797145468/music-screen/14.jpg",
+              "shape": "poster"
+            },
+            {
+              "label": "Kingdom of Heaven",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797145472/music-screen/kingdom-of-heaven.jpg",
+              "shape": "poster"
+            },
+            {
+              "label": "Treasure Planet",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797145503/music-screen/treasure-planet.jpg",
               "shape": "poster"
             }
           ]
@@ -735,6 +711,9 @@
             {
               "label": "Ein Sehreya",
               "note": "9/10"
+            },
+            {
+              "label": "Wayne"
             }
           ]
         }
