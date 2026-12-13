@@ -484,13 +484,7 @@
 /* ---------- Hobby cards ---------- */
 .cv-hobbies .part {
   all: unset;
-  cursor: pointer;
-  text-decoration: underline;
-  text-decoration-thickness: 0.07em;
-  text-underline-offset: 0.12em;
-  text-decoration-color: var(--sig);
 }
-.cv-hobbies .part:hover,
 .cv-hobbies .part:focus-visible {
   color: var(--sig);
 }

@@ -4,6 +4,7 @@ import { esc } from '../shared/text.js';
 
 const STEP = 64; // pixels of mouse travel between two cards
 const MAX = 6; // cards on screen at once
+const HOLD = 520; // milliseconds a resting mouse waits before the next card
 const TILES = ['sig', 'fg', 'card'];
 
 const shuffled = (list) => {
@@ -72,35 +73,51 @@ export function initTrail(hobbies, list) {
       if (!canHover || still) return;
 
       let last = null;
+      let ptr = null;
+      let at = 0;
       let count = 0;
       let order = [];
+      let timer = 0;
       const live = [];
       const drop = (el) => {
         el.classList.add('out');
         setTimeout(() => el.remove(), 350);
       };
-      btn.addEventListener('pointerenter', (e) => {
-        last = [e.clientX, e.clientY];
-        order = shuffled(items);
-        count = 0;
-      });
-      btn.addEventListener('pointermove', (e) => {
-        if (!last || Math.hypot(e.clientX - last[0], e.clientY - last[1]) < STEP) return;
-        last = [e.clientX, e.clientY];
+      const spawn = (x, y) => {
         const el = document.createElement('div');
         el.className = 'trail-card';
-        el.style.left = `${e.clientX}px`;
-        el.style.top = `${e.clientY}px`;
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
         el.style.setProperty('--tilt', `${(Math.random() * 16 - 8).toFixed(1)}deg`);
         el.innerHTML = cardHtml(order[count % order.length], count);
         count++;
         layer.append(el);
         live.push(el);
         if (live.length > MAX) drop(live.shift());
+        last = [x, y];
+        at = performance.now();
+      };
+      btn.addEventListener('pointerenter', (e) => {
+        order = shuffled(items);
+        count = 0;
+        ptr = [e.clientX, e.clientY];
+        spawn(...ptr);
+        // keep dealing cards while the mouse rests, so it never needs to move.
+        timer = setInterval(() => {
+          if (performance.now() - at < HOLD) return;
+          const jitter = () => (Math.random() - 0.5) * 60;
+          spawn(ptr[0] + jitter(), ptr[1] + jitter());
+        }, 150);
+      });
+      btn.addEventListener('pointermove', (e) => {
+        ptr = [e.clientX, e.clientY];
+        if (last && Math.hypot(ptr[0] - last[0], ptr[1] - last[1]) >= STEP) spawn(...ptr);
       });
       btn.addEventListener('pointerleave', () => {
+        clearInterval(timer);
         live.splice(0).forEach(drop);
         last = null;
+        ptr = null;
       });
     });
   });
