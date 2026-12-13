@@ -19,8 +19,8 @@ const shuffled = (list) => {
   return a;
 };
 
-function cardHtml(item, i) {
-  const note = item.note ? `<small>${esc(item.note)}</small>` : '';
+function cardHtml(item, i, quiet = false) {
+  const note = item.note && !quiet ? `<small>${esc(item.note)}</small>` : '';
   const text = `<span>${esc(item.label ?? '')}${note}</span>`;
   if (item.image) {
     return `<span class="tile photo"><img src="${esc(item.image)}" alt="" loading="lazy" />${text}</span>`;
@@ -69,12 +69,28 @@ export function initTrail(hobbies, list) {
     row.querySelectorAll('.part').forEach((btn) => {
       const items = groups[+btn.dataset.g].items;
       const strip = row.querySelector(`.strip[data-g="${btn.dataset.g}"]`);
-      strip.innerHTML = items
-        .map((it, i) =>
-          it.audio
-            ? `<li class="card"><button type="button" class="play" data-i="${i}" aria-label="Play ${esc(it.label ?? '')}">${cardHtml(it, i)}</button></li>`
-            : `<li class="card">${cardHtml(it, i)}</li>`
-        )
+      // the opened row sorts the cards into sections. hover ignores them and mixes everything.
+      const cards = items.map((it, i) => ({ it, i }));
+      const titles = [...new Set(items.map((it) => it.section || ''))];
+      strip.innerHTML = titles
+        .map((title) => {
+          const own = cards.filter(({ it }) => (it.section || '') === title);
+          const head =
+            title && titles.length > 1 ? `<li class="strip-head">${esc(title)}</li>` : '';
+          return (
+            head +
+            own
+              .map(({ it, i }) => {
+                // the heading already says "Arabic bands", so the same caption is dropped here.
+                const quiet = !!it.note && title.toLowerCase().startsWith(it.note.toLowerCase());
+                const html = cardHtml(it, i, quiet);
+                return it.audio
+                  ? `<li class="card"><button type="button" class="play" data-i="${i}" aria-label="Play ${esc(it.label ?? '')}">${html}</button></li>`
+                  : `<li class="card">${html}</li>`;
+              })
+              .join('')
+          );
+        })
         .join('');
       strip.addEventListener('click', async (e) => {
         const b = e.target.closest('.play');

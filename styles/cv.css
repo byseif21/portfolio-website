@@ -514,8 +514,19 @@
 .cv-hobbies .strip li:hover {
   color: inherit;
 }
+.cv-hobbies .strip .strip-head {
+  flex-basis: 100%;
+  margin-top: 0.8rem;
+  font-size: 1rem;
+  font-stretch: 100%;
+  font-weight: 600;
+  color: var(--mute);
+}
+.cv-hobbies .strip .strip-head:first-child {
+  margin-top: 0;
+}
 .card {
-  width: 7.5rem;
+  width: 9.5rem;
   aspect-ratio: 4/5;
 }
 .tile {

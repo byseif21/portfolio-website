@@ -270,6 +270,13 @@ collections:
                     fields:
                       - { name: label, label: Text on the card, widget: string }
                       - { name: note, label: Small text under it, widget: string, required: false }
+                      - {
+                          name: section,
+                          label: Section,
+                          widget: string,
+                          required: false,
+                          hint: 'Optional. Groups cards under a small heading when the row is opened, such as Bands or Favourite albums. Hover ignores it.',
+                        }
                       - name: audio
                         label: Audio track
                         widget: file

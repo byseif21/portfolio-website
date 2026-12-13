@@ -54,77 +54,98 @@
           "items": [
             {
               "label": "Mashrou’ Leila",
+              "section": "Arabic bands",
               "note": "Arabic band"
             },
             {
               "label": "Al Massrieen",
+              "section": "Arabic bands",
               "note": "Arabic band"
             },
             {
               "label": "Akher Zapheer",
+              "section": "Arabic bands",
               "note": "Arabic band"
             },
             {
               "label": "Fairuz",
+              "section": "Arabic artists",
               "note": "Arabic artist"
             },
             {
               "label": "George Wassouf",
+              "section": "Arabic artists",
               "note": "Arabic artist"
             },
             {
               "label": "Kadim Al Sahir",
+              "section": "Arabic artists",
               "note": "Arabic artist"
             },
             {
               "label": "Lege-Cy",
+              "section": "Arabic artists",
               "note": "Arabic artist"
             },
             {
               "label": "Marwan Pablo",
+              "section": "Arabic artists",
               "note": "Arabic artist"
             },
             {
               "label": "Mousa Sam",
+              "section": "Arabic artists",
               "note": "Arabic artist"
             },
             {
-              "label": "The Weeknd"
+              "label": "The Weeknd",
+              "section": "Artists"
             },
             {
-              "label": "Frank Ocean"
+              "label": "Frank Ocean",
+              "section": "Artists"
             },
             {
-              "label": "Kendrick Lamar"
+              "label": "Kendrick Lamar",
+              "section": "Artists"
             },
             {
-              "label": "Adele"
+              "label": "Adele",
+              "section": "Artists"
             },
             {
-              "label": "Lana Del Rey"
+              "label": "Lana Del Rey",
+              "section": "Artists"
             },
             {
-              "label": "Gigi Perez"
+              "label": "Gigi Perez",
+              "section": "Artists"
             },
             {
-              "label": "Billie Eilish"
+              "label": "Billie Eilish",
+              "section": "Artists"
             },
             {
-              "label": "Brent Faiyaz"
+              "label": "Brent Faiyaz",
+              "section": "Artists"
             },
             {
-              "label": "Lil Peep"
+              "label": "Lil Peep",
+              "section": "Artists"
             },
             {
               "label": "The Neighbourhood",
+              "section": "Bands",
               "note": "Band"
             },
             {
               "label": "Pink Floyd",
+              "section": "Bands",
               "note": "Band"
             },
             {
               "label": "Mazzy Star",
+              "section": "Bands",
               "note": "Band"
             }
           ]
