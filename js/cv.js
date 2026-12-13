@@ -1,7 +1,7 @@
 import { initTheme } from './shared/theme.js';
 import { esc } from './shared/text.js';
 import { initRoad } from './cv/road.js';
-import { initTrail } from './cv/trail.js';
+import { hobbyHtml, initTrail } from './cv/trail.js';
 
 initTheme();
 
@@ -89,14 +89,8 @@ function renderMore(site) {
   }
   if (hobbies.length) {
     // A hobby is a name, or a name with cards that show on hover.
-    const rows = hobbies.map((h) => (typeof h === 'string' ? { name: h, items: [] } : h));
-    $('hobbies').innerHTML = rows
-      .map((h) =>
-        h.items?.length
-          ? `<li><button type="button" aria-expanded="false">${esc(h.name)}</button><ul class="strip"></ul></li>`
-          : `<li>${esc(h.name)}</li>`
-      )
-      .join('');
+    const rows = hobbies.map((h) => (typeof h === 'string' ? { name: h, groups: [] } : h));
+    $('hobbies').innerHTML = rows.map((h) => `<li>${hobbyHtml(h)}</li>`).join('');
     $('hobbies-box').hidden = false;
     initTrail(rows, $('hobbies'));
   }

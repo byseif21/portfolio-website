@@ -248,20 +248,33 @@ collections:
             summary: '{{fields.name}}'
             fields:
               - { name: name, label: Hobby, widget: string }
-              - name: items
-                label: Cards shown when hovering it
+              - name: groups
+                label: Hover words
                 widget: list
                 required: false
-                summary: '{{fields.label}}'
+                summary: '{{fields.phrase}}'
+                hint: 'Each one is a word or phrase from the hobby above. Hovering it shows its cards.'
                 fields:
-                  - { name: label, label: Text on the card, widget: string }
-                  - {
-                      name: image,
-                      label: Image address (optional),
-                      widget: string,
-                      required: false,
-                      hint: 'A full web address or a path like /img/x.jpg. Leave empty for a text card.',
-                    }
+                  - { name: phrase, label: Words in the hobby to hover, widget: string }
+                  - name: items
+                    label: Cards
+                    widget: list
+                    summary: '{{fields.label}}'
+                    fields:
+                      - { name: label, label: Text on the card, widget: string }
+                      - {
+                          name: note,
+                          label: Small text under it (optional),
+                          widget: string,
+                          required: false,
+                        }
+                      - {
+                          name: image,
+                          label: Image address (optional),
+                          widget: string,
+                          required: false,
+                          hint: 'A full web address or a path like /img/x.jpg. Leave empty for a text card.',
+                        }
           - name: layers
             label: Tool groups
             widget: list

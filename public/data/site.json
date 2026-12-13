@@ -94,23 +94,104 @@
   "hobbies": [
     {
       "name": "Listening to music and making it",
-      "items": []
+      "groups": [
+        {
+          "phrase": "listening to music",
+          "items": [
+            {
+              "label": "Mashrou’ Leila",
+              "note": "Arabic band"
+            },
+            {
+              "label": "Almasreen",
+              "note": "Arabic band"
+            },
+            {
+              "label": "Akher Zafeer",
+              "note": "Arabic band"
+            },
+            {
+              "label": "Fairuz",
+              "note": "Arabic artist"
+            },
+            {
+              "label": "George Wassouf",
+              "note": "Arabic artist"
+            },
+            {
+              "label": "Kadim Al Sahir",
+              "note": "Arabic artist"
+            },
+            {
+              "label": "Lege-Cy",
+              "note": "Arabic artist"
+            },
+            {
+              "label": "Pablo",
+              "note": "Arabic artist"
+            },
+            {
+              "label": "Musa Sam",
+              "note": "Arabic artist"
+            },
+            {
+              "label": "The Weeknd"
+            },
+            {
+              "label": "Frank Ocean"
+            },
+            {
+              "label": "Kendrick Lamar"
+            },
+            {
+              "label": "Adele"
+            },
+            {
+              "label": "Lana Del Rey"
+            },
+            {
+              "label": "Gigi Perez"
+            },
+            {
+              "label": "Billie Eilish"
+            },
+            {
+              "label": "Brent Faiyaz"
+            },
+            {
+              "label": "Lil Peep"
+            },
+            {
+              "label": "The Neighbourhood",
+              "note": "Band"
+            },
+            {
+              "label": "Pink Floyd",
+              "note": "Band"
+            },
+            {
+              "label": "Mazzy Star",
+              "note": "Band"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "Sport, football most of all",
-      "items": []
+      "groups": []
     },
     {
       "name": "Travelling",
-      "items": []
+      "groups": []
     },
     {
       "name": "Reading",
-      "items": []
+      "groups": []
     },
     {
       "name": "Learning new topics",
-      "items": []
+      "groups": []
     }
   ],
   "education": [
