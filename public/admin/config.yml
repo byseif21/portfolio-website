@@ -245,7 +245,23 @@ collections:
             label: Outside the code (CV page)
             widget: list
             required: false
-            field: { name: hobby, label: Hobby, widget: string }
+            summary: '{{fields.name}}'
+            fields:
+              - { name: name, label: Hobby, widget: string }
+              - name: items
+                label: Cards shown when hovering it
+                widget: list
+                required: false
+                summary: '{{fields.label}}'
+                fields:
+                  - { name: label, label: Text on the card, widget: string }
+                  - {
+                      name: image,
+                      label: Image address (optional),
+                      widget: string,
+                      required: false,
+                      hint: 'A full web address or a path like /img/x.jpg. Leave empty for a text card.',
+                    }
           - name: layers
             label: Tool groups
             widget: list

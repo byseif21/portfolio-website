@@ -92,11 +92,26 @@
     }
   ],
   "hobbies": [
-    "Listening to music and making it",
-    "Sport, football most of all",
-    "Travelling",
-    "Reading",
-    "Learning new topics"
+    {
+      "name": "Listening to music and making it",
+      "items": []
+    },
+    {
+      "name": "Sport, football most of all",
+      "items": []
+    },
+    {
+      "name": "Travelling",
+      "items": []
+    },
+    {
+      "name": "Reading",
+      "items": []
+    },
+    {
+      "name": "Learning new topics",
+      "items": []
+    }
   ],
   "education": [
     {

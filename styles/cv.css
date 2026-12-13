@@ -480,3 +480,101 @@
   font-size: clamp(2rem, 3.6vw, 5rem);
   margin-bottom: 1.4rem;
 }
+
+/* ---------- Hobby cards ---------- */
+.cv-hobbies li > button {
+  all: unset;
+  display: block;
+  width: 100%;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+.cv-hobbies li > button:focus-visible {
+  outline: 3px solid var(--sig);
+  outline-offset: 4px;
+}
+.cv-hobbies .strip {
+  display: none;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  border: 0;
+  padding-top: 0.8rem;
+}
+.cv-hobbies li.open .strip {
+  display: flex;
+}
+.cv-hobbies .strip li {
+  font: inherit;
+  text-transform: none;
+  border: 0;
+  padding: 0;
+}
+.card {
+  width: 7.5rem;
+  aspect-ratio: 4/5;
+}
+.card img,
+.trail-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0.4rem;
+}
+.tile {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 100%;
+  padding: 0.7rem;
+  border-radius: 0.4rem;
+  font-stretch: 68%;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.95;
+  font-size: 1.5rem;
+  overflow-wrap: anywhere;
+}
+.tile.sig {
+  background: var(--sig);
+  color: var(--on-sig);
+}
+.tile.fg {
+  background: var(--fg);
+  color: var(--bg);
+}
+.tile.card {
+  background: var(--card);
+  color: var(--fg);
+  border: 2px solid var(--fg);
+}
+.trail {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  overflow: hidden;
+}
+.trail-card {
+  position: absolute;
+  width: clamp(9rem, 11vw, 16rem);
+  aspect-ratio: 4/5;
+  transform: translate(-50%, -50%) rotate(var(--tilt, 0deg));
+  animation: pop 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  transition:
+    opacity 0.3s,
+    scale 0.3s;
+}
+.trail-card.out {
+  opacity: 0;
+  scale: 0.85;
+}
+.trail-card .tile {
+  font-size: clamp(1.8rem, 2.4vw, 3.4rem);
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
