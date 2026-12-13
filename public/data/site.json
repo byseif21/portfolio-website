@@ -147,6 +147,71 @@
               "label": "Mazzy Star",
               "section": "Bands",
               "note": "Band"
+            },
+            {
+              "label": "The Smiths",
+              "note": "Band",
+              "section": "Bands"
+            },
+            {
+              "label": "Slowdive",
+              "note": "Band",
+              "section": "Bands"
+            },
+            {
+              "label": "To Pimp a Butterfly",
+              "note": "Kendrick Lamar, 2015",
+              "section": "Favourite albums"
+            },
+            {
+              "label": "good kid, m.A.A.d city",
+              "note": "Kendrick Lamar, 2012",
+              "section": "Favourite albums"
+            },
+            {
+              "label": "Blonde",
+              "note": "Frank Ocean, 2016",
+              "section": "Favourite albums"
+            },
+            {
+              "label": "Channel Orange",
+              "note": "Frank Ocean, 2012",
+              "section": "Favourite albums"
+            },
+            {
+              "label": "The Dark Side of the Moon",
+              "note": "Pink Floyd, 1973",
+              "section": "Favourite albums"
+            },
+            {
+              "label": "Wish You Were Here",
+              "note": "Pink Floyd, 1975",
+              "section": "Favourite albums"
+            },
+            {
+              "label": "Souvlaki",
+              "note": "Slowdive, 1993",
+              "section": "Favourite albums"
+            },
+            {
+              "label": "Ultraviolence",
+              "note": "Lana Del Rey, 2014",
+              "section": "Favourite albums"
+            },
+            {
+              "label": "IGOR",
+              "note": "Tyler, the Creator, 2019",
+              "section": "Favourite albums"
+            },
+            {
+              "label": "Love Deluxe",
+              "note": "Sade, 1992",
+              "section": "Favourite albums"
+            },
+            {
+              "label": "Graduation",
+              "note": "Kanye West, 2007",
+              "section": "Favourite albums"
             }
           ]
         },
