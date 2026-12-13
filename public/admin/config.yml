@@ -10,6 +10,13 @@ backend:
 
 local_backend: true
 
+# Every image and file picker in the admin opens Cloudinary.
+media_library:
+  name: cloudinary
+  config:
+    cloud_name: szbnwqtm
+    api_key: '892979873776127'
+
 media_folder: public/img
 public_folder: /img
 
@@ -268,11 +275,6 @@ collections:
                         widget: file
                         required: false
                         hint: 'For tracks you made. Upload the whole track. Only the part between start and end plays.'
-                        media_library:
-                          name: cloudinary
-                          config:
-                            cloud_name: szbnwqtm
-                            api_key: '892979873776127'
                       - {
                           name: start,
                           label: Audio starts at (seconds),
@@ -295,11 +297,6 @@ collections:
                         widget: image
                         required: false
                         hint: 'Optional. Without one the card is a colour tile with the text.'
-                        media_library:
-                          name: cloudinary
-                          config:
-                            cloud_name: szbnwqtm
-                            api_key: '892979873776127'
           - name: layers
             label: Tool groups
             widget: list
