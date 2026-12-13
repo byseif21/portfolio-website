@@ -398,7 +398,29 @@
     },
     {
       "name": "Sport, football most of all",
-      "groups": []
+      "groups": [
+        {
+          "phrase": "football",
+          "items": [
+            {
+              "label": "Real Madrid",
+              "note": "My club"
+            },
+            {
+              "label": "The remontada against Man City",
+              "note": "2022 Champions League semi-final"
+            },
+            {
+              "label": "The 2014 – 2018 era",
+              "note": "Four Champions League titles"
+            },
+            {
+              "label": "Cristiano Ronaldo",
+              "note": "Real Madrid, 2009 – 2018"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "Travelling",

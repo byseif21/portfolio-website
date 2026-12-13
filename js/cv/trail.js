@@ -17,11 +17,12 @@ const shuffled = (list) => {
 };
 
 function cardHtml(item, i) {
-  if (item.image) {
-    return `<img src="${esc(item.image)}" alt="${esc(item.label ?? '')}" loading="lazy" />`;
-  }
   const note = item.note ? `<small>${esc(item.note)}</small>` : '';
-  return `<span class="tile ${TILES[i % TILES.length]}"><span>${esc(item.label ?? '')}${note}</span></span>`;
+  const text = `<span>${esc(item.label ?? '')}${note}</span>`;
+  if (item.image) {
+    return `<span class="tile photo"><img src="${esc(item.image)}" alt="" loading="lazy" />${text}</span>`;
+  }
+  return `<span class="tile ${TILES[i % TILES.length]}">${text}</span>`;
 }
 
 // wraps each group's phrase inside the hobby's name in a button. a group whose phrase is not in

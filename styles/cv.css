@@ -518,14 +518,6 @@
   width: 7.5rem;
   aspect-ratio: 4/5;
 }
-.card img,
-.trail-card img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 0.4rem;
-}
 .tile {
   display: flex;
   align-items: flex-end;
@@ -549,6 +541,33 @@
   font-size: 0.5em;
   line-height: 1.1;
   opacity: 0.8;
+}
+.tile {
+  position: relative;
+  overflow: hidden;
+}
+.tile.photo {
+  padding: 0;
+  background: var(--card);
+  color: #fff;
+}
+.tile.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tile.photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.78), rgb(0 0 0 / 0) 58%);
+}
+.tile.photo > span {
+  position: relative;
+  z-index: 1;
+  padding: 0.7rem;
 }
 .tile.sig {
   background: var(--sig);
