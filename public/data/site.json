@@ -87,12 +87,8 @@
             {
               "label": "Marwan Pablo",
               "section": "Artists",
-              "note": "Arabic artist"
-            },
-            {
-              "label": "Mousa Sam",
-              "section": "Artists",
-              "note": "Arabic artist"
+              "note": "Arabic artist",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797145971/music-people/marwan-pablo.jpg"
             },
             {
               "label": "The Weeknd",
@@ -159,7 +155,8 @@
             },
             {
               "label": "Lil Darkie",
-              "section": "Artists"
+              "section": "Artists",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797145971/music-people/lil-darkie.jpg"
             },
             {
               "label": "Celeste",
@@ -170,14 +167,13 @@
             },
             {
               "label": "Saint Avangeline",
-              "section": "Artists"
+              "section": "Artists",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797145970/music-people/saint-avangeline.jpg"
             },
             {
               "label": "Joji",
               "section": "Artists",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797142621/music-people/joji.png",
-              "credit": "Samuel Kenwright, CC BY 2.0",
-              "creditUrl": "https://commons.wikimedia.org/wiki/File:Joji_Performing_Live_in_2018_(cropped).png"
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797146050/music-people/joji.jpg"
             },
             {
               "label": "Avenoir",
