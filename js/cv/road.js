@@ -20,6 +20,13 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 const $ = (id) => document.getElementById(id);
 const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
 const lerp = (a, b, k) => a + (b - a) * k;
+const mix = (a, b) => {
+  const rgb = (c) =>
+    /^#[0-9a-f]{6}$/i.test(c) && [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+  const x = rgb(a);
+  const y = rgb(b);
+  return x && y ? `rgb(${x.map((v, i) => Math.round((v + y[i]) / 2)).join(',')})` : a;
+};
 
 const curveAt = (i) => 2.6 * Math.sin(i / 70) + 1.4 * Math.sin(i / 27 + 1.3);
 const hillAt = (i) => 1500 * Math.sin(i / 85) + 700 * Math.sin(i / 33 + 2);
@@ -190,7 +197,9 @@ export function initRoad({ roles, projects }) {
       road: get('--road'),
       line: get('--road-line'),
     };
+    colors.mid = mix(colors.bg, colors.card);
     dirty = true;
+    wake();
   };
   new MutationObserver(readColors).observe(document.documentElement, {
     attributes: true,
@@ -311,6 +320,19 @@ export function initRoad({ roles, projects }) {
     ctx.restore();
   }
 
+  function drawPosts(s) {
+    const a = s.p1;
+    if (a.cz < SEG * 1.2 || s.clip <= 0) return;
+    const post = Math.max(1, a.w * 0.03);
+    const h = a.w * 0.16;
+    ctx.fillStyle = colors.fg;
+    for (const side of [-1, 1]) {
+      const x = a.x + side * a.w * 1.18 - post / 2;
+      const top = Math.max(a.y - h, 0);
+      ctx.fillRect(x, top, post, Math.min(a.y, s.clip) - top);
+    }
+  }
+
   function draw(pos, speed, playerX) {
     ctx.fillStyle = colors.bg;
     ctx.fillRect(0, 0, W, H);
@@ -354,7 +376,7 @@ export function initRoad({ roles, projects }) {
       const a = s.p1;
       const b = s.p2;
       const alt = Math.floor(s.i / 4) % 2;
-      poly(0, b.y, W, b.y, W, a.y, 0, a.y, alt ? colors.bg : colors.card);
+      poly(0, b.y, W, b.y, W, a.y, 0, a.y, n > 70 ? colors.mid : alt ? colors.bg : colors.card);
       const r1 = a.w * 0.12;
       const r2 = b.w * 0.12;
       const rumble = Math.floor(s.i / 3) % 2 ? colors.sig : colors.bg;
@@ -366,20 +388,15 @@ export function initRoad({ roles, projects }) {
         const l2 = b.w * 0.02;
         poly(a.x - l1, a.y, a.x + l1, a.y, b.x + l2, b.y, b.x - l2, b.y, colors.line);
       }
-      if (s.i % 9 === 0) {
-        const post = a.w * 0.05;
-        const h = a.w * 0.22;
-        ctx.fillStyle = colors.fg;
-        ctx.fillRect(a.x - a.w * 1.18 - post / 2, a.y - h, post, h);
-        ctx.fillRect(a.x + a.w * 1.18 - post / 2, a.y - h, post, h);
-      }
       maxY = a.y;
     }
 
     for (let n = DRAW - 1; n >= 0; n--) {
       const s = segs[base + n];
-      const it = s && signs.get(s.i);
-      if (it && s.p1.cz > 0 && s.p1.y > 0) drawSign(it, s);
+      if (!s || s.p1.cz <= 0 || s.p1.y <= 0) continue;
+      if (s.i % 9 === 0) drawPosts(s);
+      const it = signs.get(s.i);
+      if (it) drawSign(it, s);
     }
 
     // speed lines when moving fast.
@@ -459,8 +476,19 @@ export function initRoad({ roles, projects }) {
     }
   }
 
+  let running = false;
+  function wake() {
+    if (!visible || running) return;
+    running = true;
+    last = performance.now();
+    requestAnimationFrame(frame);
+  }
+
   function frame(now2) {
-    if (!visible) return;
+    if (!visible) {
+      running = false;
+      return;
+    }
     const dt = clamp((now2 - last) / 16.67, 0.1, 3);
     last = now2;
     readScroll();
@@ -479,23 +507,30 @@ export function initRoad({ roles, projects }) {
       hud(pos);
       dirty = false;
     }
+    if (pos === target && !dirty) {
+      running = false;
+      return;
+    }
     requestAnimationFrame(frame);
   }
 
   new IntersectionObserver(
     ([e]) => {
-      const was = visible;
       visible = e.isIntersecting;
-      if (visible && !was) {
-        last = performance.now();
-        requestAnimationFrame(frame);
-      }
+      wake();
     },
     { rootMargin: '10% 0px' }
   ).observe(track);
+  addEventListener('scroll', wake, { passive: true });
 
   readColors();
   resize();
-  addEventListener('resize', resize);
-  document.fonts?.ready.then(() => (dirty = true));
+  addEventListener('resize', () => {
+    resize();
+    wake();
+  });
+  document.fonts?.ready.then(() => {
+    dirty = true;
+    wake();
+  });
 }
