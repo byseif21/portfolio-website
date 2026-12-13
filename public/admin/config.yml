@@ -284,6 +284,15 @@ collections:
                           required: false,
                         }
                       - {
+                          name: shape,
+                          label: Card shape,
+                          widget: select,
+                          options: [portrait, square],
+                          default: portrait,
+                          required: false,
+                          hint: 'Use square for album covers so nothing is cut off.',
+                        }
+                      - {
                           name: section,
                           label: Section,
                           widget: string,

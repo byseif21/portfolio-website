@@ -542,6 +542,9 @@
   width: 11rem;
   aspect-ratio: 4/5;
 }
+.card.sq {
+  aspect-ratio: 1;
+}
 .tile {
   display: flex;
   align-items: flex-end;
@@ -624,6 +627,9 @@
   transition:
     opacity 0.3s,
     scale 0.3s;
+}
+.trail-card.sq {
+  aspect-ratio: 1;
 }
 .trail-card.out {
   opacity: 0;
