@@ -199,9 +199,9 @@ collections:
         format: json
         fields:
           - { name: name, label: Name, widget: string }
-          - { name: tagline, label: Tagline (home page, under the name), widget: string }
-          - { name: lead, label: About, first paragraph, widget: text }
-          - { name: about, label: About, second paragraph, widget: text }
+          - { name: tagline, label: 'Tagline (home page, under the name)', widget: string }
+          - { name: lead, label: 'About, first paragraph', widget: text }
+          - { name: about, label: 'About, second paragraph', widget: text }
           - { name: email, label: Contact email, widget: string }
           - {
               name: photo,
@@ -262,19 +262,17 @@ collections:
                     summary: '{{fields.label}}'
                     fields:
                       - { name: label, label: Text on the card, widget: string }
-                      - {
-                          name: note,
-                          label: Small text under it (optional),
-                          widget: string,
-                          required: false,
-                        }
-                      - {
-                          name: image,
-                          label: Image address (optional),
-                          widget: string,
-                          required: false,
-                          hint: 'A full web address or a path like /img/x.jpg. Leave empty for a text card.',
-                        }
+                      - { name: note, label: Small text under it, widget: string, required: false }
+                      - name: image
+                        label: Image
+                        widget: image
+                        required: false
+                        hint: 'Optional. Without one the card is a colour tile with the text.'
+                        media_library:
+                          name: cloudinary
+                          config:
+                            cloud_name: szbnwqtm
+                            api_key: '892979873776127'
           - name: layers
             label: Tool groups
             widget: list

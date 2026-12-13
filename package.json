@@ -11,7 +11,8 @@
     "lint": "eslint --ext .js .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "prepare": "husky"
+    "prepare": "husky",
+    "cms": "decap-server"
   },
   "keywords": [
     "portfolio",
@@ -28,6 +29,7 @@
   ],
   "devDependencies": {
     "autoprefixer": "^10.4.20",
+    "decap-server": "^3.12.0",
     "eslint": "^9.11.1",
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-import": "^2.31.0",
