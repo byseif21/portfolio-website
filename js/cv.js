@@ -1,5 +1,6 @@
 import { initTheme } from './shared/theme.js';
 import { esc } from './shared/text.js';
+import { initRoad } from './cv/road.js';
 
 initTheme();
 
@@ -62,6 +63,22 @@ function language(l) {
   </li>`;
 }
 
+function renderEducation(list) {
+  if (!list?.length) return;
+  $('edu-list').innerHTML = list
+    .map(
+      (e) => `<article class="cv-job">
+        <header>
+          ${e.years ? `<p class="when">${esc(e.years)}</p>` : ''}
+          ${e.school ? `<p class="where">${esc(e.school)}</p>` : ''}
+        </header>
+        <div class="what"><h3>${esc(e.degree)}</h3></div>
+      </article>`
+    )
+    .join('');
+  $('edu').hidden = false;
+}
+
 function renderMore(site) {
   const langs = site.languages ?? [];
   const hobbies = site.hobbies ?? [];
@@ -78,13 +95,16 @@ function renderMore(site) {
 
 (async function init() {
   try {
-    const [data, site] = await Promise.all([
+    const [data, site, all] = await Promise.all([
       load('/data/experience.json'),
       load('/data/site.json'),
+      load('/data/projects.json'),
     ]);
     const items = Array.isArray(data) ? data : data.items;
     $('jobs').innerHTML = items.map(job).join('');
+    renderEducation(site.education);
     renderMore(site);
+    initRoad({ roles: items, projects: all.projects ?? [] });
     if (site.tagline) $('tagline').textContent = site.tagline;
     if (site.email) {
       $('email').href = `mailto:${site.email}`;

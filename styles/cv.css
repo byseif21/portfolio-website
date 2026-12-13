@@ -231,3 +231,259 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Road ---------- */
+.road {
+  --road: var(--fg);
+  --road-line: var(--bg);
+  margin-inline: calc(var(--pad) * -1);
+}
+:root[data-theme='dark'] .road {
+  --road: #2b2b33;
+  --road-line: #ecebe6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .road {
+    --road: #2b2b33;
+    --road-line: #ecebe6;
+  }
+}
+.road[hidden] {
+  display: none;
+}
+.road-track {
+  height: calc(var(--len, 900) * 1vh);
+  margin-top: clamp(2rem, 4vw, 5rem);
+}
+.road-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--bg);
+}
+.road-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.road-hud {
+  position: absolute;
+  inset: 0;
+  padding: 5rem var(--pad) 1.4rem;
+  pointer-events: none;
+}
+.road-hud a,
+.road-hud button {
+  pointer-events: auto;
+}
+.road-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-stretch: 100%;
+  text-transform: none;
+  margin: 0;
+}
+.road-date {
+  font-stretch: 62%;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.85;
+  font-size: clamp(4rem, 11vw, 20rem);
+  margin-left: -0.03em;
+}
+.road-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+  max-width: 44rem;
+}
+.road-roles li {
+  border: 2px solid var(--fg);
+  border-radius: 99px;
+  padding: 0.2rem 0.8rem;
+  font-weight: 600;
+  background: var(--bg);
+  opacity: 0.45;
+  transition:
+    opacity 0.25s,
+    background 0.25s,
+    color 0.25s;
+}
+.road-roles li.on {
+  opacity: 1;
+  background: var(--fg);
+  color: var(--bg);
+}
+.road-card {
+  position: absolute;
+  left: var(--pad);
+  bottom: 2.4rem;
+  width: min(26rem, 100% - 2 * var(--pad));
+  background: var(--bg);
+  border: 2px solid var(--fg);
+  border-radius: 0.4rem;
+  padding: 1.1rem 1.3rem 1.3rem;
+  opacity: 0;
+  transform: translateY(0.8rem);
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+}
+.road-card.show {
+  opacity: 1;
+  transform: none;
+}
+.road-card h3 {
+  font-stretch: 68%;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.95;
+  font-size: clamp(1.8rem, 2.4vw, 3.2rem);
+}
+.road-card p {
+  margin-top: 0.4rem;
+}
+.road-card .when {
+  color: var(--mute);
+}
+.road-card .pill {
+  display: inline-block;
+  margin-top: 0.9rem;
+  background: var(--fg);
+  color: var(--bg);
+  padding: 0.55rem 1.3rem;
+  border-radius: 99px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.road-card .pill:hover {
+  background: var(--sig);
+  color: var(--on-sig);
+}
+.road-stops {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  right: var(--pad);
+  top: 7rem;
+  bottom: 5rem;
+  width: 0;
+}
+.road-stops::before {
+  content: '';
+  position: absolute;
+  inset: 0 -1px;
+  border-left: 2px solid var(--fg);
+  opacity: 0.35;
+}
+.road-stops button {
+  position: absolute;
+  right: -0.45rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  padding: 0;
+  border: 2px solid var(--fg);
+  border-radius: 50%;
+  background: var(--bg);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+.road-stops button.role,
+.road-stops button.end {
+  right: -0.65rem;
+  width: 1.3rem;
+  height: 1.3rem;
+  background: var(--sig);
+}
+.road-stops button span {
+  position: absolute;
+  right: 150%;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  background: var(--fg);
+  color: var(--bg);
+  padding: 0.2rem 0.6rem;
+  border-radius: 99px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+}
+.road-stops button:hover span,
+.road-stops button:focus-visible span {
+  opacity: 1;
+}
+.road-stops button:focus-visible {
+  outline: 3px solid var(--sig);
+  outline-offset: 3px;
+}
+.road-thumb {
+  position: absolute;
+  right: -0.35rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--fg);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.road-hint {
+  position: absolute;
+  right: calc(var(--pad) + 2.4rem);
+  bottom: 1.6rem;
+  background: var(--bg);
+  border-radius: 99px;
+  padding: 0.3rem 0.9rem;
+  font-weight: 600;
+  transition: opacity 0.4s;
+}
+.road-hint.gone {
+  opacity: 0;
+}
+.road-skip {
+  position: absolute;
+  right: calc(var(--pad) + 2.4rem);
+  top: 5.4rem;
+  background: var(--bg);
+  border-radius: 99px;
+  padding: 0.3rem 0.9rem;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.road-skip:focus-visible {
+  outline: 3px solid var(--sig);
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .road-hud {
+    padding-top: 4.4rem;
+  }
+  .road-hint,
+  .road-skip {
+    display: none;
+  }
+  .road-card {
+    bottom: 1rem;
+  }
+}
+
+/* ---------- Education ---------- */
+.cv-edu {
+  padding-top: clamp(3rem, 6vw, 8rem);
+}
+.cv-edu[hidden] {
+  display: none;
+}
+.cv-edu h2 {
+  font-stretch: 68%;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.9;
+  font-size: clamp(2rem, 3.6vw, 5rem);
+  margin-bottom: 1.4rem;
+}

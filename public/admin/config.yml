@@ -224,6 +224,15 @@ collections:
             fields:
               - { name: label, label: Label, widget: string }
               - { name: url, label: URL, widget: string }
+          - name: education
+            label: Education (CV page)
+            widget: list
+            required: false
+            summary: '{{fields.degree}}'
+            fields:
+              - { name: degree, label: Degree, widget: string }
+              - { name: school, label: School, widget: string, required: false }
+              - { name: years, label: Years (e.g. 2019 – 2026), widget: string, required: false }
           - name: languages
             label: Languages (CV page)
             widget: list

@@ -101,9 +101,33 @@
         </div>
       </dl>
 
+      <section class="road" id="road" aria-label="Career road" hidden>
+        <div class="road-track" id="road-track">
+          <div class="road-stage" id="road-stage">
+            <canvas id="road-canvas" aria-hidden="true"></canvas>
+            <div class="road-hud">
+              <h2 class="road-title">The road so far</h2>
+              <p class="road-date" id="road-date"></p>
+              <ul class="road-roles" id="road-roles" aria-label="Roles at this point in time"></ul>
+              <article class="road-card" id="road-card"></article>
+              <ol class="road-stops" id="road-stops" aria-label="Jump to a sign">
+                <li class="road-thumb" id="road-thumb" aria-hidden="true"></li>
+              </ol>
+              <p class="road-hint" id="road-hint">Scroll to drive. Scroll back to rewind.</p>
+              <a class="road-skip" href="#xp-title">Skip the road</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="cv-xp" aria-labelledby="xp-title">
         <h2 id="xp-title">Experience</h2>
         <div id="jobs"></div>
+      </section>
+
+      <section class="cv-edu" id="edu" aria-labelledby="edu-title" hidden>
+        <h2 id="edu-title">Education</h2>
+        <div id="edu-list"></div>
       </section>
 
       <section class="cv-more" id="more" hidden>

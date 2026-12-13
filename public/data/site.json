@@ -97,5 +97,12 @@
     "Travelling",
     "Reading",
     "Learning new topics"
+  ],
+  "education": [
+    {
+      "degree": "Computer Networks and Communications Engineering",
+      "school": "",
+      "years": ""
+    }
   ]
 }

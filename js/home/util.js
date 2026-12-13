@@ -14,48 +14,4 @@ export const norm = (t) =>
     .replace(/^ASP\.NET.*/, 'ASP.NET')
     .replace(/^Entity Framework.*/, 'Entity Framework');
 
-export const MONTHS = [
-  'jan',
-  'feb',
-  'mar',
-  'apr',
-  'may',
-  'jun',
-  'jul',
-  'aug',
-  'sep',
-  'oct',
-  'nov',
-  'dec',
-];
-export const nowT = () => {
-  const d = new Date();
-  return d.getFullYear() + d.getMonth() / 12;
-};
-
-// "Feb 2025 – Present" or "2019 – 2023" as [start, end] in fractional years.
-export function parsePeriod(s) {
-  const part = (str, isEnd) => {
-    const t = str.trim().toLowerCase();
-    if (/present|now/.test(t)) return nowT();
-    const y = t.match(/\d{4}/);
-    if (!y) return null;
-    const m = MONTHS.findIndex((n) => t.includes(n));
-    if (m === -1) return +y[0] + (isEnd ? 1 : 0);
-    return +y[0] + m / 12 + (isEnd ? 1 / 12 : 0);
-  };
-  const [a, b] = String(s).split(/[–—-]/);
-  const start = part(a, false);
-  const end = b ? part(b, true) : start + 1 / 12;
-  return start != null && end != null ? [start, end] : null;
-}
-
-// "~2 months", "~1 week" or "Ongoing" as a number of months.
-export function monthsOf(d, startT) {
-  const s = String(d || '').toLowerCase();
-  if (/ongoing|present/.test(s)) return Math.max(1, (nowT() - startT) * 12);
-  const m = s.match(/(\d+(?:\.\d+)?)\s*(week|month|year)/);
-  if (!m) return 1;
-  const n = +m[1];
-  return m[2] === 'week' ? Math.max(n / 4.3, 0.5) : m[2] === 'year' ? n * 12 : n;
-}
+export { MONTHS, monthsOf, nowT, parsePeriod } from '../shared/dates.js';
