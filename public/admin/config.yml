@@ -15,7 +15,7 @@ media_library:
   name: cloudinary
   config:
     cloud_name: szbnwqtm
-    api_key: '892979873776127'
+    api_key: '845629829726124'
 
 media_folder: public/img
 public_folder: /img

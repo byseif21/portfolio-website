@@ -230,7 +230,7 @@
               "audio": "https://res.cloudinary.com/szbnwqtm/video/upload/v1797135876/father_stretch_my_hands.mp3",
               "label": "Father Starch My Hands",
               "note": "Ye",
-              "image": "/img/music/father-stretch-my-hands.svg"
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797139507/music-covers/father-stretch-my-hands.svg"
             },
             {
               "label": "Perfect 6",
@@ -238,19 +238,19 @@
               "audio": "https://res.cloudinary.com/szbnwqtm/video/upload/v1797135881/Perfect_6.mp3",
               "start": 130,
               "end": 160,
-              "image": "/img/music/perfect-6.svg"
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797139513/music-covers/perfect-6.svg"
             },
             {
               "audio": "https://res.cloudinary.com/szbnwqtm/video/upload/v1797135874/Project_19.mp3",
               "label": "Project_19",
               "note": "Me",
-              "image": "/img/music/project-19.svg"
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797139509/music-covers/project-19.svg"
             },
             {
               "label": "Project_16",
               "note": "Me",
               "audio": "https://res.cloudinary.com/szbnwqtm/video/upload/v1797135875/Project_16.mp3",
-              "image": "/img/music/project-16.svg"
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797139511/music-covers/project-16.svg"
             }
           ]
         }
