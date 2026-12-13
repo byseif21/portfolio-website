@@ -167,7 +167,16 @@ export function initTrail(hobbies, list) {
         last = [x, y];
         at = performance.now();
       };
+      const halt = () => {
+        if (hasAudio) clip.stop();
+        clearInterval(timer);
+        live.splice(0).forEach(drop);
+        last = null;
+        ptr = null;
+      };
+      const isOpen = () => strip.classList.contains('open');
       btn.addEventListener('pointerenter', (e) => {
+        if (isOpen()) return;
         order = shuffled(items);
         count = 0;
         ptr = [e.clientX, e.clientY];
@@ -183,20 +192,15 @@ export function initTrail(hobbies, list) {
         ptr = [e.clientX, e.clientY];
         if (last && Math.hypot(ptr[0] - last[0], ptr[1] - last[1]) >= STEP) spawn(...ptr);
       });
+      btn.addEventListener('click', () => isOpen() && halt());
       if (hasAudio) {
         // browsers only allow sound after a click, so a click on the words starts the next track.
         btn.addEventListener('click', () => {
-          if (clip.playing() || !ptr) return;
+          if (isOpen() || clip.playing() || !ptr) return;
           spawn(ptr[0], ptr[1]);
         });
       }
-      btn.addEventListener('pointerleave', () => {
-        if (hasAudio) clip.stop();
-        clearInterval(timer);
-        live.splice(0).forEach(drop);
-        last = null;
-        ptr = null;
-      });
+      btn.addEventListener('pointerleave', halt);
     });
   });
 }
