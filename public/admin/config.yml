@@ -297,7 +297,7 @@ collections:
                           label: Section,
                           widget: string,
                           required: false,
-                          hint: 'Optional. Groups cards under a small heading when the row is opened, such as Bands or Favourite albums. Hover ignores it.',
+                          hint: 'Cards with the same section sit together under that heading, in the order of this list. Type it exactly like the others, such as Artists, Bands or Favourite albums. A card with no section is shown after all the sections, wherever it is in the list. Hover ignores sections.',
                         }
                       - name: audio
                         label: Audio track
