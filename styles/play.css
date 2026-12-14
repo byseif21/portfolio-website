@@ -32,3 +32,47 @@
 .cursor-dot.docked {
   opacity: 0;
 }
+.now::before {
+  content: '\266A';
+  margin-right: 0.5em;
+  color: var(--sig);
+}
+.hello {
+  white-space: nowrap;
+}
+.hello::after {
+  content: '\1F44B';
+  display: inline-block;
+  margin-left: 0.15em;
+  font-size: 0.5em;
+  opacity: 0;
+  transform-origin: 70% 80%;
+  transition: opacity 0.25s;
+}
+.hello:hover::after,
+.hello:focus-visible::after {
+  opacity: 1;
+  animation: wave 1s ease-in-out infinite;
+}
+@keyframes wave {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0deg);
+  }
+  10%,
+  30%,
+  50% {
+    transform: rotate(16deg);
+  }
+  20%,
+  40% {
+    transform: rotate(-10deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hello:hover::after,
+  .hello:focus-visible::after {
+    animation: none;
+  }
+}
