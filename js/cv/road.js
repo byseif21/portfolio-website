@@ -28,7 +28,9 @@ const mix = (a, b) => {
   return x && y ? `rgb(${x.map((v, i) => Math.round((v + y[i]) / 2)).join(',')})` : a;
 };
 
-const curveAt = (i) => 2.6 * Math.sin(i / 70);
+const BEND = 70;
+const SIGHT = 25;
+const curveAt = (i) => 2.6 * Math.sin(i / BEND);
 const hillAt = (i) => 1500 * Math.sin(i / 85) + 700 * Math.sin(i / 33 + 2);
 
 function distanceOf(t, now) {
@@ -180,7 +182,6 @@ export function initRoad({ roles, projects }) {
         `<li><button type="button" data-i="${i}" class="${it.kind}" style="top:${((it.seg / total) * 100).toFixed(2)}%" aria-label="${esc(it.title)}${it.period ? ', ' + esc(it.period) : ''}"><span>${esc(it.title)}</span></button></li>`
     )
     .join('');
-  const SIGHT = 25;
   const topFor = (it) => {
     const frac = clamp(((it.seg - SIGHT) * SEG) / endPos, 0, 1);
     return track.offsetTop + frac * (track.offsetHeight - innerHeight);
@@ -267,8 +268,6 @@ export function initRoad({ roles, projects }) {
     p.y = Math.round(HZ - p.scale * (p.wy - camY) * (H / 2));
     p.w = Math.round(p.scale * ROAD * (W / 2));
   }
-
-  let bgShift = 0;
 
   function hills(amp, freq, shift, color) {
     ctx.fillStyle = color;
@@ -363,7 +362,7 @@ export function initRoad({ roles, projects }) {
   function draw(pos, speed, playerX) {
     ctx.fillStyle = colors.bg;
     ctx.fillRect(0, 0, W, H);
-    // sun and distant hills slide against the bends.
+    const bgShift = -Math.cos(pos / SEG / BEND) * W * 0.7;
     ctx.fillStyle = colors.sig;
     ctx.beginPath();
     ctx.arc(W * 0.7 - bgShift * 0.2, HZ - H * 0.02, H * 0.15, 0, Math.PI * 2);
@@ -453,7 +452,9 @@ export function initRoad({ roles, projects }) {
   let roleKey = '';
   function hud(pos) {
     const seg = pos / SEG;
-    const t = dateAt(seg + 20);
+    const ahead = seg + SIGHT;
+    const parked = items.find((it) => Math.abs(it.seg - ahead) < 1.5);
+    const t = parked ? parked.t : dateAt(ahead);
     const y = Math.floor(t);
     const text =
       seg < 25 ? String(T0) : `${MONTHS[clamp(Math.floor((t - y) * 12 + 0.05), 0, 11)]} ${y}`;
@@ -527,7 +528,6 @@ export function initRoad({ roles, projects }) {
     if (pos !== prev || dirty) {
       pos = clamp(pos, 0, endPos);
       const idx = Math.floor(pos / SEG);
-      bgShift += segs[idx].curve * speed * 90;
       draw(pos, speed, segs[idx].curve * -0.006);
       hud(pos);
       dirty = false;
