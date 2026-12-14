@@ -1,7 +1,7 @@
 // A pseudo-3D road that scrolling drives. roles and projects stand beside it as signs,
 // placed by their dates. scrolling down drives forward in time, scrolling up rewinds.
 import { nowT, parsePeriod, toYear, label } from '../shared/dates.js';
-import { esc, short } from '../shared/text.js';
+import { asset, esc, short } from '../shared/text.js';
 
 const SEG = 200; // length of one road segment
 const ROAD = 2000; // half the road width
@@ -74,6 +74,10 @@ function buildItems(roles, projects) {
           sub: p.madeFor || '',
           period: periodText(p),
           id: p.id,
+          image: p.image,
+          kind2: [p.type, p.role].filter(Boolean).join(' · '),
+          about: p.description || '',
+          tech: (p.techStack || []).slice(0, 4),
         },
       ];
     }),
@@ -100,9 +104,12 @@ function buildItems(roles, projects) {
 
 function cardHtml(it) {
   if (it.kind === 'project') {
-    return `<h3>${esc(it.title)}</h3>
-      ${it.sub ? `<p>${esc(it.sub)}</p>` : ''}
-      <p class="when">${esc(it.period)}</p>
+    return `${it.image ? `<div class="pic"><img src="${esc(asset(it.image))}" alt="" /></div>` : ''}
+      <h3>${esc(it.title)}</h3>
+      ${it.kind2 ? `<p class="what">${esc(it.kind2)}</p>` : ''}
+      ${it.about ? `<p class="sum">${esc(it.about)}</p>` : ''}
+      ${it.tech.length ? `<ul class="tags">${it.tech.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+      <p class="when">${esc(it.period)}${it.sub ? ` · ${esc(it.sub)}` : ''}</p>
       <a class="pill" href="/project?id=${encodeURIComponent(it.id)}">Open project</a>`;
   }
   if (it.kind === 'end') {
@@ -164,7 +171,7 @@ export function initRoad({ roles, projects }) {
   const cardEl = $('road-card');
   const thumb = $('road-thumb');
   const hint = $('road-hint');
-  track.style.setProperty('--len', clamp(total / 7, 450, 800));
+  track.style.setProperty('--len', clamp(total / 3.4, 760, 1400));
 
   const stops = $('road-stops');
   stops.innerHTML = items
@@ -173,14 +180,34 @@ export function initRoad({ roles, projects }) {
         `<li><button type="button" data-i="${i}" class="${it.kind}" style="top:${((it.seg / total) * 100).toFixed(2)}%" aria-label="${esc(it.title)}${it.period ? ', ' + esc(it.period) : ''}"><span>${esc(it.title)}</span></button></li>`
     )
     .join('');
+  const SIGHT = 25;
+  const topFor = (it) => {
+    const frac = clamp(((it.seg - SIGHT) * SEG) / endPos, 0, 1);
+    return track.offsetTop + frac * (track.offsetHeight - innerHeight);
+  };
   stops.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
-    const it = items[+b.dataset.i];
-    const frac = clamp(((it.seg - 25) * SEG) / endPos, 0, 1);
-    const room = track.offsetHeight - innerHeight;
-    scrollTo({ top: track.offsetTop + frac * room });
+    scrollTo({ top: topFor(items[+b.dataset.i]) });
   });
+
+  const SNAP = 45;
+  let settle = 0;
+  const snap = () => {
+    if (!visible) return;
+    // only while the road fills the screen, so the page can still scroll in and out freely.
+    const box = track.getBoundingClientRect();
+    if (box.top > 0 || box.bottom < innerHeight) return;
+    const seg = target / SEG;
+    let near = null;
+    items.forEach((it) => {
+      const d = Math.abs(seg - (it.seg - SIGHT));
+      if (d < SNAP && (!near || d < near.d)) near = { it, d };
+    });
+    if (!near || near.d < 0.6) return;
+    const to = topFor(near.it);
+    if (Math.abs(to - scrollY) > 2) scrollTo({ top: to, behavior: 'smooth' });
+  };
 
   // colours come from the page tokens so both themes work.
   let colors = {};
@@ -521,7 +548,15 @@ export function initRoad({ roles, projects }) {
     },
     { rootMargin: '10% 0px' }
   ).observe(track);
-  addEventListener('scroll', wake, { passive: true });
+  addEventListener(
+    'scroll',
+    () => {
+      wake();
+      clearTimeout(settle);
+      settle = setTimeout(snap, 220);
+    },
+    { passive: true }
+  );
 
   readColors();
   resize();
