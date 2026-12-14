@@ -1,4 +1,5 @@
-import { $, asset, esc } from './util.js';
+import { $, asset, canHover, esc } from './util.js';
+import { attachPeek } from './peek.js';
 
 const dialog = $('cert-dialog');
 export function renderCerts(items) {
@@ -10,6 +11,9 @@ export function renderCerts(items) {
     b.type = 'button';
     b.innerHTML = `<div><strong>${esc(c.title)}</strong><span>${esc(c.description || '')}</span></div><em>View</em>`;
     b.addEventListener('click', () => openCert(c));
+    if (canHover && !/\.pdf$/i.test(c.image || '')) {
+      attachPeek(b, () => asset(c.image), { doc: true });
+    }
     li.appendChild(b);
     ul.appendChild(li);
   });

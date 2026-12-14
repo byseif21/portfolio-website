@@ -387,6 +387,17 @@ h2 {
   opacity: 1;
   transform: translate(-50%, -50%) scale(1);
 }
+.scrolling .works,
+.scrolling .certs {
+  pointer-events: none;
+}
+#peek.doc {
+  width: clamp(16rem, 28vw, 44rem);
+  aspect-ratio: auto;
+  max-height: 70vh;
+  object-fit: contain;
+  background: var(--card);
+}
 
 /* grid view (also the default on touch screens) */
 .works.grid {
@@ -525,14 +536,17 @@ h2 {
   justify-self: start;
   font-weight: 700;
   padding-bottom: 0.15rem;
-  border-bottom: 3px solid var(--sig);
   text-decoration: none;
 }
 .link::after {
-  content: ' \2192';
+  content: '\2192';
+  display: inline-block;
+  margin-left: 0.35em;
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.link:hover {
-  color: var(--sig);
+.link:hover::after,
+.link:focus-visible::after {
+  transform: translateX(0.3em);
 }
 @media (max-width: 800px) {
   .road-link {
@@ -647,7 +661,6 @@ h2 {
 .cert em {
   font-style: normal;
   font-weight: 700;
-  border-bottom: 3px solid var(--sig);
   white-space: nowrap;
 }
 .cert:hover strong,
@@ -735,10 +748,6 @@ dialog .orig {
   all: unset;
   cursor: pointer;
   font-weight: 700;
-  border-bottom: 3px solid var(--sig);
-}
-.copy:hover {
-  color: var(--sig);
 }
 .copy:focus-visible {
   outline: 3px solid var(--sig);
@@ -911,7 +920,6 @@ textarea:focus-visible {
   cursor: pointer;
   margin-left: 0.8rem;
   font-weight: 700;
-  border-bottom: 2px solid var(--sig);
 }
 .clear:focus-visible {
   outline: 3px solid var(--sig);
@@ -1368,4 +1376,32 @@ textarea:focus-visible {
   .js .cm-bar {
     transform: none;
   }
+}
+
+/* ---------- Underlined actions ---------- */
+.link,
+.cert em,
+.copy,
+.clear {
+  --ul: 3px;
+  padding-bottom: 0.15rem;
+  background:
+    linear-gradient(var(--fg), var(--fg)) 0 100% / 0 var(--ul) no-repeat,
+    linear-gradient(var(--sig), var(--sig)) 0 100% / 100% var(--ul) no-repeat;
+  transition: background-size 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.clear {
+  --ul: 2px;
+}
+.link:hover,
+.link:focus-visible,
+.cert:hover em,
+.cert:focus-visible em,
+.copy:hover,
+.copy:focus-visible,
+.clear:hover,
+.clear:focus-visible {
+  background-size:
+    100% var(--ul),
+    100% var(--ul);
 }

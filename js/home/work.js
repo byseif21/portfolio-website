@@ -1,8 +1,8 @@
 import { $, asset, canHover, esc, reduce, short } from './util.js';
 import { state } from './state.js';
+import { attachPeek, peek } from './peek.js';
 
 const list = $('works');
-const peek = $('peek');
 
 export function applyFilter(animate = false) {
   let shown = 0;
@@ -79,17 +79,7 @@ export function renderWork() {
       a.addEventListener('blur', stop);
     }
     if (canHover) {
-      a.addEventListener('mouseenter', () => {
-        if (list.classList.contains('grid')) return;
-        peek.hidden = false;
-        peek.src = asset(p.image);
-        requestAnimationFrame(() => peek.classList.add('on'));
-      });
-      a.addEventListener('mouseleave', () => peek.classList.remove('on'));
-      a.addEventListener('mousemove', (e) => {
-        peek.style.left = e.clientX + 'px';
-        peek.style.top = e.clientY + 'px';
-      });
+      attachPeek(a, () => asset(p.image), { enabled: () => !list.classList.contains('grid') });
     }
     list.appendChild(li);
   });
