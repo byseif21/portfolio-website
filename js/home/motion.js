@@ -118,16 +118,19 @@ export async function introFace() {
   const figures = $('figures');
   if (!face) return;
   const show = () => face.classList.remove('intro');
+  const live = () => face.closest('.face-box').setAttribute('data-live', '');
   const reveal = (ms = 1100) => {
     figures.classList.remove('intro');
     startCount(ms);
   };
   if (reduce || !face.animate) {
     show();
+    live();
     return reveal();
   }
   setTimeout(() => {
     show();
+    live();
     reveal();
   }, 14000);
 
@@ -274,5 +277,6 @@ export async function introFace() {
   );
   await run.finished.catch(() => {});
   svg.remove();
+  live();
   hi?.classList.add('on');
 }

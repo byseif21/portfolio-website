@@ -239,8 +239,41 @@ button {
 }
 .face-box {
   position: relative;
+  display: block;
   width: 7rem;
   height: 7rem;
+  border-radius: 50%;
+}
+.face-box::before,
+.face-box::after {
+  content: '';
+  position: absolute;
+  inset: -0.9rem;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+.face-box::before {
+  border: 2px dotted var(--mute);
+  animation: spin 16s linear infinite;
+}
+.face-box::after {
+  background: radial-gradient(circle at 50% 0, var(--sig) 0 0.3rem, transparent 0.34rem);
+  animation: spin 3.2s linear infinite;
+}
+.face-box[data-live]:hover::before,
+.face-box[data-live]:hover::after,
+.face-box[data-live]:focus-visible::before,
+.face-box[data-live]:focus-visible::after {
+  opacity: 1;
+}
+.face-box:not([data-live]) {
+  pointer-events: none;
+}
+.face-box:focus-visible {
+  outline: 3px solid var(--sig);
+  outline-offset: 0.3rem;
 }
 .face {
   display: block;
@@ -248,15 +281,24 @@ button {
   height: 100%;
   object-fit: cover;
   border-radius: 50%;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.face-box[data-live]:hover .face,
+.face-box[data-live]:focus-visible .face {
+  transform: scale(1.07) rotate(-4deg);
 }
 .face.intro {
   opacity: 0;
 }
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
 .hi {
-  --hx: -50%;
   position: absolute;
-  left: 50%;
-  bottom: calc(100% + 0.8rem);
+  left: calc(100% + 0.9rem);
+  bottom: 55%;
   padding: 0.5rem 0.95rem;
   border-radius: 1rem;
   background: var(--fg);
@@ -265,18 +307,18 @@ button {
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
-  transform-origin: 50% 100%;
+  transform-origin: 0 100%;
 }
 .hi::after {
   content: '';
   position: absolute;
-  top: 100%;
-  left: 50%;
+  left: -0.35rem;
+  bottom: 0.7rem;
   width: 0.8rem;
   height: 0.8rem;
   border-radius: 0.15rem;
   background: inherit;
-  transform: translate(-50%, -50%) rotate(45deg);
+  transform: rotate(45deg);
 }
 .hi.on {
   animation: hi 3s both;
@@ -284,20 +326,20 @@ button {
 @keyframes hi {
   from {
     opacity: 0;
-    transform: translateX(var(--hx)) scale(0.5);
+    transform: scale(0.5);
   }
   8% {
     opacity: 1;
-    transform: translateX(var(--hx)) scale(1.06);
+    transform: scale(1.06);
   }
   13%,
   84% {
     opacity: 1;
-    transform: translateX(var(--hx)) scale(1);
+    transform: scale(1);
   }
   to {
     opacity: 0;
-    transform: translateX(var(--hx)) translateY(-0.4rem) scale(0.96);
+    transform: translateX(0.4rem) scale(0.96);
   }
 }
 .figures {
@@ -937,12 +979,15 @@ textarea:focus-visible {
     height: 5rem;
   }
   .hi {
-    --hx: 0%;
     left: 0;
+    bottom: calc(100% + 0.9rem);
     transform-origin: 1.5rem 100%;
   }
   .hi::after {
+    top: 100%;
+    bottom: auto;
     left: 1.5rem;
+    transform: translate(-50%, -50%) rotate(45deg);
   }
   .figures {
     justify-content: start;
