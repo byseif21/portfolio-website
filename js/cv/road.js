@@ -28,7 +28,7 @@ const mix = (a, b) => {
   return x && y ? `rgb(${x.map((v, i) => Math.round((v + y[i]) / 2)).join(',')})` : a;
 };
 
-const curveAt = (i) => 2.6 * Math.sin(i / 70) + 1.4 * Math.sin(i / 27 + 1.3);
+const curveAt = (i) => 2.6 * Math.sin(i / 70);
 const hillAt = (i) => 1500 * Math.sin(i / 85) + 700 * Math.sin(i / 33 + 2);
 
 function distanceOf(t, now) {
@@ -528,9 +528,7 @@ export function initRoad({ roles, projects }) {
       pos = clamp(pos, 0, endPos);
       const idx = Math.floor(pos / SEG);
       bgShift += segs[idx].curve * speed * 90;
-      const playerX =
-        Math.sin(pos / 420) * 0.07 * Math.min(1, Math.abs(speed) * 6) + segs[idx].curve * -0.006;
-      draw(pos, speed, playerX);
+      draw(pos, speed, segs[idx].curve * -0.006);
       hud(pos);
       dirty = false;
     }
