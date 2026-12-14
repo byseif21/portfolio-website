@@ -1,9 +1,11 @@
 import { initTheme } from './shared/theme.js';
+import { initPlay } from './shared/play.js';
 import { esc } from './shared/text.js';
 import { initRoad } from './cv/road.js';
 import { hobbyHtml, initTrail } from './cv/trail.js';
 
 initTheme();
+initPlay();
 
 const $ = (id) => document.getElementById(id);
 

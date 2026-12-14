@@ -3,6 +3,7 @@
 import { norm } from './home/util.js';
 import { state } from './home/state.js';
 import { initTheme } from './shared/theme.js';
+import { initPlay } from './shared/play.js';
 import { applySite } from './home/site.js';
 import { renderFigures, renderTicker } from './home/hero.js';
 import { applyFilter, initWork, renderWork } from './home/work.js';
@@ -14,6 +15,7 @@ import { initContact } from './home/contact.js';
 import { initReveal, initTicker, introFace, splitName } from './home/motion.js';
 
 initTheme();
+initPlay();
 initWork();
 initCerts();
 initContact();

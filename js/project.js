@@ -2,12 +2,14 @@
 
 import { asset, esc, short } from './shared/text.js';
 import { initTheme } from './shared/theme.js';
+import { initPlay } from './shared/play.js';
 import { label } from './shared/dates.js';
 
 const $ = (id) => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 initTheme();
+initPlay();
 
 async function load() {
   const id = Number(new URLSearchParams(location.search).get('id'));
