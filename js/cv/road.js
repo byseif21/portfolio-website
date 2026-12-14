@@ -171,6 +171,22 @@ export function initRoad({ roles, projects }) {
   const stage = $('road-stage');
   createCar(stage);
 
+  let heading = 1;
+  const face = (d) => d && (heading = Math.sign(d));
+  addEventListener('wheel', (e) => face(e.deltaY), { passive: true });
+  addEventListener('keydown', (e) => {
+    if (['ArrowUp', 'PageUp', 'Home'].includes(e.key)) face(-1);
+    if (['ArrowDown', 'PageDown', 'End', ' '].includes(e.key)) face(1);
+  });
+  let touchY = 0;
+  addEventListener('touchstart', (e) => (touchY = e.touches[0].clientY), { passive: true });
+  addEventListener('touchmove', (e) => face(touchY - e.touches[0].clientY), { passive: true });
+  root.querySelector('.road-skip').addEventListener('click', (e) => {
+    if (heading > 0) return;
+    e.preventDefault();
+    const above = document.querySelector('.cv-facts');
+    scrollTo({ top: above.getBoundingClientRect().top + scrollY - 90 });
+  });
   const dateEl = $('road-date');
   $('road-roles').innerHTML = roles.map((r) => `<li>${esc(r.role)}</li>`).join('');
   const roleEls = [...root.querySelectorAll('.road-roles li')];
@@ -188,7 +204,7 @@ export function initRoad({ roles, projects }) {
     .join('');
   const topFor = (it) => {
     const frac = clamp(((it.seg - SIGHT) * SEG) / endPos, 0, 1);
-    return track.offsetTop + frac * (track.offsetHeight - innerHeight);
+    return track.getBoundingClientRect().top + scrollY + frac * (track.offsetHeight - innerHeight);
   };
   stops.addEventListener('click', (e) => {
     const b = e.target.closest('button');
