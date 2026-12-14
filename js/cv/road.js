@@ -2,6 +2,8 @@
 // placed by their dates. scrolling down drives forward in time, scrolling up rewinds.
 import { nowT, parsePeriod, toYear, label } from '../shared/dates.js';
 import { asset, esc, short } from '../shared/text.js';
+import { createCar } from './car.js';
+import { spot } from '../shared/play/spot.js';
 
 const SEG = 200; // length of one road segment
 const ROAD = 2000; // half the road width
@@ -167,6 +169,8 @@ export function initRoad({ roles, projects }) {
   root.hidden = false;
   const track = $('road-track');
   const stage = $('road-stage');
+  createCar(stage);
+
   const dateEl = $('road-date');
   $('road-roles').innerHTML = roles.map((r) => `<li>${esc(r.role)}</li>`).join('');
   const roleEls = [...root.querySelectorAll('.road-roles li')];
@@ -361,7 +365,10 @@ export function initRoad({ roles, projects }) {
     }
   }
 
+  const lane = { x: 0, w: 0 };
   function draw(pos, speed, playerX) {
+    lane.w = 0;
+    const carY = H * 0.9;
     ctx.fillStyle = colors.bg;
     ctx.fillRect(0, 0, W, H);
     const bgShift = -Math.cos(pos / SEG / BEND) * W * 0.7;
@@ -412,6 +419,11 @@ export function initRoad({ roles, projects }) {
 
       const a = s.p1;
       const b = s.p2;
+      if (a.y >= carY && b.y < carY) {
+        const t = (a.y - carY) / (a.y - b.y);
+        lane.x = lerp(a.x, b.x, t);
+        lane.w = lerp(a.w, b.w, t);
+      }
       const alt = Math.floor(s.i / 4) % 2;
       poly(0, b.y, W, b.y, W, a.y, 0, a.y, n > 70 ? colors.mid : alt ? colors.bg : colors.card);
       const r1 = a.w * 0.12;
@@ -435,6 +447,8 @@ export function initRoad({ roles, projects }) {
       const it = signs.get(s.i);
       if (it) drawSign(it, s);
     }
+
+    spot.lane = lane.w ? { x: lane.x, w: lane.w, y: carY } : null;
 
     // speed lines when moving fast.
     const k = clamp(Math.abs(speed) * 5, 0, 1);
@@ -536,6 +550,7 @@ export function initRoad({ roles, projects }) {
     if (Math.abs(target - pos) < 0.5) pos = target;
     const vel = (pos - prev) / (SEG * 3 * dt || 1);
     const speed = clamp(vel, -1, 1);
+    spot.speed = speed;
     if (pos !== prev || dirty) {
       pos = clamp(pos, 0, endPos);
       const idx = Math.floor(pos / SEG);
