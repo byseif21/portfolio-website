@@ -225,6 +225,8 @@ export function initRoad({ roles, projects }) {
       road: get('--road'),
       line: get('--road-line'),
     };
+    const theme = document.documentElement.dataset.theme;
+    colors.dark = theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
     colors.mid = mix(colors.bg, colors.card);
     dirty = true;
     wake();
@@ -363,10 +365,19 @@ export function initRoad({ roles, projects }) {
     ctx.fillStyle = colors.bg;
     ctx.fillRect(0, 0, W, H);
     const bgShift = -Math.cos(pos / SEG / BEND) * W * 0.7;
+    const bx = W * 0.7 - bgShift * 0.2;
+    const by = colors.dark ? HZ - H * 0.24 : HZ - H * 0.02;
+    const br = colors.dark ? H * 0.1 : H * 0.15;
     ctx.fillStyle = colors.sig;
     ctx.beginPath();
-    ctx.arc(W * 0.7 - bgShift * 0.2, HZ - H * 0.02, H * 0.15, 0, Math.PI * 2);
+    ctx.arc(bx, by, br, 0, Math.PI * 2);
     ctx.fill();
+    if (colors.dark) {
+      ctx.fillStyle = colors.bg;
+      ctx.beginPath();
+      ctx.arc(bx + br * 0.45, by - br * 0.2, br * 0.85, 0, Math.PI * 2);
+      ctx.fill();
+    }
     hills(H * 0.2, 6, bgShift * 0.004, colors.rule);
     hills(H * 0.12, 9, bgShift * 0.009 + 2, colors.card);
     ctx.fillStyle = colors.bg;
