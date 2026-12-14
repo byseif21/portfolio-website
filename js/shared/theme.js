@@ -24,6 +24,14 @@ export function initTheme() {
   });
   syncTheme();
 
+  // the sticky header is the #top target and is always in view, so the browser would not scroll.
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('a[href="#top"]')) return;
+    e.preventDefault();
+    scrollTo({ top: 0 });
+    history.replaceState(null, '', location.pathname + location.search);
+  });
+
   const bar = document.getElementById('progress');
   function onScroll() {
     const max = document.documentElement.scrollHeight - innerHeight;
