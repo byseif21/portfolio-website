@@ -70,16 +70,19 @@ export function initTrail(hobbies, list) {
   [...list.children].forEach((row, n) => {
     const groups = (hobbies[n]?.groups ?? []).filter((g) => g.items?.length);
     row.querySelectorAll('.part').forEach((btn) => {
-      const items = groups[+btn.dataset.g].items;
+      const group = groups[+btn.dataset.g];
+      const items = group.items;
       const strip = row.querySelector(`.strip[data-g="${btn.dataset.g}"]`);
       // the opened row sorts the cards into sections. hover ignores them and mixes everything.
       const cards = items.map((it, i) => ({ it, i }));
-      const titles = [...new Set(items.map((it) => it.section || ''))];
+      const titles = [...new Set(items.map((it) => it.section || group.title || ''))];
       strip.innerHTML = titles
         .map((title) => {
-          const own = cards.filter(({ it }) => (it.section || '') === title);
+          const own = cards.filter(({ it }) => (it.section || group.title || '') === title);
           const head =
-            title && titles.length > 1 ? `<li class="strip-head">${esc(title)}</li>` : '';
+            title && (titles.length > 1 || title === group.title)
+              ? `<li class="strip-head">${esc(title)}</li>`
+              : '';
           return (
             head +
             own

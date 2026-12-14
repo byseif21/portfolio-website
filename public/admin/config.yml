@@ -263,6 +263,13 @@ collections:
                 hint: 'Each one is a word or phrase from the hobby above. Hovering it shows its cards.'
                 fields:
                   - { name: phrase, label: Words in the hobby to hover, widget: string }
+                  - {
+                      name: title,
+                      label: Small heading when opened,
+                      widget: string,
+                      required: false,
+                      hint: 'Shown above the cards when the row is opened, like: Some movies I love. Cards with their own Section keep that heading instead.',
+                    }
                   - name: items
                     label: Cards
                     widget: list
