@@ -2,13 +2,28 @@ import { $ } from './util.js';
 
 export const peek = $('peek');
 
+const FAST = 1.1;
+const SLOW = 0.45;
 let idle;
+let last = scrollY;
+let at = performance.now();
+let speed = 0;
 addEventListener(
   'scroll',
-  () => {
-    document.documentElement.classList.add('scrolling');
+  (e) => {
+    const now = e.timeStamp || performance.now();
+    const v = Math.abs(scrollY - last) / Math.max(now - at, 1);
+    last = scrollY;
+    at = now;
+    speed = speed * 0.6 + v * 0.4;
+    const root = document.documentElement;
+    if (speed > FAST) root.classList.add('scrolling');
+    else if (speed < SLOW) root.classList.remove('scrolling');
     clearTimeout(idle);
-    idle = setTimeout(() => document.documentElement.classList.remove('scrolling'), 150);
+    idle = setTimeout(() => {
+      speed = 0;
+      root.classList.remove('scrolling');
+    }, 80);
   },
   { passive: true }
 );
