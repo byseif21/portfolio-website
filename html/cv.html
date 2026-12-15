@@ -70,36 +70,40 @@
     </header>
 
     <main class="wrap" id="cv">
-      <header class="cv-head">
-        <h1>My story</h1>
-        <p class="cv-sub" id="tagline">
-          Full Stack Developer. Building robust, scalable, and delightful digital products.
-        </p>
-        <p class="cv-links">
-          <a
-            class="pill"
-            href="https://drive.google.com/file/d/1YEh2i_sf_qytVzCmkX-4lGp1e9acKUiT/view?usp=drive_link"
-            target="_blank"
-            rel="noopener"
-            >Download the PDF</a
-          >
-        </p>
-      </header>
+      <div class="cv-hero">
+        <header class="cv-head">
+          <h1>
+            <span class="w" style="--i: 0">My</span> <span class="w" style="--i: 1">story</span>
+          </h1>
+          <p class="cv-sub" id="tagline">
+            Full Stack Developer. Building robust, scalable, and delightful digital products.
+          </p>
+          <p class="cv-links">
+            <a
+              class="pill"
+              href="https://drive.google.com/file/d/1YEh2i_sf_qytVzCmkX-4lGp1e9acKUiT/view?usp=drive_link"
+              target="_blank"
+              rel="noopener"
+              >Download the PDF</a
+            >
+          </p>
+        </header>
 
-      <dl class="cv-facts">
-        <div>
-          <dt>Based in</dt>
-          <dd>Alexandria, Egypt</dd>
-        </div>
-        <div>
-          <dt>Email</dt>
-          <dd><a id="email" href="mailto:byseif21@gmail.com">byseif21@gmail.com</a></dd>
-        </div>
-        <div>
-          <dt>GitHub</dt>
-          <dd><a href="https://github.com/byseif21" rel="me noopener">github.com/byseif21</a></dd>
-        </div>
-      </dl>
+        <dl class="cv-facts">
+          <div>
+            <dt>Based in</dt>
+            <dd>Alexandria, Egypt</dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd><a id="email" href="mailto:byseif21@gmail.com">byseif21@gmail.com</a></dd>
+          </div>
+          <div>
+            <dt>GitHub</dt>
+            <dd><a href="https://github.com/byseif21" rel="me noopener">github.com/byseif21</a></dd>
+          </div>
+        </dl>
+      </div>
 
       <section class="road" id="road" aria-label="Career road" hidden>
         <div class="road-track" id="road-track">
@@ -117,15 +121,22 @@
                 <span class="road-hint-line" aria-hidden="true"></span>
                 <span class="road-hint-text">Scroll to drive. Scroll back to rewind.</span>
               </p>
-              <a class="road-skip" href="#xp-title">Skip the road</a>
+              <a class="road-skip" href="#experience-chapter">Skip the road</a>
             </div>
           </div>
         </div>
       </section>
 
+      <div class="chapter" id="experience-chapter">
+        <div class="chapter-inner">
+          <p class="chapter-title">The work</p>
+          <p class="chapter-lead">Freelance gigs, two internships and a lot of Stack Overflow.</p>
+        </div>
+      </div>
+
       <section class="cv-xp" aria-labelledby="xp-title">
         <h2 id="xp-title">Experience</h2>
-        <div id="jobs"></div>
+        <div class="xp" id="jobs"></div>
       </section>
 
       <section class="cv-edu" id="edu" aria-labelledby="edu-title" hidden>
@@ -133,13 +144,22 @@
         <div id="edu-list"></div>
       </section>
 
+      <div class="chapter" data-last>
+        <div class="chapter-inner">
+          <p class="chapter-title">Outside work</p>
+          <p class="chapter-lead">
+            Headphones on, football on, or a book I should've finished last week.
+          </p>
+        </div>
+      </div>
+
       <section class="cv-more" id="more" hidden>
         <div class="cv-langs" id="langs-box" hidden>
           <h2>Languages</h2>
           <ul id="langs"></ul>
         </div>
         <div class="cv-hobbies" id="hobbies-box" hidden>
-          <h2>Outside the code</h2>
+          <h2>Stuff I like</h2>
           <ul id="hobbies"></ul>
         </div>
       </section>

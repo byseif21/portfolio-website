@@ -365,6 +365,7 @@ collections:
               - { name: role, label: Role, widget: string }
               - { name: organization, label: Organization, widget: string }
               - { name: location, label: Location, widget: string, required: false }
+              - { name: story, label: My story (shown on the CV page, blank lines make paragraphs), widget: text, required: false }
               - name: projects
                 label: What I worked on
                 widget: list

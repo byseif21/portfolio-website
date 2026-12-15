@@ -3,42 +3,26 @@ import { initPlay } from './shared/play.js';
 import { esc } from './shared/text.js';
 import { initRoad } from './cv/road.js';
 import { hobbyHtml, initTrail } from './cv/trail.js';
+import { renderTimeline } from './shared/timeline.js';
+import { initScenes } from './cv/scenes.js';
+import { initRise } from './cv/rise.js';
 
 initTheme();
 initPlay();
 
 const $ = (id) => document.getElementById(id);
 
+const hero = document.querySelector('.cv-hero');
+const fitHero = () => {
+  hero.style.minHeight = `${Math.max(innerHeight - hero.offsetTop, 0)}px`;
+};
+fitHero();
+addEventListener('resize', fitHero);
+
 async function load(url) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`Failed to fetch ${url}: ${res.status}`);
   return res.json();
-}
-
-function job(item) {
-  const skills = [...new Set((item.projects ?? []).flatMap((p) => p.skills ?? []))];
-  const projects = (item.projects ?? [])
-    .map((p) => {
-      const wins = (p.achievements ?? []).map((a) => `<li>${esc(a)}</li>`).join('');
-      return `<div class="cv-proj">
-        ${p.title ? `<h4>${esc(p.title)}</h4>` : ''}
-        ${p.description ? `<p>${esc(p.description)}</p>` : ''}
-        ${wins ? `<ul>${wins}</ul>` : ''}
-      </div>`;
-    })
-    .join('');
-  return `<article class="cv-job">
-    <header>
-      <p class="when">${esc(item.period)}</p>
-      <p class="where">${esc(item.organization)}</p>
-      ${item.location ? `<p class="loc">${esc(item.location)}</p>` : ''}
-    </header>
-    <div class="what">
-      <h3>${esc(item.role)}</h3>
-      ${projects}
-      ${skills.length ? `<ul class="cv-skills">${skills.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
-    </div>
-  </article>`;
 }
 
 const LEVELS = { native: 5, c2: 5, c1: 4, b2: 4, b1: 3, a2: 2, a1: 1 };
@@ -107,7 +91,8 @@ function renderMore(site) {
       load('/data/projects.json'),
     ]);
     const items = Array.isArray(data) ? data : data.items;
-    $('jobs').innerHTML = items.map(job).join('');
+    renderTimeline($('jobs'), items, { story: true });
+    initScenes();
     renderEducation(site.education);
     renderMore(site);
     initRoad({ roles: items, projects: all.projects ?? [] });
@@ -122,6 +107,7 @@ function renderMore(site) {
           .map((x) => `<a href="${esc(x.url)}" rel="me noopener">${esc(x.label)}</a>`)
           .join('') + '<a href="#top">Back to top</a>';
     }
+    initRise();
   } catch (e) {
     console.error('Error initializing CV page:', e);
     $('jobs').innerHTML = '<p class="cv-error">The experience list could not be loaded.</p>';

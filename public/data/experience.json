@@ -5,6 +5,7 @@
       "organization": "Freelance",
       "location": "Remote",
       "role": "Freelance Web Developer",
+      "story": "Since February 2025 I've been building websites and small web apps for people and small businesses, on my own. I plan it, build it and put it online, and I don't call a site done until Lighthouse says 90+. The bigger jobs came with payments and third-party APIs, so I started keeping reusable pieces around, and every integration after that went faster.",
       "projects": [
         {
           "title": "Business Websites & Landing Pages",
@@ -28,6 +29,7 @@
       "organization": "Digital Egypt Pioneers Initiative (DEPI)",
       "location": "Alexandria, Egypt",
       "role": "Software Engineer Intern",
+      "story": "My internship at DEPI, from October 2024 to May 2025. I worked on Styleza, a full stack .NET app, wrote most of the core features and guided a team of six. Moving it into Docker cut our deployment errors by 20%, and tuning the APIs and the SQL made them about 15% and 25% faster.",
       "projects": [
         {
           "title": "Full Stack .NET Web Application Development",
@@ -63,6 +65,7 @@
       "organization": "Information Technology Industry Development Agency (ITIDA)",
       "location": "Remote",
       "role": "Freelance Web Developer Intern",
+      "story": "A remote internship at ITIDA, January to April 2025. I built a client management system with React and .NET and handed it over two weeks early. What stuck with me was the business side: talking to clients, pricing, running several projects at once. I negotiated with five or more clients, and my freelance income went up 30%.",
       "projects": [
         {
           "title": "Client Management System Development",
@@ -87,6 +90,7 @@
       "organization": "ESF ELEKHLAS",
       "location": "Alexandria, Egypt",
       "role": "Apprenticeship (Multi-Role)",
+      "story": "Where it started, from 2019 to 2023, and it was a bit of everything. I managed data in Excel and SQL and built a process that cut errors by 20%. I also helped with marketing and sales through a CRM, and one campaign grew social engagement by 40% and sales by 25% in six months.",
       "projects": [
         {
           "title": "Data Management & Analysis",

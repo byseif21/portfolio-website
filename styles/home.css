@@ -1244,8 +1244,17 @@ textarea:focus-visible {
     border-top: 2px solid var(--fg);
     padding-top: 1.2rem;
   }
+  .xp-panel {
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease;
+  }
+  .xp-panel.out {
+    opacity: 0;
+    transform: translateY(-0.6rem);
+  }
   .xp-panel.swap > * {
-    animation: unfold 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: unfold 0.6s calc(var(--k, 0) * 0.05s) cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
   .xp-panel .pn {
     color: var(--mute);
