@@ -240,6 +240,11 @@ collections:
               - { name: degree, label: Degree, widget: string }
               - { name: school, label: School, widget: string, required: false }
               - { name: years, label: Years (e.g. 2019 – 2026), widget: string, required: false }
+          - name: watchlist
+            label: 'Planning to watch (shows in the footer line when someone types "play")'
+            widget: list
+            required: false
+            field: { name: title, label: Movie or series, widget: string }
           - name: languages
             label: Languages (CV page)
             widget: list
@@ -365,7 +370,13 @@ collections:
               - { name: role, label: Role, widget: string }
               - { name: organization, label: Organization, widget: string }
               - { name: location, label: Location, widget: string, required: false }
-              - { name: story, label: My story (shown on the CV page, blank lines make paragraphs), widget: text, required: false }
+              - {
+                  name: story,
+                  label: My story (shown on the CV page,
+                  blank lines make paragraphs),
+                  widget: text,
+                  required: false,
+                }
               - name: projects
                 label: What I worked on
                 widget: list

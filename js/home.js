@@ -12,7 +12,6 @@ import { renderExperience } from './home/experience.js';
 import { renderCareer } from './home/career.js';
 import { initCerts, renderCerts } from './home/certs.js';
 import { initContact } from './home/contact.js';
-import { renderNow } from './home/now.js';
 import { initReveal, initTicker, introFace, splitName } from './home/motion.js';
 
 initTheme();
@@ -33,7 +32,6 @@ Promise.all(
   .then(([p, c, x, site]) => {
     state.layers = site.layers;
     applySite(site);
-    renderNow(site);
     state.projects = p.projects.map((q) => ({ ...q, stack: [...new Set(q.techStack.map(norm))] }));
     state.projects.forEach((q) =>
       q.stack.forEach((t) => state.techs.set(t, (state.techs.get(t) || 0) + 1))
