@@ -59,7 +59,44 @@ export function hobbyHtml(h) {
   return `${out}<span class="strips">${groups.map((_, gi) => `<ul class="strip" data-g="${gi}"></ul>`).join('')}</span>`;
 }
 
+// once the road is behind the visitor, every card photo is fetched a few at a time, so hovering
+// finds them already in the cache.
+function preloadPhotos(hobbies) {
+  if (navigator.connection?.saveData) return;
+  const queue = [
+    ...new Set(
+      hobbies.flatMap((h) => (h.groups ?? []).flatMap((g) => g.items ?? []).map((it) => it.image))
+    ),
+  ].filter(Boolean);
+  const next = () => {
+    const src = queue.shift();
+    if (!src) return;
+    const img = new Image();
+    img.onload = img.onerror = next;
+    img.src = src;
+  };
+  const start = () => {
+    observer.disconnect();
+    for (let i = 0; i < 3; i++) next();
+  };
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (
+        entries.some((e) =>
+          e.target.id === 'road' ? e.boundingClientRect.bottom < 0 : e.isIntersecting
+        )
+      )
+        start();
+    },
+    { rootMargin: '600px 0px' }
+  );
+  ['road', 'hobbies-box'].forEach(
+    (id) => document.getElementById(id) && observer.observe(document.getElementById(id))
+  );
+}
+
 export function initTrail(hobbies, list) {
+  preloadPhotos(hobbies);
   const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const layer = document.createElement('div');
