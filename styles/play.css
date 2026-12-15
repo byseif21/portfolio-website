@@ -21,13 +21,18 @@
   background: var(--sig);
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.25s;
+  transition:
+    opacity 0.25s,
+    background 0.2s;
 }
 .cursor-dot.on {
   opacity: 0.9;
 }
 .cursor-dot.big {
   opacity: 0.3;
+}
+.cursor-dot.back {
+  opacity: 0.6;
 }
 .cursor-dot.docked {
   opacity: 0;
@@ -176,5 +181,20 @@
   .hello:hover::after,
   .hello:focus-visible::after {
     animation: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .pill,
+  .send {
+    transition:
+      transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+      background 0.2s,
+      color 0.2s,
+      box-shadow 0.2s !important;
+  }
+  .pill:hover,
+  .send:hover {
+    transform: scale(1.07);
   }
 }
