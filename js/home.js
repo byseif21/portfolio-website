@@ -12,6 +12,7 @@ import { renderExperience } from './home/experience.js';
 import { renderCareer } from './home/career.js';
 import { initCerts, renderCerts } from './home/certs.js';
 import { initContact } from './home/contact.js';
+import { initGreet } from './home/greet.js';
 import { initReveal, initTicker, introFace, splitName } from './home/motion.js';
 
 initTheme();
@@ -21,6 +22,7 @@ initCerts();
 initContact();
 splitName();
 introFace();
+initGreet();
 initReveal();
 initTicker();
 

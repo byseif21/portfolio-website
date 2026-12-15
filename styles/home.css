@@ -307,7 +307,19 @@ button {
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
+  transform: scale(0.85);
   transform-origin: 0 100%;
+  transition:
+    opacity 0.25s,
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.hi.say {
+  opacity: 1;
+  transform: none;
+}
+.hi.talk {
+  width: max-content;
+  white-space: pre-line;
 }
 .hi::after {
   content: '';
