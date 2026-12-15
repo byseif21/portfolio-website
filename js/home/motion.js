@@ -184,12 +184,19 @@ export async function introFace() {
   foot.append(svg);
   const hx = hub.x - base.left;
   const hy = hub.y - base.top;
-  [R * 0.6, R].forEach((radius) => {
-    const ring = document.createElementNS(svg.namespaceURI, 'circle');
+  const FLAT = 0.34;
+  const lanes = [
+    { radius: R * 0.6, speed: 2.5, tilt: -0.45 },
+    { radius: R, speed: 1.5, tilt: 0.5 },
+  ];
+  lanes.forEach(({ radius, tilt }) => {
+    const ring = document.createElementNS(svg.namespaceURI, 'ellipse');
     ring.setAttribute('class', 'ring');
     ring.setAttribute('cx', hx);
     ring.setAttribute('cy', hy);
-    ring.setAttribute('r', radius);
+    ring.setAttribute('rx', radius);
+    ring.setAttribute('ry', radius * FLAT);
+    ring.setAttribute('transform', `rotate(${(tilt * 180) / Math.PI} ${hx} ${hy})`);
     svg.append(ring);
     ring.animate(
       [
@@ -203,16 +210,22 @@ export async function introFace() {
   });
   const orbits = stats.map((_, i) => {
     const outer = i % 2;
-    return {
-      radius: outer ? R : R * 0.6,
-      speed: outer ? 1.5 : 2.5,
-      start: (i >> 1) * Math.PI + outer * (Math.PI / 2) + 0.3,
-    };
+    return { ...lanes[outer], start: (i >> 1) * Math.PI + outer * (Math.PI / 2) + 0.3 };
   });
+  // A tilted ring seen from the side. depth is 1 on the near side and -1 behind the photo.
   const place = (o, t) => {
     const a = o.start + (o.speed * t) / 1000;
-    return [hub.x + o.radius * Math.cos(a), hub.y + o.radius * Math.sin(a)];
+    const lx = o.radius * Math.cos(a);
+    const ly = o.radius * FLAT * Math.sin(a);
+    return [
+      hub.x + lx * Math.cos(o.tilt) - ly * Math.sin(o.tilt),
+      hub.y + lx * Math.sin(o.tilt) + ly * Math.cos(o.tilt),
+      Math.sin(a),
+    ];
   };
+  const dim = (depth) => 0.62 + 0.38 * ((depth + 1) / 2);
+  const faceBox = face.closest('.face-box');
+  faceBox.style.zIndex = 2;
 
   const planet = 0.5;
   stats.forEach((s) => s.el.classList.add('planet'));
@@ -228,26 +241,38 @@ export async function introFace() {
       let y;
       let k;
       if (!breaking) {
-        const [ox, oy] = place(o, t);
+        const [ox, oy, depth] = place(o, t);
         x = hub.x + (ox - hub.x) * lift;
         y = hub.y + (oy - hub.y) * lift;
-        k = planet * lift;
+        k = planet * lift * (1 + 0.22 * depth);
+        s.el.style.opacity = dim(depth);
+        s.el.style.zIndex = depth < 0 ? 1 : 3;
       } else {
         const u = clamp01((t - ORBIT) / BREAK);
-        const [px, py] = place(o, ORBIT);
+        const [px, py, pd] = place(o, ORBIT);
         const [qx, qy] = place(o, ORBIT - 16);
+        const start = planet * (1 + 0.22 * pd);
+        s.el.style.opacity = dim(pd) + (1 - dim(pd)) * ease(u);
+        s.el.style.zIndex = pd < 0 && u < 0.4 ? 1 : 3;
         const h0 = 2 * u ** 3 - 3 * u ** 2 + 1;
         const h1 = u ** 3 - 2 * u ** 2 + u;
         const h2 = -2 * u ** 3 + 3 * u ** 2;
         const pull = (BREAK * 1.1) / 16;
         x = h0 * px + h1 * (px - qx) * pull + h2 * s.cx;
         y = h0 * py + h1 * (py - qy) * pull + h2 * s.cy;
-        k = planet + (1 - planet) * ease(u);
+        k = start + (1 - start) * ease(u);
       }
       s.el.style.transform = `translate(${x - s.cx}px, ${y - s.cy}px) scale(${k})`;
     });
     if (t < HUB) requestAnimationFrame(frame);
-    else stats.forEach((s) => (s.el.style.transform = ''));
+    else {
+      stats.forEach((s) => {
+        s.el.style.transform = '';
+        s.el.style.opacity = '';
+        s.el.style.zIndex = '';
+      });
+      faceBox.style.zIndex = '';
+    }
   };
 
   const deg = (px) => ((px / r) * 180) / Math.PI;
