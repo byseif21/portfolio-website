@@ -47,8 +47,8 @@ async function music() {
 
 async function watchlist() {
   try {
-    const site = await (await fetch('/data/site.json')).json();
-    return (site.watchlist ?? []).map((w) => (typeof w === 'string' ? w : w.title));
+    const list = await (await fetch('/data/watchlist.json')).json();
+    return list.map((w) => ({ title: w.title, old: w.year < 2015 }));
   } catch {
     return [];
   }
@@ -75,9 +75,15 @@ export function initNow() {
   let lastTitle = '';
 
   const pick = () => {
-    const rest = titles.length > 1 ? titles.filter((x) => x !== lastTitle) : titles;
-    lastTitle = rest[Math.floor(Math.random() * rest.length)];
-    return { kind: 'movie', lead: 'Planning to watch', title: lastTitle, tail: '' };
+    const rest = titles.length > 1 ? titles.filter((x) => x.title !== lastTitle) : titles;
+    const next = rest[Math.floor(Math.random() * rest.length)];
+    lastTitle = next.title;
+    return {
+      kind: 'movie',
+      lead: next.old ? 'Planning to rewatch' : 'Planning to watch',
+      title: next.title,
+      tail: '',
+    };
   };
 
   let shownKey = '';

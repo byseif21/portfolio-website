@@ -1,0 +1,322 @@
+[
+  {
+    "title": "Dunkirk",
+    "year": 2017,
+    "type": "movie"
+  },
+  {
+    "title": "Gone Girl",
+    "year": 2014,
+    "type": "movie"
+  },
+  {
+    "title": "Shutter Island",
+    "year": 2010,
+    "type": "movie"
+  },
+  {
+    "title": "Nightcrawler",
+    "year": 2014,
+    "type": "movie"
+  },
+  {
+    "title": "Prisoners",
+    "year": 2013,
+    "type": "movie"
+  },
+  {
+    "title": "Sex Education",
+    "year": 2019,
+    "type": "series"
+  },
+  {
+    "title": "Euphoria",
+    "year": 2019,
+    "type": "series"
+  },
+  {
+    "title": "Shameless",
+    "year": 2011,
+    "type": "series"
+  },
+  {
+    "title": "Skam",
+    "year": 2015,
+    "type": "series"
+  },
+  {
+    "title": "Ginny & Georgia",
+    "year": 2021,
+    "type": "series"
+  },
+  {
+    "title": "Big Little Lies",
+    "year": 2017,
+    "type": "series"
+  },
+  {
+    "title": "Band of Brothers",
+    "year": 2001,
+    "type": "series"
+  },
+  {
+    "title": "True Detective",
+    "year": 2014,
+    "type": "series"
+  },
+  {
+    "title": "Sons of Anarchy",
+    "year": 2008,
+    "type": "series"
+  },
+  {
+    "title": "Anne with an E",
+    "year": 2017,
+    "type": "series"
+  },
+  {
+    "title": "Parasite",
+    "year": 2019,
+    "type": "movie"
+  },
+  {
+    "title": "Forrest Gump",
+    "year": 1994,
+    "type": "movie"
+  },
+  {
+    "title": "The Green Mile",
+    "year": 1999,
+    "type": "movie"
+  },
+  {
+    "title": "Pulp Fiction",
+    "year": 1994,
+    "type": "movie"
+  },
+  {
+    "title": "12 Angry Men",
+    "year": 1957,
+    "type": "movie"
+  },
+  {
+    "title": "Mr. Robot",
+    "year": 2015,
+    "type": "series"
+  },
+  {
+    "title": "Gotham",
+    "year": 2014,
+    "type": "series"
+  },
+  {
+    "title": "Lost",
+    "year": 2004,
+    "type": "series"
+  },
+  {
+    "title": "The Notebook",
+    "year": 2004,
+    "type": "movie"
+  },
+  {
+    "title": "Chernobyl",
+    "year": 2019,
+    "type": "series"
+  },
+  {
+    "title": "Sherlock",
+    "year": 2010,
+    "type": "series"
+  },
+  {
+    "title": "Dark",
+    "year": 2017,
+    "type": "series"
+  },
+  {
+    "title": "Barry",
+    "year": 2018,
+    "type": "series"
+  },
+  {
+    "title": "Succession",
+    "year": 2018,
+    "type": "series"
+  },
+  {
+    "title": "Six Feet Under",
+    "year": 2001,
+    "type": "series"
+  },
+  {
+    "title": "When the Streetlights Go On",
+    "year": 2017,
+    "type": "series"
+  },
+  {
+    "title": "The Bear",
+    "year": 2022,
+    "type": "series"
+  },
+  {
+    "title": "You",
+    "year": 2018,
+    "type": "series"
+  },
+  {
+    "title": "Atonement",
+    "year": 2007,
+    "type": "movie"
+  },
+  {
+    "title": "You Are So Not Invited to My Bat Mitzvah",
+    "year": 2023,
+    "type": "movie"
+  },
+  {
+    "title": "When They See Us",
+    "year": 2019,
+    "type": "series"
+  },
+  {
+    "title": "The Prestige",
+    "year": 2006,
+    "type": "movie"
+  },
+  {
+    "title": "Inception",
+    "year": 2010,
+    "type": "movie"
+  },
+  {
+    "title": "Memento",
+    "year": 2000,
+    "type": "movie"
+  },
+  {
+    "title": "Supernatural",
+    "year": 2005,
+    "type": "series"
+  },
+  {
+    "title": "Gen V",
+    "year": 2023,
+    "type": "series"
+  },
+  {
+    "title": "Berlin and the Jewels of Paris",
+    "year": 2023,
+    "type": "series"
+  },
+  {
+    "title": "Star Wars: Tales of the Jedi",
+    "year": 2022,
+    "type": "series"
+  },
+  {
+    "title": "Percy Jackson & the Olympians: The Lightning Thief",
+    "year": 2010,
+    "type": "movie"
+  },
+  {
+    "title": "Top Boy",
+    "year": 2011,
+    "type": "series"
+  },
+  {
+    "title": "Narcos",
+    "year": 2015,
+    "type": "series"
+  },
+  {
+    "title": "Andor",
+    "year": 2022,
+    "type": "series"
+  },
+  {
+    "title": "Star Wars: Rebels",
+    "year": 2014,
+    "type": "series"
+  },
+  {
+    "title": "Star Wars: The Bad Batch",
+    "year": 2021,
+    "type": "series"
+  },
+  {
+    "title": "Ahsoka",
+    "year": 2023,
+    "type": "series"
+  },
+  {
+    "title": "The Lord of the Rings: The Fellowship of the Ring",
+    "year": 2001,
+    "type": "movie"
+  },
+  {
+    "title": "The Lord of the Rings: The Two Towers",
+    "year": 2002,
+    "type": "movie"
+  },
+  {
+    "title": "Shōgun",
+    "year": 2024,
+    "type": "series"
+  },
+  {
+    "title": "F1: The Movie",
+    "year": 2025,
+    "type": "movie"
+  },
+  {
+    "title": "The Haunting of Hill House",
+    "year": 2018,
+    "type": "series"
+  },
+  {
+    "title": "Sinners",
+    "year": 2025,
+    "type": "movie"
+  },
+  {
+    "title": "Once Upon a Time in America",
+    "year": 1984,
+    "type": "movie"
+  },
+  {
+    "title": "The Seventh Seal",
+    "year": 1957,
+    "type": "movie"
+  },
+  {
+    "title": "The Invisible Guest",
+    "year": 2016,
+    "type": "movie"
+  },
+  {
+    "title": "Naked",
+    "year": 1993,
+    "type": "movie"
+  },
+  {
+    "title": "Winter Light",
+    "year": 1963,
+    "type": "movie"
+  },
+  {
+    "title": "Train Dreams",
+    "year": 2025,
+    "type": "movie"
+  },
+  {
+    "title": "Capernaum",
+    "year": 2018,
+    "type": "movie"
+  },
+  {
+    "title": "The Sixth Sense",
+    "year": 1999,
+    "type": "movie"
+  }
+]
