@@ -34,7 +34,7 @@
     },
     {
       "name": "English",
-      "level": "B1"
+      "level": "B2"
     },
     {
       "name": "French",
@@ -54,7 +54,7 @@
           "items": [
             {
               "label": "Fairuz",
-              "section": "Artists",
+              "section": "Some of my favourite artists",
               "note": "Arabic artist",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140116/music-people/fairuz.jpg",
               "credit": "Wissam Chidiak, CC BY-SA 3.0",
@@ -62,7 +62,7 @@
             },
             {
               "label": "George Wassouf",
-              "section": "Artists",
+              "section": "Some of my favourite artists",
               "note": "Arabic artist",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140118/music-people/george-wassouf.jpg",
               "credit": "Ahmed Zayer, CC BY 2.0",
@@ -70,7 +70,7 @@
             },
             {
               "label": "Kadim Al Sahir",
-              "section": "Artists",
+              "section": "Some of my favourite artists",
               "note": "Arabic artist",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140121/music-people/kadim-al-sahir.jpg",
               "credit": "Public domain",
@@ -78,7 +78,7 @@
             },
             {
               "label": "Lege-Cy",
-              "section": "Artists",
+              "section": "Some of my favourite artists",
               "note": "Arabic artist",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797143474/music-people/lege-cy.jpg",
               "credit": "Legecyland, CC BY-SA 4.0",
@@ -86,105 +86,109 @@
             },
             {
               "label": "Marwan Pablo",
-              "section": "Artists",
+              "section": "Some of my favourite artists",
               "note": "Arabic artist",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797154577/Main-Cover.jpg"
             },
             {
               "label": "Frank Ocean",
-              "section": "Artists",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140126/music-people/frank-ocean.jpg",
+              "section": "Some of my favourite artists",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797210496/featured-famous-bi-frank-ocean-1024x1024.jpg",
               "credit": "Andras Ladocsi, CC BY-SA 4.0",
               "creditUrl": "https://commons.wikimedia.org/wiki/File:Frank_Ocean_2022_Blonded.jpg"
             },
             {
               "label": "Kendrick Lamar",
-              "section": "Artists",
+              "section": "Some of my favourite artists",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140128/music-people/kendrick-lamar.jpg",
               "credit": "Fuzheado, CC BY-SA 4.0",
               "creditUrl": "https://commons.wikimedia.org/wiki/File:Pulitzer2018-portraits-kendrick-lamar.jpg"
             },
             {
               "label": "Adele",
-              "section": "Artists",
+              "section": "Some of my favourite artists",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140130/music-people/adele.jpg",
               "credit": "Marc E., CC BY 2.0",
               "creditUrl": "https://commons.wikimedia.org/wiki/File:Adele_2016.jpg"
             },
             {
               "label": "Lana Del Rey",
-              "section": "Artists",
+              "section": "Some of my favourite artists",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140133/music-people/lana-del-rey.jpg",
               "credit": "Mike Monaghan from Seattle, United States, CC BY 2.0",
               "creditUrl": "https://commons.wikimedia.org/wiki/File:Lana_Del_Rey_Seattle.jpg"
             },
             {
               "label": "The Weeknd",
-              "section": "Artists",
+              "section": "Some of my favourite artists",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140123/music-people/the-weeknd.jpg",
               "credit": "Brian Ziff, CC BY-SA 4.0",
               "creditUrl": "https://commons.wikimedia.org/wiki/File:The_Weeknd_Portrait_by_Brian_Ziff.jpg"
             },
             {
               "label": "Gigi Perez",
-              "section": "Artists",
+              "section": "Some of my favourite artists",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140135/music-people/gigi-perez.jpg",
               "credit": "Justin Higuchi, CC BY 2.0",
               "creditUrl": "https://commons.wikimedia.org/wiki/File:Gigi_Perez_@_Moroccan_Lounge_10_08_2024_(54229461564).jpg"
             },
             {
               "label": "Billie Eilish",
-              "section": "Artists",
+              "section": "Some of my favourite artists",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140138/music-people/billie-eilish.jpg",
               "credit": "Raph_PH, CC BY 4.0",
               "creditUrl": "https://commons.wikimedia.org/wiki/File:BillieEilishO2140725-39_-_54665577407_(cropped).jpg"
             },
             {
               "label": "Brent Faiyaz",
-              "section": "Artists",
+              "section": "Some of my favourite artists",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140167/music-people/brent-faiyaz.jpg",
               "credit": "Shaheenanisha, CC BY-SA 4.0",
               "creditUrl": "https://commons.wikimedia.org/wiki/File:Brent_Faiyaz.jpg"
             },
             {
               "label": "Lil Peep",
-              "section": "Artists",
+              "section": "Some of my favourite artists",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797153868/ab6761610000e5eb3d9d59e200e82fa53d8781a1.jpg",
               "credit": "",
               "creditUrl": ""
             },
             {
               "label": "Lil Darkie",
-              "section": "Artists",
+              "section": "Some of my favourite artists",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797153801/huge_avatar.jpg"
             },
             {
               "label": "Celeste",
-              "section": "Artists",
+              "section": "Some of my favourite artists",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797142625/music-people/celeste.jpg",
               "credit": "Fab_Photo_29, CC BY-SA 2.0",
               "creditUrl": "https://commons.wikimedia.org/wiki/File:Festival_des_Vieilles_Charrues_2022_-_Celeste_-_048.jpg"
             },
             {
               "label": "Saint Avangeline",
-              "section": "Artists",
+              "section": "Some of my favourite artists",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797155205/d7a4ce15f480312ea0053416ffe72a17.409x409x1.jpg"
             },
             {
               "label": "Joji",
-              "section": "Artists",
+              "section": "Some of my favourite artists",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797146050/music-people/joji.jpg"
             },
             {
               "label": "Avenoir",
-              "section": "Artists",
+              "section": "Some of my favourite artists",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797143443/music-people/avenoir.jpg",
               "credit": "AvenoirXO, CC BY-SA 4.0",
               "creditUrl": "https://commons.wikimedia.org/wiki/File:Avenoir_Pic.jpg"
             },
             {
+              "label": "Daniel Caesar",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797292184/images_5.jpg"
+            },
+            {
               "label": "Mashrou’ Leila",
-              "section": "Bands",
+              "section": "Some of my favourite bands",
               "note": "Arabic band",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140172/music-people/mashrou-leila.jpg",
               "credit": "Anteger11, CC BY-SA 4.0",
@@ -192,7 +196,7 @@
             },
             {
               "label": "Cairokee",
-              "section": "Bands",
+              "section": "Some of my favourite bands",
               "note": "Arabic band",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797142532/music-people/cairokee.jpg",
               "credit": "Tamer Gunner, CC BY-SA 4.0",
@@ -200,13 +204,13 @@
             },
             {
               "label": "Al Massrieen",
-              "section": "Bands",
+              "section": "Some of my favourite bands",
               "note": "Arabic band",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797153670/images_2.jpg"
             },
             {
               "label": "Akher Zapheer",
-              "section": "Bands",
+              "section": "Some of my favourite bands",
               "note": "Arabic band",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140203/music-people/akher-zapheer.jpg",
               "credit": "Stringsaeed, CC BY-SA 4.0",
@@ -214,7 +218,7 @@
             },
             {
               "label": "JadaL",
-              "section": "Bands",
+              "section": "Some of my favourite bands",
               "note": "Arabic band",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797143477/music-people/jadal.jpg",
               "credit": "Enas El Masry, CC BY-SA 4.0",
@@ -222,7 +226,7 @@
             },
             {
               "label": "The Neighbourhood",
-              "section": "Bands",
+              "section": "Some of my favourite bands",
               "note": "Band",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140177/music-people/the-neighbourhood.jpg",
               "credit": "Stefan Brending (2eight), CC BY-SA 4.0",
@@ -230,7 +234,7 @@
             },
             {
               "label": "Pink Floyd",
-              "section": "Bands",
+              "section": "Some of my favourite bands",
               "note": "Band",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140180/music-people/pink-floyd.jpg",
               "credit": "Public domain",
@@ -238,7 +242,7 @@
             },
             {
               "label": "Mazzy Star",
-              "section": "Bands",
+              "section": "Some of my favourite bands",
               "note": "Band",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140182/music-people/mazzy-star.jpg",
               "credit": "Paul Hudson from United Kingdom, CC BY 2.0",
@@ -247,7 +251,7 @@
             {
               "label": "The Smiths",
               "note": "Band",
-              "section": "Bands",
+              "section": "Some of my favourite bands",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140184/music-people/the-smiths.jpg",
               "credit": "Public domain",
               "creditUrl": "https://commons.wikimedia.org/wiki/File:The_Smiths_(1984_Sire_publicity_photo)_002.jpg"
@@ -255,14 +259,14 @@
             {
               "label": "Slowdive",
               "note": "Band",
-              "section": "Bands",
+              "section": "Some of my favourite bands",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140187/music-people/slowdive.jpg",
               "credit": "Bene Riobó, CC BY-SA 3.0",
               "creditUrl": "https://commons.wikimedia.org/wiki/File:Slowdive_Primavera.jpg"
             },
             {
               "label": "Arctic Monkeys",
-              "section": "Bands",
+              "section": "Some of my favourite bands",
               "note": "Band",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797142457/music-people/arctic-monkeys.jpg",
               "credit": "Bill Ebbesen, CC BY 3.0",
@@ -270,7 +274,7 @@
             },
             {
               "label": "Nirvana",
-              "section": "Bands",
+              "section": "Some of my favourite bands",
               "note": "Band",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797142463/music-people/nirvana.jpg",
               "credit": "P.B. Rage from USA, CC BY-SA 2.0",
@@ -278,7 +282,7 @@
             },
             {
               "label": "Radiohead",
-              "section": "Bands",
+              "section": "Some of my favourite bands",
               "note": "Band",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797142471/music-people/radiohead.jpg",
               "credit": "Raph_PH, CC BY 4.0",
@@ -286,7 +290,7 @@
             },
             {
               "label": "Empire of the Sun",
-              "section": "Bands",
+              "section": "Some of my favourite bands",
               "note": "Band",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797142538/music-people/empire-of-the-sun.jpg",
               "credit": "Stusev, CC BY 2.0",
@@ -294,7 +298,7 @@
             },
             {
               "label": "One Direction",
-              "section": "Bands",
+              "section": "Some of my favourite bands",
               "note": "Band",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797142573/music-people/one-direction.jpg",
               "credit": "javierosh (Flickr), CC BY 2.0",
@@ -303,78 +307,99 @@
             {
               "label": "To Pimp a Butterfly",
               "note": "Kendrick Lamar, 2015",
-              "section": "Favourite albums",
+              "section": "Some of my favourite albums",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_1:1,w_600,f_auto,q_auto/v1797141313/music-albums/to-pimp-a-butterfly.jpg",
               "shape": "square"
             },
             {
               "label": "good kid, m.A.A.d city",
               "note": "Kendrick Lamar, 2012",
-              "section": "Favourite albums",
+              "section": "Some of my favourite albums",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_1:1,w_600,f_auto,q_auto/v1797141317/music-albums/good-kid-m-a-a-d-city.jpg",
               "shape": "square"
             },
             {
               "label": "Blonde",
               "note": "Frank Ocean, 2016",
-              "section": "Favourite albums",
+              "section": "Some of my favourite albums",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_1:1,w_600,f_auto,q_auto/v1797141428/music-albums/blonde.jpg",
-              "shape": "square"
-            },
-            {
-              "label": "Channel Orange",
-              "note": "Frank Ocean, 2012",
-              "section": "Favourite albums",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_1:1,w_600,f_auto,q_auto/v1797141432/music-albums/channel-orange.jpg",
-              "shape": "square"
-            },
-            {
-              "label": "The Dark Side of the Moon",
-              "note": "Pink Floyd, 1973",
-              "section": "Favourite albums",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_1:1,w_600,f_auto,q_auto/v1797141437/music-albums/the-dark-side-of-the-moon.jpg",
-              "shape": "square"
-            },
-            {
-              "label": "Wish You Were Here",
-              "note": "Pink Floyd, 1975",
-              "section": "Favourite albums",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_1:1,w_600,f_auto,q_auto/v1797141326/music-albums/wish-you-were-here.jpg",
-              "shape": "square"
-            },
-            {
-              "label": "Souvlaki",
-              "note": "Slowdive, 1993",
-              "section": "Favourite albums",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_1:1,w_600,f_auto,q_auto/v1797141329/music-albums/souvlaki.jpg",
-              "shape": "square"
-            },
-            {
-              "label": "Ultraviolence",
-              "note": "Lana Del Rey, 2014",
-              "section": "Favourite albums",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_1:1,w_600,f_auto,q_auto/v1797141332/music-albums/ultraviolence.jpg",
-              "shape": "square"
-            },
-            {
-              "label": "IGOR",
-              "note": "Tyler, the Creator, 2019",
-              "section": "Favourite albums",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_1:1,w_600,f_auto,q_auto/v1797141442/music-albums/igor.jpg",
               "shape": "square"
             },
             {
               "label": "Love Deluxe",
               "note": "Sade, 1992",
-              "section": "Favourite albums",
+              "section": "Some of my favourite albums",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_1:1,w_600,f_auto,q_auto/v1797141337/music-albums/love-deluxe.jpg",
               "shape": "square"
             },
             {
-              "label": "Graduation",
-              "note": "Kanye West, 2007",
-              "section": "Favourite albums",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_1:1,w_600,f_auto,q_auto/v1797141340/music-albums/graduation.jpg",
+              "label": "IGOR",
+              "note": "Tyler, the Creator, 2019",
+              "section": "Some of my favourite albums",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_1:1,w_600,f_auto,q_auto/v1797141442/music-albums/igor.jpg",
+              "shape": "square"
+            },
+            {
+              "shape": "square",
+              "label": "DAMN.",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797392466/Damn.jpg",
+              "note": "Kendrick Lamar, 2018",
+              "section": "Some of my favourite albums"
+            },
+            {
+              "shape": "square",
+              "label": "Mr. Morale & the Big Steppers",
+              "note": "Kendrick Lamar, 2022",
+              "section": "Some of my favourite albums",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797393604/Mr_Moral1.jpg"
+            },
+            {
+              "label": "Wish You Were Here",
+              "note": "Pink Floyd, 1975",
+              "section": "Some of my favourite albums",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_1:1,w_600,f_auto,q_auto/v1797141326/music-albums/wish-you-were-here.jpg",
+              "shape": "square"
+            },
+            {
+              "label": "The Dark Side of the Moon",
+              "note": "Pink Floyd, 1973",
+              "section": "Some of my favourite albums",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_1:1,w_600,f_auto,q_auto/v1797141437/music-albums/the-dark-side-of-the-moon.jpg",
+              "shape": "square"
+            },
+            {
+              "shape": "square",
+              "label": "Nevermind",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797220345/NirvanaNevermindalbumcover.jpg",
+              "note": "Nirvana, 1991",
+              "section": "Some of my favourite albums"
+            },
+            {
+              "label": "OK Computer",
+              "note": "Radiohead, 1997",
+              "section": "Some of my favourite albums",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797398671/ok_c1.jpg",
+              "shape": "square"
+            },
+            {
+              "label": "Channel Orange",
+              "note": "Frank Ocean, 2012",
+              "section": "Some of my favourite albums",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_1:1,w_600,f_auto,q_auto/v1797141432/music-albums/channel-orange.jpg",
+              "shape": "square"
+            },
+            {
+              "label": "Ultraviolence",
+              "note": "Lana Del Rey, 2014",
+              "section": "Some of my favourite albums",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_1:1,w_600,f_auto,q_auto/v1797141332/music-albums/ultraviolence.jpg",
+              "shape": "square"
+            },
+            {
+              "label": "Souvlaki",
+              "note": "Slowdive, 1993",
+              "section": "Some of my favourite albums",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_1:1,w_600,f_auto,q_auto/v1797141329/music-albums/souvlaki.jpg",
               "shape": "square"
             }
           ]
@@ -392,7 +417,7 @@
             },
             {
               "audio": "https://res.cloudinary.com/szbnwqtm/video/upload/v1797135876/father_stretch_my_hands.mp3",
-              "label": "Father Starch My Hands",
+              "label": "Father Stretch My Hands",
               "note": "Ye",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797139507/music-covers/father-stretch-my-hands.svg"
             },
@@ -445,9 +470,9 @@
               "shape": "poster"
             },
             {
-              "label": "The Dark Knight",
-              "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144074/music-screen/the-dark-knight.jpg",
+              "label": "The Perks of Being a Wallflower",
+              "note": "10/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144024/music-screen/the-perks-of-being-a-wallflower.jpg",
               "shape": "poster"
             },
             {
@@ -469,9 +494,9 @@
               "shape": "poster"
             },
             {
-              "label": "Dune",
+              "label": "The Dark Knight",
               "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144037/music-screen/dune.jpg",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144074/music-screen/the-dark-knight.jpg",
               "shape": "poster"
             },
             {
@@ -487,33 +512,27 @@
               "shape": "poster"
             },
             {
-              "label": "Seven",
-              "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144078/music-screen/seven.jpg",
-              "shape": "poster"
-            },
-            {
-              "label": "The Perks of Being a Wallflower",
-              "note": "10/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144024/music-screen/the-perks-of-being-a-wallflower.jpg",
-              "shape": "poster"
-            },
-            {
-              "label": "The Silence of the Lambs",
-              "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144087/music-screen/the-silence-of-the-lambs.jpg",
-              "shape": "poster"
-            },
-            {
               "label": "Heretic",
               "note": "9/10",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144203/music-screen/heretic.jpg",
               "shape": "poster"
             },
             {
-              "label": "Joker",
+              "label": "Seven",
               "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144207/music-screen/joker.jpg",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144078/music-screen/seven.jpg",
+              "shape": "poster"
+            },
+            {
+              "shape": "poster",
+              "label": "Pulp Fiction",
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797465874/d5iIlFn5s0ImszYzBPb8JPIfbXD-3.jpg"
+            },
+            {
+              "label": "The Silence of the Lambs",
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144087/music-screen/the-silence-of-the-lambs.jpg",
               "shape": "poster"
             },
             {
@@ -541,16 +560,22 @@
               "shape": "poster"
             },
             {
-              "label": "Harry Potter and the Prisoner of Azkaban",
-              "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144132/music-screen/harry-potter-and-the-prisoner-of-azkaban.jpg",
-              "shape": "poster"
-            },
-            {
               "label": "Mulholland Drive",
               "note": "9/10",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144198/music-screen/mulholland-drive.png",
               "shape": "poster"
+            },
+            {
+              "shape": "poster",
+              "label": "Blue Velvet",
+              "note": "8/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797475157/Blue_Velvet.jpg"
+            },
+            {
+              "shape": "poster",
+              "label": "Gifted",
+              "note": "8/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797466470/Gifted.jpg"
             },
             {
               "label": "Baby Driver",
@@ -561,7 +586,8 @@
             {
               "label": "Waves",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797145459/music-screen/waves.jpg",
-              "shape": "poster"
+              "shape": "poster",
+              "note": "8/10"
             },
             {
               "label": "All the Bright Places",
@@ -572,17 +598,25 @@
             {
               "label": "Hot Summer Nights",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797145464/music-screen/hot-summer-nights.jpg",
-              "shape": "poster"
+              "shape": "poster",
+              "note": "8/10"
             },
             {
               "label": "14+",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797145468/music-screen/14.jpg",
-              "shape": "poster"
+              "shape": "poster",
+              "note": "8/10"
             },
             {
               "label": "The Others",
               "note": "9/10",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144260/music-screen/the-others.jpg",
+              "shape": "poster"
+            },
+            {
+              "label": "Harry Potter and the Prisoner of Azkaban",
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797144132/music-screen/harry-potter-and-the-prisoner-of-azkaban.jpg",
               "shape": "poster"
             },
             {
@@ -592,9 +626,22 @@
               "shape": "poster"
             },
             {
+              "label": "Kingdom of Heaven",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797145472/music-screen/kingdom-of-heaven.jpg",
+              "shape": "poster",
+              "note": "8/10"
+            },
+            {
               "label": "Surf's Up",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797145455/music-screen/surf-s-up.jpg",
-              "shape": "poster"
+              "shape": "poster",
+              "note": "8/10"
+            },
+            {
+              "shape": "poster",
+              "label": "Spirited Away",
+              "note": "8/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797476094/Spirited_away.jpg"
             },
             {
               "label": "WALL·E",
@@ -605,14 +652,11 @@
             {
               "label": "Treasure Planet",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797145503/music-screen/treasure-planet.jpg",
-              "shape": "poster"
-            },
-            {
-              "label": "Kingdom of Heaven",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797145472/music-screen/kingdom-of-heaven.jpg",
-              "shape": "poster"
+              "shape": "poster",
+              "note": "8/10"
             }
-          ]
+          ],
+          "title": "Some of my favourite movies"
         },
         {
           "phrase": "series",
@@ -623,29 +667,9 @@
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143582/music-screen/breaking-bad.jpg"
             },
             {
-              "label": "Better Call Saul",
-              "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143593/music-screen/better-call-saul.jpg"
-            },
-            {
               "label": "The Wire",
               "note": "10/10",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143588/music-screen/the-wire.jpg"
-            },
-            {
-              "label": "Game of Thrones",
-              "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797155488/135455.jpg"
-            },
-            {
-              "label": "A Knight of the Seven Kingdoms",
-              "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143596/music-screen/a-knight-of-the-seven-kingdoms.jpg"
-            },
-            {
-              "label": "Twin Peaks",
-              "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797154927/MV5BMTExNzk2NjcxNTNeQTJeQWpwZ15BbWU4MDcxOTczOTIx._V1_.jpg"
             },
             {
               "label": "Attack on Titan",
@@ -653,18 +677,20 @@
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797153195/MV5BZjliODY5MzQtMmViZC00MTZmLWFhMWMtMjMwM2I3OGY1MTRiXkEyXkFqcGc._V1_.jpg"
             },
             {
-              "label": "Peaky Blinders",
+              "shape": "portrait",
+              "label": "True Detective S1",
               "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143602/music-screen/peaky-blinders.jpg"
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797445032/MV5BYjgwYzA1NWMtNDYyZi00ZGQyLWI5NTktMDYwZjE2OTIwZWEwXkEyXkFqcGc._V1_.jpg"
             },
             {
-              "label": "Banshee",
+              "label": "Twin Peaks",
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797154927/MV5BMTExNzk2NjcxNTNeQTJeQWpwZ15BbWU4MDcxOTczOTIx._V1_.jpg"
+            },
+            {
+              "label": "The Sopranos",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797153430/images_1.jpg",
               "note": "9/10"
-            },
-            {
-              "label": "The Penguin",
-              "note": "9/10",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143609/music-screen/the-penguin.jpg"
             },
             {
               "label": "Snowfall",
@@ -672,15 +698,44 @@
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797153053/y7ntzl7msias6o7dvdbng7xfycr.avif"
             },
             {
-              "label": "Wayne",
-              "audio": "",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797153115/CIACEPACOgUxLjEuOQ.webp"
+              "label": "Game of Thrones",
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797155488/135455.jpg"
             },
             {
-              "label": "The Sopranos",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797153430/images_1.jpg"
+              "label": "The Penguin",
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143609/music-screen/the-penguin.jpg"
+            },
+            {
+              "label": "Peaky Blinders",
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143602/music-screen/peaky-blinders.jpg"
+            },
+            {
+              "label": "Better Call Saul",
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797143593/music-screen/better-call-saul.jpg"
+            },
+            {
+              "label": "Banshee",
+              "note": "9/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797211099/images_4.jpg"
+            },
+            {
+              "shape": null,
+              "label": "The Boys",
+              "note": "8/10",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797479665/The_boys.jpg"
+            },
+            {
+              "label": "Wayne",
+              "audio": "",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797153115/CIACEPACOgUxLjEuOQ.webp",
+              "note": "8/10"
             }
-          ]
+          ],
+          "title": "Some of my favourite series"
         }
       ]
     },
@@ -688,23 +743,32 @@
       "name": "Sport, football most of all",
       "groups": [
         {
-          "phrase": "football",
+          "phrase": "football most of all",
           "items": [
             {
               "label": "Real Madrid",
-              "note": "My club"
-            },
-            {
-              "label": "The remontada against Man City",
-              "note": "2022 Champions League semi-final"
+              "note": "My club",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797445571/73fb4c3f610a5d2db5a38b66d163d523.jpg"
             },
             {
               "label": "The 2014 – 2018 era",
-              "note": "Four Champions League titles"
+              "note": "Four Champions League titles",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797445516/917c9dd8d37db930cc03ec5a9c4318a1.jpg"
+            },
+            {
+              "shape": "portrait",
+              "label": "92:48",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797400510/14563609864639.jpg"
+            },
+            {
+              "label": "The remontada against Man City",
+              "note": "2022 Champions League semi-final",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797400312/EMR.jpg"
             },
             {
               "label": "Cristiano Ronaldo",
-              "note": "Real Madrid, 2009 – 2018"
+              "note": "Real Madrid, 2009 – 2018",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797400432/Ronaldo-back-view-1-1200x1050.jpg"
             }
           ]
         }
@@ -716,7 +780,56 @@
     },
     {
       "name": "Reading",
-      "groups": []
+      "groups": [
+        {
+          "phrase": "Reading",
+          "title": "Some of the books I keep coming back to",
+          "items": [
+            {
+              "label": "Al-Isharat wa al-Tanbihat",
+              "note": "Ibn Sina",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797297197/books/isharat.jpg",
+              "shape": "poster"
+            },
+            {
+              "label": "Tahafut al-Falasifa",
+              "note": "Al-Ghazali",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797297198/books/tahafut.jpg",
+              "shape": "poster"
+            },
+            {
+              "label": "The Organon",
+              "note": "Aristotle",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797297198/books/organon.jpg",
+              "shape": "poster"
+            },
+            {
+              "label": "Thus Spoke Zarathustra",
+              "note": "Nietzsche",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797297199/books/zarathustra.jpg",
+              "shape": "poster"
+            },
+            {
+              "label": "Crime and Punishment",
+              "note": "Dostoevsky",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797297199/books/crime-and-punishment.jpg",
+              "shape": "poster"
+            },
+            {
+              "label": "Awlad Haretna",
+              "note": "Naguib Mahfouz",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797297200/books/awlad-haretna.jpg",
+              "shape": "poster"
+            },
+            {
+              "label": "The Selfish Gene",
+              "note": "Richard Dawkins",
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/w_500,f_auto,q_auto/v1797297201/books/the-selfish-gene.jpg",
+              "shape": "poster"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "Learning new topics",
