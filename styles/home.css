@@ -321,6 +321,14 @@ button {
   width: max-content;
   white-space: pre-line;
 }
+.hi.talk.nudge {
+  animation: nudge 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes nudge {
+  50% {
+    transform: scale(1.05);
+  }
+}
 .hi::after {
   content: '';
   position: absolute;
