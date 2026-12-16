@@ -1590,3 +1590,33 @@ textarea:focus-visible {
   color: var(--fg);
   text-decoration: underline;
 }
+
+/* touch screens: small controls get a bigger tap area without changing how they look. */
+@media (pointer: coarse) {
+  .node,
+  .xp .sk,
+  .clear,
+  .link,
+  .copy,
+  .foot a,
+  .view button,
+  .mark,
+  .theme,
+  .bar nav a:not(.pill) {
+    position: relative;
+  }
+  .node::before,
+  .xp .sk::before,
+  .clear::before,
+  .link::before,
+  .copy::before,
+  .foot a::before,
+  .view button::before,
+  .mark::before,
+  .theme::before,
+  .bar nav a:not(.pill)::before {
+    content: '';
+    position: absolute;
+    inset: -0.5rem -0.35rem;
+  }
+}

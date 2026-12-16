@@ -9,7 +9,7 @@ export function renderTimeline(xp, items, { skill = plain, onSkill, story = fals
   const projectsOf = (e) =>
     (e.projects || [])
       .map(
-        (p) => `<div><h4>${esc(p.title)}</h4><p>${esc(p.description)}</p>
+        (p) => `<div><h4 aria-level="3">${esc(p.title)}</h4><p>${esc(p.description)}</p>
           ${p.achievements?.length ? `<ul class="ach">${p.achievements.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
           ${p.skills?.length ? `<div class="skills">${p.skills.map(skill).join('')}</div>` : ''}</div>`
       )
@@ -47,6 +47,8 @@ export function renderTimeline(xp, items, { skill = plain, onSkill, story = fals
   const paint = (i) => {
     const r = items[i];
     panel.innerHTML = `<p class="pn">${esc(r.period)}</p><h3>${esc(r.role)}</h3><p class="po">${esc(r.organization)}${r.location ? ', ' + esc(r.location) : ''}</p>${rows[i].querySelector('.body').innerHTML}`;
+    // under the role heading in the panel these are real level 4s; in the list they follow the section title.
+    panel.querySelectorAll('h4').forEach((h) => h.removeAttribute('aria-level'));
     [...panel.children].forEach((el, k) => el.style.setProperty('--k', k));
     panel.classList.remove('swap', 'out');
     void panel.offsetWidth;
