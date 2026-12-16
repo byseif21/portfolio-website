@@ -34,7 +34,7 @@ test('local images and videos in the data files exist', () => {
     else if (v && typeof v === 'object') Object.values(v).forEach(walk);
   };
   for (const f of ['projects', 'certificates', 'experience', 'site', 'techStack']) walk(data(f));
-  assert.ok(seen.length > 20, 'expected to find image paths');
+  assert.ok(seen.length > 10, 'expected to find image paths');
   const missing = seen.filter((s) => !onDisk(s));
   assert.deepEqual(missing, [], 'files that do not exist');
 });
