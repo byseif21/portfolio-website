@@ -4,6 +4,7 @@ import { nowT, parsePeriod, toYear, label } from '../shared/dates.js';
 import { asset, esc, short } from '../shared/text.js';
 import { createCar } from './car.js';
 import { spot } from '../shared/play/spot.js';
+import { smooth } from '../shared/smooth.js';
 
 const SEG = 200; // length of one road segment
 const ROAD = 2000; // half the road width
@@ -212,22 +213,28 @@ export function initRoad({ roles, projects }) {
     scrollTo({ top: topFor(items[+b.dataset.i]) });
   });
 
-  const SNAP = 45;
+  // A light assist: stop close to a project and the page eases the last bit so it sits right.
   let settle = 0;
   const snap = () => {
     if (!visible) return;
-    // only while the road fills the screen, so the page can still scroll in and out freely.
     const box = track.getBoundingClientRect();
     if (box.top > 0 || box.bottom < innerHeight) return;
-    const seg = target / SEG;
-    let near = null;
+    const reach = Math.max(56, innerHeight * 0.05);
+    let to = null;
+    let best = reach;
     items.forEach((it) => {
-      const d = Math.abs(seg - (it.seg - SIGHT));
-      if (d < SNAP && (!near || d < near.d)) near = { it, d };
+      const at = topFor(it);
+      const gap = Math.abs(at - scrollY);
+      if (gap < best) {
+        best = gap;
+        to = at;
+      }
     });
-    if (!near || near.d < 0.6) return;
-    const to = topFor(near.it);
-    if (Math.abs(to - scrollY) > 2) scrollTo({ top: to, behavior: 'smooth' });
+    if (to === null || best < 6) return;
+    const ease = (v) => 1 - Math.pow(1 - v, 3);
+    const duration = 0.5 + best / 400;
+    if (smooth.lenis) smooth.lenis.scrollTo(to, { duration, easing: ease });
+    else scrollTo({ top: to, behavior: 'smooth' });
   };
 
   // colours come from the page tokens so both themes work.
