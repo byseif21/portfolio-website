@@ -4,7 +4,9 @@ import { asset, esc, short } from './shared/text.js';
 import { getJson } from './shared/data.js';
 import { initTheme } from './shared/theme.js';
 import { initPlay } from './shared/play.js';
+import { reveal } from './shared/reveal.js';
 import { label } from './shared/dates.js';
+import { norm } from './home/util.js';
 
 const $ = (id) => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -143,7 +145,9 @@ function renderBody(p) {
     $('features').innerHTML = p.features.map((f) => `<li>${esc(f)}</li>`).join('');
     $('features-box').hidden = false;
   }
-  $('tools').innerHTML = (p.techStack || []).map((t) => `<li>${esc(t)}</li>`).join('');
+  $('tools').innerHTML = (p.techStack || [])
+    .map((t) => `<li><a href="/?tool=${encodeURIComponent(norm(t))}#work">${esc(t)}</a></li>`)
+    .join('');
   $('tools-box').hidden = !p.techStack?.length;
 }
 
@@ -205,6 +209,7 @@ function render(p, before, after) {
   if (shots.length) setupViewer(shots, name);
   renderMore(before, after);
   $('detail').hidden = false;
+  reveal('.p-facts div, .p-about, .p-features, .p-tools h2, .p-tools li, .p-shots, .p-more a');
 }
 
 load();

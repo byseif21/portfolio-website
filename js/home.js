@@ -7,7 +7,7 @@ import { getJson } from './shared/data.js';
 import { initPlay } from './shared/play.js';
 import { applySite } from './home/site.js';
 import { renderFigures, renderTicker } from './home/hero.js';
-import { applyFilter, initWork, renderWork } from './home/work.js';
+import { applyFilter, initWork, renderWork, showTool } from './home/work.js';
 import { renderLayers } from './home/stack.js';
 import { renderExperience } from './home/experience.js';
 import { renderCareer } from './home/career.js';
@@ -47,6 +47,8 @@ Promise.all(
     renderCareer(roles);
     renderCerts(certs);
     applyFilter();
+    const tool = new URLSearchParams(location.search).get('tool');
+    if (tool && state.techs.has(tool)) showTool(tool);
   })
   .catch((e) => {
     console.error('Could not load portfolio data', e);

@@ -163,6 +163,20 @@
   font-weight: 600;
 }
 
+.p-tools li a {
+  display: block;
+  margin: -0.3rem -1rem;
+  padding: 0.3rem 1rem;
+  border-radius: inherit;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.p-tools li a:hover {
+  background: var(--fg);
+  color: var(--bg);
+}
+
 /* ---------- Screenshots ---------- */
 .p-shots > div {
   display: grid;
