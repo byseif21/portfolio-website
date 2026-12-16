@@ -114,8 +114,10 @@ function cardHtml(it) {
       ${it.kind2 ? `<p class="what">${esc(it.kind2)}</p>` : ''}
       ${it.about ? `<p class="sum">${esc(it.about)}</p>` : ''}
       ${it.tech.length ? `<ul class="tags">${it.tech.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
-      <p class="when">${esc(it.period)}${it.sub ? ` · ${esc(it.sub)}` : ''}</p>
-      <a class="pill" href="/project?id=${encodeURIComponent(it.id)}">Open project</a>`;
+      <div class="row">
+        <p class="when">${esc(it.period)}${it.sub ? ` · ${esc(it.sub)}` : ''}</p>
+        <a class="pill" href="/project?id=${encodeURIComponent(it.id)}">Open project</a>
+      </div>`;
   }
   if (it.kind === 'end') {
     return `<h3>${esc(it.title)}</h3><p>${esc(it.sub)}</p>
