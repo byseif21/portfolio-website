@@ -9,6 +9,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint --ext .js .",
+    "test": "node --test tests",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "husky",
