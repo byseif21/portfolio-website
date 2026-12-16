@@ -97,10 +97,9 @@ function renderMore(site) {
       $('email').textContent = site.email;
     }
     if (site.socials?.length) {
-      $('socials').innerHTML =
-        site.socials
-          .map((x) => `<a href="${esc(x.url)}" rel="me noopener">${esc(x.label)}</a>`)
-          .join('') + '<a href="#top">Back to top</a>';
+      $('socials').innerHTML = site.socials
+        .map((x) => `<a href="${esc(x.url)}" rel="me noopener">${esc(x.label)}</a>`)
+        .join('');
     }
     initRise();
   } catch (e) {

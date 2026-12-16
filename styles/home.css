@@ -981,6 +981,82 @@ textarea:focus-visible {
 .foot a:hover {
   color: var(--sig);
 }
+.foot {
+  position: relative;
+}
+@media (min-width: 701px) {
+  .foot nav {
+    margin-right: 5rem;
+  }
+}
+.foot::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: 3.2rem;
+  width: 0;
+  height: 2px;
+  background: var(--sig);
+  transition: width 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.foot:has(.totop:hover)::before,
+.foot:has(.totop:focus-visible)::before {
+  width: min(30%, 24rem);
+}
+.foot .totop {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  transform: translateY(-50%);
+  width: 3.2rem;
+  height: 3.2rem;
+  border: 2px solid var(--fg);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--fg);
+  overflow: hidden;
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    color 0.25s;
+}
+.foot .totop:hover,
+.foot .totop:focus-visible {
+  background: var(--sig);
+  border-color: var(--sig);
+  color: var(--on-sig);
+}
+.totop svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.totop svg + svg {
+  transform: translateY(220%);
+}
+.totop:hover svg:first-child,
+.totop:focus-visible svg:first-child {
+  transform: translateY(-220%);
+}
+.totop:hover svg + svg,
+.totop:focus-visible svg + svg {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .foot::before,
+  .totop svg {
+    transition: none;
+  }
+}
 
 /* ---------- Small screens ---------- */
 @media (max-width: 900px) {

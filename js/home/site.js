@@ -14,9 +14,8 @@ export function applySite(s) {
   }
   if (s.socials?.length) {
     const nav = document.querySelector('.foot nav');
-    nav.innerHTML =
-      s.socials
-        .map((x) => `<a href="${esc(x.url)}" rel="me noopener">${esc(x.label)}</a>`)
-        .join('') + '<a href="#top">Back to top</a>';
+    nav.innerHTML = s.socials
+      .map((x) => `<a href="${esc(x.url)}" rel="me noopener">${esc(x.label)}</a>`)
+      .join('');
   }
 }

@@ -41,9 +41,9 @@ function showMissing(reason) {
 
 function renderSocials(socials) {
   if (!socials?.length) return;
-  $('socials').innerHTML =
-    socials.map((x) => `<a href="${esc(x.url)}" rel="me noopener">${esc(x.label)}</a>`).join('') +
-    '<a href="#top">Back to top</a>';
+  $('socials').innerHTML = socials
+    .map((x) => `<a href="${esc(x.url)}" rel="me noopener">${esc(x.label)}</a>`)
+    .join('');
 }
 
 function period(p) {
