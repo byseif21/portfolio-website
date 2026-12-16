@@ -3,6 +3,7 @@
 import { norm } from './home/util.js';
 import { state } from './home/state.js';
 import { initTheme } from './shared/theme.js';
+import { getJson } from './shared/data.js';
 import { initPlay } from './shared/play.js';
 import { applySite } from './home/site.js';
 import { renderFigures, renderTicker } from './home/hero.js';
@@ -27,9 +28,7 @@ initReveal();
 initTicker();
 
 Promise.all(
-  ['projects', 'certificates', 'experience', 'site'].map((f) =>
-    fetch(`/data/${f}.json`).then((r) => r.json())
-  )
+  ['projects', 'certificates', 'experience', 'site'].map((f) => getJson(`/data/${f}.json`))
 )
   .then(([p, c, x, site]) => {
     state.layers = site.layers;
@@ -49,4 +48,11 @@ Promise.all(
     renderCerts(certs);
     applyFilter();
   })
-  .catch((e) => console.error('Could not load portfolio data', e));
+  .catch((e) => {
+    console.error('Could not load portfolio data', e);
+    const note = document.createElement('p');
+    note.className = 'load-error';
+    note.setAttribute('role', 'alert');
+    note.innerHTML = 'The portfolio content could not be loaded. <a href="">Try again</a>';
+    document.querySelector('#work').before(note);
+  });

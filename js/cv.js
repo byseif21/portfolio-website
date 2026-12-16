@@ -1,4 +1,5 @@
 import { initTheme } from './shared/theme.js';
+import { getJson } from './shared/data.js';
 import { initPlay } from './shared/play.js';
 import { esc } from './shared/text.js';
 import { initRoad } from './cv/road.js';
@@ -18,12 +19,6 @@ const fitHero = () => {
 };
 fitHero();
 addEventListener('resize', fitHero);
-
-async function load(url) {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`Failed to fetch ${url}: ${res.status}`);
-  return res.json();
-}
 
 const LEVELS = { native: 5, c2: 5, c1: 4, b2: 4, b1: 3, a2: 2, a1: 1 };
 const NAMES = {
@@ -86,9 +81,9 @@ function renderMore(site) {
 (async function init() {
   try {
     const [data, site, all] = await Promise.all([
-      load('/data/experience.json'),
-      load('/data/site.json'),
-      load('/data/projects.json'),
+      getJson('/data/experience.json'),
+      getJson('/data/site.json'),
+      getJson('/data/projects.json'),
     ]);
     const items = Array.isArray(data) ? data : data.items;
     renderTimeline($('jobs'), items, { story: true });

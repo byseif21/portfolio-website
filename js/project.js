@@ -1,6 +1,7 @@
 // project page: one project from /data/projects.json, picked with ?id=.
 
 import { asset, esc, short } from './shared/text.js';
+import { getJson } from './shared/data.js';
 import { initTheme } from './shared/theme.js';
 import { initPlay } from './shared/play.js';
 import { label } from './shared/dates.js';
@@ -15,8 +16,8 @@ async function load() {
   const id = Number(new URLSearchParams(location.search).get('id'));
   try {
     const [data, site] = await Promise.all([
-      fetch('/data/projects.json').then((r) => r.json()),
-      fetch('/data/site.json').then((r) => r.json()),
+      getJson('/data/projects.json'),
+      getJson('/data/site.json'),
     ]);
     renderSocials(site.socials);
     const projects = Array.isArray(data) ? data : data.projects;
@@ -25,11 +26,12 @@ async function load() {
     render(projects[i], projects[i - 1], projects[i + 1]);
   } catch (e) {
     console.error('Could not load the project', e);
-    showMissing();
+    showMissing('The project could not be loaded. Check your connection and try again.');
   }
 }
 
-function showMissing() {
+function showMissing(reason) {
+  if (reason) document.querySelector('#missing p').textContent = reason;
   document.querySelector('.crumb').hidden = true;
   $('missing').hidden = false;
   document.title = 'Project not found — Seif Soliman';

@@ -1577,3 +1577,16 @@ textarea:focus-visible {
     100% var(--ul),
     100% var(--ul);
 }
+
+.load-error {
+  width: min(100% - 2 * var(--pad), 118rem);
+  margin: 2rem auto;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  color: var(--mute);
+}
+.load-error a {
+  color: var(--fg);
+  text-decoration: underline;
+}
