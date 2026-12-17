@@ -119,7 +119,30 @@ button {
 }
 
 /* ---------- Header ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation: 0.18s ease-in both page-out;
+  }
+  ::view-transition-new(root) {
+    animation: 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both page-in;
+  }
+  @keyframes page-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.8rem);
+    }
+  }
+}
 .bar {
+  view-transition-name: bar;
   position: sticky;
   top: 0;
   z-index: 30;
