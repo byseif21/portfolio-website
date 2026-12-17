@@ -36,7 +36,7 @@ function showMissing(reason) {
   if (reason) document.querySelector('#missing p').textContent = reason;
   document.querySelector('.crumb').hidden = true;
   $('missing').hidden = false;
-  document.title = 'Project not found — Seif Soliman';
+  document.title = 'Project not found | Seif Soliman (byseif21)';
 }
 
 function renderSocials(socials) {
@@ -55,7 +55,7 @@ function period(p) {
 
 function updateSeo(p) {
   const url = `https://seifsoliman.me/project?id=${p.id}`;
-  const title = `${p.title} — Seif Soliman`;
+  const title = `${p.title} | Seif Soliman (byseif21)`;
   const desc = (p.description || p.longDescription || '').slice(0, 300);
   const image = /^https?:\/\//.test(p.image || '')
     ? p.image
