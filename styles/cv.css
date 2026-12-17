@@ -748,15 +748,10 @@
 }
 .tile.photo {
   padding: 0;
-  background: var(--card);
+  background-color: var(--card);
+  background-size: cover;
+  background-position: center;
   color: #fff;
-}
-.tile.photo img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 .tile.photo::after {
   content: '';

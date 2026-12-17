@@ -26,7 +26,8 @@ function cardHtml(item, i, quiet = false) {
   const note = item.note && !quiet ? `<small>${esc(item.note)}</small>` : '';
   const text = `<span>${esc(item.label ?? '')}${note}</span>`;
   if (item.image) {
-    return `<span class="tile photo"><img src="${esc(item.image)}" alt="" loading="lazy" />${text}</span>`;
+    const url = esc(item.image).replace(/[\'()]/g, (c) => `%${c.charCodeAt(0).toString(16)}`);
+    return `<span class="tile photo" style="background-image:url(&quot;${url}&quot;)">${text}</span>`;
   }
   return `<span class="tile ${TILES[i % TILES.length]}">${text}</span>`;
 }
