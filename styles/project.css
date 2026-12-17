@@ -223,7 +223,7 @@ dialog .close:focus-visible {
 /* ---------- Next and previous ---------- */
 .p-more {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
   margin-top: clamp(3rem, 6vw, 8rem);
   margin-bottom: clamp(3rem, 6vw, 7rem);
@@ -247,6 +247,7 @@ dialog .close:focus-visible {
   text-transform: uppercase;
   line-height: 0.9;
   font-size: clamp(2.2rem, 5vw, 7rem);
+  overflow-wrap: anywhere;
   transition: color 0.2s;
 }
 .p-more a:hover strong {

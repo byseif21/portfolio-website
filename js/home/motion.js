@@ -158,10 +158,13 @@ export async function introFace() {
     const box = el.getBoundingClientRect();
     return { el, cx: box.left + box.width / 2, cy: box.top + box.height / 2, hw: box.width / 2 };
   });
-  const hub = {
-    x: stats.reduce((n, s) => n + s.cx, 0) / stats.length,
-    y: stats.reduce((n, s) => n + s.cy, 0) / stats.length,
-  };
+  // on phones the stats circle the photo where it sits, on wide screens they circle the middle of their own spot.
+  const hub = matchMedia('(max-width: 900px)').matches
+    ? { x: f.left + r, y: f.top + r }
+    : {
+        x: stats.reduce((n, s) => n + s.cx, 0) / stats.length,
+        y: stats.reduce((n, s) => n + s.cy, 0) / stats.length,
+      };
   const small = 0.55;
   const dx = hub.x - (f.left + r);
   const dy = hub.y - (f.top + r);
