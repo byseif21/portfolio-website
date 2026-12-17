@@ -24,14 +24,14 @@
     {
       "id": 4,
       "title": "HTML & CSS",
-      "description": "Certified in completing learning HTML & CSS by ITI.",
+      "description": "Certified in completing the HTML & CSS course by ITI.",
       "image": "img/certificates/HTML & CSS Course_Certificate_En conv 1.webp",
       "link": "https://drive.google.com/file/d/1XGzT8chS0TmfHkPA6KEHEd6vT8Q9gVoH/view?usp=drive_link"
     },
     {
       "id": 5,
-      "title": "The Web Development Challanger Track",
-      "description": "Certified in Advanced WEB DEVELOPMENT by Udacity.",
+      "title": "The Web Development Challenger Track",
+      "description": "Certified in Advanced Web Development by Udacity.",
       "image": "img/certificates/Udacity Nanodegree Graduation Certificate.png",
       "link": "https://www.udacity.com/certificate/e/51436012-4aec-11ed-bba3-13d109eae405"
     },
@@ -45,7 +45,7 @@
     {
       "id": 7,
       "title": "Full Stack .NET Web Developer Certificate",
-      "description": "Certified by DEPI for compliting the .NET full-stack program.",
+      "description": "Certified by DEPI for completing the .NET full-stack program.",
       "image": "img/certificates/DEPI_active_cerit.webp",
       "link": "https://drive.google.com/file/d/1mtq-S-qenqRJTfe1yhZ61j-BA03qDwpj/view"
     }

@@ -1,87 +1,64 @@
-## **Seif Soliman's Portfolio Website**
+# Seif Soliman's Portfolio
 
-**A personal portfolio showcasing my projects, skills, and achievements.**
+My personal portfolio, live at [seifsoliman.me](https://seifsoliman.me). I'm a full-stack developer, and this is where my work and my story live.
 
-![Portfolio Preview](public/img/projects/p2.png)
+![Portfolio preview](public/img/og.png)
 
-### **📌 Overview**
+## What's in it
 
-This is my personal portfolio website, designed to highlight my work as a **Full-Stack Developer**. It features a modern UI, responsive design, and smooth animations to create an engaging and interactive experience. Built with Vite for fast development and optimized production builds.
+- **Home** (`/`): a scroll-driven career road, my projects (filter them by tool), experience, certificates, tech stack and contact.
+- **My story** (`/about`): the same career told as a story, with my experience, education, languages and what I like outside work.
+- **Project pages** (`/project?id=…`): one page per project, built from the project data.
+- Light and dark themes, and a layout that works down to small phones.
 
-### **🔧 Technologies Used**
+## How it's built
 
-- **HTML5** – Semantic, accessible markup
-- **CSS3** – Responsive, modern UI
-- **JavaScript (ES Modules)** – Interactive logic and animations
-- **Vite** – Dev server and build tooling
-- **PostCSS + Autoprefixer** – Cross-browser CSS
-- **ESLint + Prettier + Husky** – Code quality and formatting
-- **Font Awesome (CDN)** – Iconography
-- **@fontsource/poppins** – Typography
-- **Netlify Forms** – Contact form handling
-- **Git & GitHub** – Version control and hosting
+No framework. It's plain HTML, CSS and JavaScript (ES modules), bundled with [Vite](https://vite.dev).
 
-### **📂 Project Structure**
+- **Smooth scroll:** [Lenis](https://lenis.darkroom.engineering)
+- **Font:** Archivo, from Google Fonts
+- **Contact form:** Netlify Forms
+- **Content:** JSON files in `public/data/`, edited through [Decap CMS](https://decapcms.org) at `/admin`, with images on Cloudinary
+- **Hosting:** Netlify, which deploys every push to `main`
+
+## Project structure
 
 ```
-my-final-portfolio-website
-├── public/
-│   ├── data/                # JSON data (projects, certificates, tech stack)
-│   └── img/                 # Images and assets
-├── html/               # HTML pages (index, cv)
-├── js/                 # App logic (ES modules)
-├── styles/            # Stylesheets
-├──├── package.json             # Scripts and tooling
-├── vite.config.js           # Vite configuration
-└── README.md                # Project documentation
+html/            the three pages (index, about, project)
+js/              page scripts (home, cv, project) and shared modules
+styles/          stylesheets
+public/data/     the content: site, experience, projects, certificates, tech stack
+public/admin/    Decap CMS config
+public/img/      images
+tools/           build helpers (sitemap)
+tests/           tests
 ```
 
-### **✨ Features**
+## Run it locally
 
-✔️ Fully responsive design  
-✔️ Dynamic typing effect for introduction  
-✔️ Interactive project showcase with modal view  
-✔️ Certificates section  
-✔️ Tech Stack section  
-✔️ Contact form powered by Netlify Forms  
-✔️ Social media links
+```sh
+git clone https://github.com/byseif21/portfolio-website.git
+cd portfolio-website
+npm install
+npm run dev
+```
 
-### **🛠️ Installation & Usage**
+Other scripts:
 
-1. Clone the repository:
-   ```sh
-   git clone https://github.com/byseif21/portfolio-website.git
-   ```
-2. Install dependencies and start the dev server:
-   ```sh
-   npm install
-   npm run dev
-   ```
-3. Build for production (optional) and preview locally:
-   ```sh
-   npm run build
-   npm run preview
-   ```
+- `npm run build` builds the site into `dist/`
+- `npm run preview` serves the build locally
+- `npm test` runs the tests
+- `npm run lint` and `npm run format:check` check the code
+- `npm run cms` starts the local CMS server, then open `/admin`
 
-### **📜 License & Attribution**
+Some optional features read values from a `.env` file. See `.env.example` for the names.
 
-You're welcome to explore, modify, or build upon this project for personal use. If you decide to use or adapt a significant portion of the code, **a credit or acknowledgment would be appreciated**.
+## License and credit
 
-Ways to give credit:
+You're welcome to explore, modify, or build upon this project for personal use. If you use or adapt a significant part of the code, **a credit would be appreciated**. For example, mention **Seif Soliman (byseif21)** in your project's README or footer.
 
-- Mentioning **Seif Soliman (byseif21)** in your project's README or footer.
-- Giving a shoutout on GitHub or social media.
+## Contact
 
-Your support means a lot, and I'd love to see how you customize it! 😊
-
-### **💡 Credits**
-
-- Design inspired by [EkiZR](https://github.com/EkiZR)
-- Icons by [FontAwesome](https://fontawesome.com)
-- Deployed on **Netlify**
-
-### **📩 Contact**
-
-🌐 Visit my portfolio: [seifsoliman.com](https://seifsoliman.netlify.app/)  
-📍 Contact me: [LinkedIn](https://www.linkedin.com/in/-seif-soliman/)  
-👨‍💻 GitHub: [@byseif21](https://github.com/byseif21)
+- Portfolio: [seifsoliman.me](https://seifsoliman.me)
+- LinkedIn: [Seif Soliman](https://www.linkedin.com/in/-seif-soliman/)
+- GitHub: [@byseif21](https://github.com/byseif21)

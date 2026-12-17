@@ -5,22 +5,31 @@
       "organization": "Freelance",
       "location": "Remote",
       "role": "Freelance Web Developer",
-      "story": "Since February 2025 I've been building websites and small web apps for people and small businesses, on my own. I plan it, build it and put it online, and I don't call a site done until Lighthouse says 90+. The bigger jobs came with payments and third-party APIs, so I started keeping reusable pieces around, and every integration after that went faster.",
+      "story": "Since February 2025 I've been building websites and web apps for clients, on my own. I plan the work, build it and put it online. The bigger jobs, like KEDO, Istaqdim and Taqreerk, came with payments, accounts and third-party APIs, so I started keeping reusable pieces around for the next one.",
       "projects": [
         {
-          "title": "Business Websites & Landing Pages",
-          "description": "Designed and developed responsive websites for small businesses and personal brands, focusing on accessibility, performance, and clean UI.",
-          "achievements": [
-            "Delivered end‑to‑end projects including planning, development, and deployment",
-            "Improved Lighthouse performance scores to 90+ across multiple projects"
-          ],
-          "skills": ["HTML5", "CSS3", "JavaScript", "React", ".NET", "Responsive Design"]
+          "title": "KEDO Store",
+          "description": "A headless online store with 3D and AR product previews on the phone, and inventory tracked down to each component.",
+          "achievements": ["Built solo, full-stack, and live in production"],
+          "skills": ["Medusa", "Next.js", "TypeScript", "PostgreSQL", "React Three Fiber"]
         },
         {
-          "title": "E‑commerce & API Integrations",
-          "description": "Integrated payment gateways and third‑party APIs, and implemented secure forms and dashboards.",
-          "achievements": ["Reduced integration time with reusable components and utilities"],
-          "skills": ["REST APIs", "Authentication", "SQL", "State Management"]
+          "title": "Istaqdim",
+          "description": "An app and a website where families in Jordan find domestic workers from licensed recruitment offices and contact the office directly.",
+          "achievements": ["Built solo, web and mobile, and live in production"],
+          "skills": ["Expo / React Native", "Next.js", "Fastify", "PostgreSQL"]
+        },
+        {
+          "title": "Taqreerk",
+          "description": "An AI subscription service that turns a prompt into a ready-to-download Arabic PDF report, with paid tiers and ZATCA-compliant invoicing.",
+          "achievements": ["Built solo, with paid plans and invoicing, and live in production"],
+          "skills": ["React", "Next.js", "Node.js", "PostgreSQL", "Puppeteer"]
+        },
+        {
+          "title": "Business Websites & Landing Pages",
+          "description": "Responsive websites for small businesses and personal brands, like the bilingual Alsafeer Expo web app with an admin page for editing its content.",
+          "achievements": ["Lighthouse performance scores of 90+ across several projects"],
+          "skills": ["HTML5", "CSS3", "JavaScript", "React", ".NET", "Responsive Design"]
         }
       ]
     },
@@ -29,15 +38,15 @@
       "organization": "Digital Egypt Pioneers Initiative (DEPI)",
       "location": "Alexandria, Egypt",
       "role": "Software Engineer Intern",
-      "story": "My internship at DEPI, from October 2024 to May 2025. I worked on Styleza, a full-stack .NET app, wrote most of the core features and guided a team of six. Moving it into Docker cut our deployment errors by 20%, and tuning the APIs and the SQL made them about 15% and 25% faster.",
+      "story": "DEPI was a .NET full-stack program, and from October 2024 to May 2025 I learned the stack first and then built with it. The project was Styleza, where I wrote most of the core features and guided a team of six. Moving it into Docker made our deployments a lot less error-prone, and I spent time tuning the APIs and the SQL to make it faster.",
       "projects": [
         {
           "title": "Full Stack .NET Web Application Development",
-          "description": "Led and developed core features of (Styleza), a scalable web application using C#, .NET Core, and SQL for backend functionality and HTML5, CSS3, and JavaScript for front-end interfaces. Utilized ASP.NET Core MVC and Docker for containerization, ensuring efficient deployment and performance.",
+          "description": "Built most of the core features of Styleza, a full-stack clothing store app.",
           "achievements": [
             "Implemented most core functionality while guiding a 6-member team",
-            "Optimized APIs, improving response times by 15%",
-            "Reduced deployment errors by 20% using Docker"
+            "Optimized the APIs for faster response times",
+            "Used Docker to cut down deployment errors"
           ],
           "skills": [
             "C#",
@@ -53,9 +62,7 @@
         {
           "title": "Database Management & Optimization",
           "description": "Designed and optimized SQL databases, wrote efficient queries, and performed performance tuning to enhance application speed and reliability.",
-          "achievements": [
-            "Reduced database query execution time by 25%, improving overall application performance"
-          ],
+          "achievements": ["Tuned queries and the database to make the app faster"],
           "skills": ["SQL", "Database Tuning"]
         }
       ]
@@ -65,11 +72,11 @@
       "organization": "Information Technology Industry Development Agency (ITIDA)",
       "location": "Remote",
       "role": "Freelance Web Developer Intern",
-      "story": "A remote internship at ITIDA, January to April 2025. I built a client management system with React and .NET and handed it over two weeks early. What stuck with me was the business side: talking to clients, pricing, running several projects at once. I negotiated with five or more clients, and my freelance income went up 30%.",
+      "story": "In January 2025 I started a remote internship at ITIDA, and it ran until April. I built a client management system with React and .NET and handed it over two weeks early. What stuck with me was the business side: talking to clients, pricing, running several projects at once, and negotiating terms with five or more clients.",
       "projects": [
         {
           "title": "Client Management System Development",
-          "description": "Built a client management system using React, JavaScript, and .NET to streamline workflow and improve client communication. Implemented responsive design principles to ensure compatibility across devices.",
+          "description": "Built a client management system to help manage clients and communicate with them.",
           "achievements": [
             "Delivered the project 2 weeks ahead of schedule, receiving positive feedback from clients for improved usability"
           ],
@@ -78,9 +85,7 @@
         {
           "title": "Freelance Business Skills Training",
           "description": "Participated in an intensive training program focused on client communication, pricing strategies, and project management. Applied these skills to manage multiple freelance projects simultaneously.",
-          "achievements": [
-            "Successfully negotiated project terms with 5+ clients, increasing freelance income by 30%"
-          ],
+          "achievements": ["Negotiated project terms with 5+ clients"],
           "skills": ["Client Communication", "Pricing Strategies", "Project Management"]
         }
       ]
@@ -90,13 +95,13 @@
       "organization": "ESF ELEKHLAS",
       "location": "Alexandria, Egypt",
       "role": "Apprenticeship (Multi-Role)",
-      "story": "Where it started, from 2019 to 2023, and it was a bit of everything. I managed data in Excel and SQL and built a process that cut errors by 20%. I also helped with marketing and sales through a CRM, and one campaign grew social engagement by 40% and sales by 25% in six months.",
+      "story": "It started in 2019 and ran until 2023, and it was a bit of everything. I managed data in Excel and SQL and built a process that cut down errors. I also helped with marketing and sales through a CRM, including a campaign that grew social engagement and sales over six months.",
       "projects": [
         {
           "title": "Data Management & Analysis",
-          "description": "Managed and analyzed data for various projects, ensuring accuracy and efficiency. Used Microsoft Excel and SQL to organize and process large datasets.",
+          "description": "Managed and analyzed data for various projects, organizing and processing large datasets.",
           "achievements": [
-            "Developed a data management process that reduced errors by 20% and improved reporting efficiency by 15%"
+            "Built a data management process that cut down errors and sped up reporting"
           ],
           "skills": ["Excel", "SQL", "Data Analysis"]
         },
@@ -104,7 +109,7 @@
           "title": "Marketing & Sales Support",
           "description": "Assisted in creating marketing strategies and managing sales operations. Used CRM tools to track customer interactions and improve engagement.",
           "achievements": [
-            "Contributed to a marketing campaign that increased social media engagement by 40% and boosted sales by 25% in 6 months"
+            "Helped run a six-month marketing campaign that grew social engagement and sales"
           ],
           "skills": ["Marketing", "Sales Support", "CRM"]
         }
