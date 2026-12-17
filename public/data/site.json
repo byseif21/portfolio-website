@@ -128,9 +128,9 @@
             {
               "label": "Gigi Perez",
               "section": "Some of my favourite artists",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797140135/music-people/gigi-perez.jpg",
-              "credit": "Justin Higuchi, CC BY 2.0",
-              "creditUrl": "https://commons.wikimedia.org/wiki/File:Gigi_Perez_@_Moroccan_Lounge_10_08_2024_(54229461564).jpg"
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797505125/a81935035020af88a16da3809fd4bbc85b922937-1933x2900.jpg",
+              "credit": "",
+              "creditUrl": ""
             },
             {
               "label": "Billie Eilish",
@@ -161,14 +161,14 @@
             {
               "label": "Celeste",
               "section": "Some of my favourite artists",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/c_fill,ar_4:5,g_auto,w_500,f_auto,q_auto/v1797142625/music-people/celeste.jpg",
-              "credit": "Fab_Photo_29, CC BY-SA 2.0",
-              "creditUrl": "https://commons.wikimedia.org/wiki/File:Festival_des_Vieilles_Charrues_2022_-_Celeste_-_048.jpg"
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797504350/Celeste.jpg",
+              "credit": "",
+              "creditUrl": ""
             },
             {
               "label": "Saint Avangeline",
               "section": "Some of my favourite artists",
-              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797155205/d7a4ce15f480312ea0053416ffe72a17.409x409x1.jpg"
+              "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797504920/saint.jpg"
             },
             {
               "label": "Joji",
@@ -184,6 +184,7 @@
             },
             {
               "label": "Daniel Caesar",
+              "section": "Some of my favourite artists",
               "image": "https://res.cloudinary.com/szbnwqtm/image/upload/v1797292184/images_5.jpg"
             },
             {
