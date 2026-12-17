@@ -6,7 +6,7 @@
 
 ### **📌 Overview**
 
-This is my personal portfolio website, designed to highlight my work as a **Full Stack Developer**. It features a modern UI, responsive design, and smooth animations to create an engaging and interactive experience. Built with Vite for fast development and optimized production builds.
+This is my personal portfolio website, designed to highlight my work as a **Full-Stack Developer**. It features a modern UI, responsive design, and smooth animations to create an engaging and interactive experience. Built with Vite for fast development and optimized production builds.
 
 ### **🔧 Technologies Used**
 

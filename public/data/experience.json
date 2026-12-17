@@ -29,7 +29,7 @@
       "organization": "Digital Egypt Pioneers Initiative (DEPI)",
       "location": "Alexandria, Egypt",
       "role": "Software Engineer Intern",
-      "story": "My internship at DEPI, from October 2024 to May 2025. I worked on Styleza, a full stack .NET app, wrote most of the core features and guided a team of six. Moving it into Docker cut our deployment errors by 20%, and tuning the APIs and the SQL made them about 15% and 25% faster.",
+      "story": "My internship at DEPI, from October 2024 to May 2025. I worked on Styleza, a full-stack .NET app, wrote most of the core features and guided a team of six. Moving it into Docker cut our deployment errors by 20%, and tuning the APIs and the SQL made them about 15% and 25% faster.",
       "projects": [
         {
           "title": "Full Stack .NET Web Application Development",
