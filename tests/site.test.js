@@ -48,7 +48,7 @@ test('the sitemap lists the home page, My story and every project', () => {
 });
 
 test('each page has a title, description, canonical link and one main heading', () => {
-  for (const page of ['index', 'cv', 'project']) {
+  for (const page of ['index', 'about', 'project']) {
     const html = read(`html/${page}.html`);
     assert.match(html, /<title>[^<]+<\/title>/, `${page} title`);
     assert.match(html, /name="description"/, `${page} description`);
