@@ -23,8 +23,12 @@ const rootRewritePlugin = {
       const search = query ? `?${query}` : '';
       if (path === '/' || path === '/index.html') {
         req.url = `/html/index.html${search}`;
-      } else if (path === '/cv' || path === '/cv.html') {
-        req.url = `/html/cv.html${search}`;
+      } else if (path === '/cv') {
+        res.writeHead(301, { Location: '/about' + search });
+        res.end();
+        return;
+      } else if (path === '/about' || path === '/about.html') {
+        req.url = `/html/about.html${search}`;
       } else if (req.url.startsWith('/project')) {
         req.url = '/html/project.html' + req.url.slice('/project'.length);
       } else if (req.url === '/admin') {
@@ -49,7 +53,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: resolve(__dirname, 'html/index.html'),
-        cv: resolve(__dirname, 'html/cv.html'),
+        about: resolve(__dirname, 'html/about.html'),
         project: resolve(__dirname, 'html/project.html'),
       },
     },

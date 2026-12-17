@@ -43,7 +43,7 @@ test('the sitemap lists the home page, My story and every project', () => {
   const xml = buildSitemap();
   const { projects } = data('projects');
   assert.ok(xml.includes('<loc>https://seifsoliman.me/</loc>'));
-  assert.ok(xml.includes('<loc>https://seifsoliman.me/cv</loc>'));
+  assert.ok(xml.includes('<loc>https://seifsoliman.me/about</loc>'));
   for (const p of projects) assert.ok(xml.includes(`/project?id=${p.id}`), `project ${p.id}`);
 });
 

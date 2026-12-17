@@ -13,7 +13,7 @@ export function buildSitemap() {
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     url('/', '1.0'),
-    url('/cv', '0.8'),
+    url('/about', '0.8'),
     ...projects.map((p) => url(`/project?id=${p.id}`, '0.7')),
     '</urlset>',
     '',
