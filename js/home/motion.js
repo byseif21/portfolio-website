@@ -152,7 +152,6 @@ export async function introFace() {
   await new Promise((r) => setTimeout(r, 600));
 
   const foot = figures.parentElement;
-  const base = foot.getBoundingClientRect();
   const f = face.getBoundingClientRect();
   const r = f.width / 2;
   const stats = [...figures.children].map((el) => {
@@ -182,6 +181,7 @@ export async function introFace() {
   svg.setAttribute('class', 'links');
   svg.setAttribute('aria-hidden', 'true');
   foot.append(svg);
+  const base = svg.getBoundingClientRect();
   const hx = hub.x - base.left;
   const hy = hub.y - base.top;
   const FLAT = 0.34;
@@ -272,6 +272,7 @@ export async function introFace() {
         s.el.style.zIndex = '';
       });
       faceBox.style.zIndex = '';
+      svg.remove();
     }
   };
 

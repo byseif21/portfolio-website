@@ -387,7 +387,7 @@ button {
 }
 .figures {
   display: grid;
-  grid-template-columns: repeat(3, auto);
+  grid-template-columns: repeat(2, auto);
   justify-content: end;
   gap: 1.5rem 2.5rem;
 }
@@ -1086,31 +1086,48 @@ textarea:focus-visible {
   .bar nav a:not(.pill) {
     display: none;
   }
-  .hero-foot {
-    grid-template-columns: 5rem 1fr;
+  .hero {
+    position: relative;
+    box-sizing: border-box;
+    overflow-x: clip;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 10.2rem);
+    min-height: calc(100svh - 10.2rem);
   }
-  .tagline {
-    grid-column: 1/-1;
-    order: -1;
+  .hero-foot {
+    position: static;
+    display: block;
+    margin-top: auto;
+    padding-top: 1.5rem;
   }
   .face-box {
-    width: 5rem;
-    height: 5rem;
+    position: absolute;
+    top: clamp(1.5rem, 4vw, 5rem);
+    right: 0;
+    width: 5.2rem;
+    height: 5.2rem;
   }
   .hi {
-    left: 0;
-    bottom: calc(100% + 0.9rem);
-    transform-origin: 1.5rem 100%;
+    right: 0;
+    left: auto;
+    top: calc(100% + 0.9rem);
+    bottom: auto;
+    max-width: min(18rem, 78vw);
+    transform-origin: 100% 0;
   }
   .hi::after {
-    top: 100%;
+    top: -0.35rem;
+    right: 1.8rem;
+    left: auto;
     bottom: auto;
-    left: 1.5rem;
-    transform: translate(-50%, -50%) rotate(45deg);
   }
   .figures {
-    justify-content: start;
-    gap: 1rem 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.4rem;
   }
   .figures div {
     text-align: left;

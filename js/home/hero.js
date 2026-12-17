@@ -16,7 +16,6 @@ export function renderFigures(certCount, startYear = 2022) {
     )
     .join('');
   countUp();
-  $('figures').style.gridTemplateColumns = 'repeat(2, auto)';
 }
 
 export function renderTicker() {
