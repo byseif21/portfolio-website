@@ -18,14 +18,14 @@
       "id": 3,
       "title": "Python Certificate",
       "description": "Certified in completing the Python course by ITI.",
-      "image": "img/certificates/Python Course_Certificate_En conv 1.png",
+      "image": "img/certificates/Python Course_Certificate_En conv 1.webp",
       "link": "https://drive.google.com/file/d/1PlPWeSM0KCLPIHGjPnxIVXVzl9TjvpcK/view?usp=drive_link"
     },
     {
       "id": 4,
       "title": "HTML & CSS",
       "description": "Certified in completing learning HTML & CSS by ITI.",
-      "image": "img/certificates/HTML & CSS Course_Certificate_En conv 1.png",
+      "image": "img/certificates/HTML & CSS Course_Certificate_En conv 1.webp",
       "link": "https://drive.google.com/file/d/1XGzT8chS0TmfHkPA6KEHEd6vT8Q9gVoH/view?usp=drive_link"
     },
     {
@@ -46,7 +46,7 @@
       "id": 7,
       "title": "Full Stack .NET Web Developer Certificate",
       "description": "Certified by DEPI for compliting the .NET full stack program.",
-      "image": "img/certificates/DEPI_active_cerit.png",
+      "image": "img/certificates/DEPI_active_cerit.webp",
       "link": "https://drive.google.com/file/d/1mtq-S-qenqRJTfe1yhZ61j-BA03qDwpj/view"
     }
   ]

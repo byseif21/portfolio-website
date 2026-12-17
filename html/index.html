@@ -5,50 +5,54 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Primary Meta -->
-    <title>Seif Soliman — Full Stack Developer & Software Engineer</title>
+    <title>Seif Soliman (byseif21) | Full-Stack Developer Portfolio</title>
     <meta
       name="description"
-      content="Seif Soliman (byseif21) is a Full-Stack Developer and Software Engineer building AI-powered web apps with React, Python, .NET and Supabase. Explore projects, skills, certificates and CV."
+      content="I build the interface, the server and the data behind it. Scroll a career road, filter my projects by tool, and find a few hidden things."
     />
     <meta
       name="keywords"
-      content="Seif Soliman, Seif, byseif21, Full Stack Developer, Software Engineer, AI Developer, React Developer, Python, Web Developer, Egypt"
+      content="Seif Soliman, Seif, byseif21, Full Stack Developer, Software Engineer, AI Developer, React Developer, Python, Web Developer, Egypt, interactive portfolio, creative developer portfolio, portfolio with easter eggs"
     />
     <meta name="author" content="Seif Soliman Mohammed" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="theme-color" content="#030014" />
+    <meta name="theme-color" content="#e3e1dc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111114" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href="https://seifsoliman.me/" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Seif Soliman" />
     <meta property="og:url" content="https://seifsoliman.me/" />
-    <meta property="og:title" content="Seif Soliman — Full Stack Developer & Software Engineer" />
+    <meta property="og:title" content="Seif Soliman (byseif21) | Full-Stack Developer Portfolio" />
     <meta
       property="og:description"
-      content="Full-Stack Developer & Software Engineer building AI-powered web apps. Explore projects, skills, certificates and CV."
+      content="I build the interface, the server and the data behind it. Scroll a career road, filter my projects by tool, and find a few hidden things."
     />
-    <meta property="og:image" content="https://seifsoliman.me/img/seif-soliman.jpg" />
+    <meta property="og:image" content="https://seifsoliman.me/img/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Seif Soliman — Full Stack Developer" />
     <meta property="og:locale" content="en_US" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Seif Soliman — Full Stack Developer & Software Engineer" />
+    <meta name="twitter:title" content="Seif Soliman (byseif21) | Full-Stack Developer Portfolio" />
     <meta
       name="twitter:description"
-      content="Full-Stack Developer & Software Engineer building AI-powered web apps. Explore projects, skills, certificates and CV."
+      content="I build the interface, the server and the data behind it. Scroll a career road, filter my projects by tool, and find a few hidden things."
     />
-    <meta name="twitter:image" content="https://seifsoliman.me/img/seif-soliman.jpg" />
+    <meta name="twitter:image" content="https://seifsoliman.me/img/og.png" />
 
-    <link rel="stylesheet" href="/styles/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap"
       rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
     />
-    <link rel="icon" href="/img/favicon.ico" type="image/x-icon" />
-    <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon" />
-    <link rel="apple-touch-icon" href="/img/seif-soliman.jpg" />
+    <link rel="stylesheet" href="/styles/home.css" />
+    <link rel="icon" id="favicon" href="/img/icon-dark.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
     <!-- Structured Data: Person entity (ties "Seif", "byseif21" & handles to one identity) -->
@@ -96,204 +100,187 @@
         "@context": "https://schema.org",
         "@type": "WebSite",
         "name": "Seif Soliman — Portfolio",
+        "alternateName": ["byseif21", "Seif Soliman portfolio"],
         "url": "https://seifsoliman.me/",
+        "inLanguage": "en",
+        "description": "Interactive portfolio of full-stack developer Seif Soliman (byseif21): a scroll-driven career road, projects filtered by tool, and hidden easter eggs.",
         "author": {
           "@type": "Person",
           "name": "Seif Soliman Mohammed"
         }
       }
     </script>
+    <script>
+      try {
+        document.documentElement.classList.add('js');
+        var t = localStorage.getItem('theme');
+        if (t) document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <script type="speculationrules">
+      { "prerender": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }] }
+    </script>
   </head>
 
   <body>
-    <!-- The Background -->
-    <div class="blob-container">
-      <div class="blob blob1"></div>
-      <div class="blob blob2"></div>
-      <div class="blob blob3"></div>
-      <div class="blob blob4"></div>
-    </div>
+    <a class="skip" href="#work">Skip to content</a>
+    <div class="progress" id="progress" aria-hidden="true"></div>
 
-    <!-- Grid Overlay -->
-    <div class="grid-overlay"></div>
+    <header class="bar" id="top">
+      <a class="mark" href="#home">Seif Soliman</a>
+      <nav aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#stack">Stack</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#certificates">Certificates</a>
+        <a href="/about">My story</a>
+        <button class="theme" id="theme" type="button" aria-label="Switch to dark theme">
+          <span aria-hidden="true"></span>
+        </button>
+        <a class="pill" href="#contact">Contact</a>
+      </nav>
+    </header>
 
-    <!-- Welcome Screen -->
-    <div id="welcome-screen">
-      <div class="welcome-title">Welcome to My</div>
-      <div class="welcome-subtitle">Portfolio websites</div>
-      <span class="myweblink"></span>
-      <span class="cursor">|</span>
-    </div>
-    <!-- Navbar -->
-    <nav id="navbar">
-      <div class="container">
-        <a href="#home" class="logo">21</a>
-        <ul class="nav-links">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#portfolio">Portfolio</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </div>
-    </nav>
-    <div id="main-content" class="main1" style="display: none">
-      <!-- Home Section -->
-      <section id="home" class="section">
-        <div class="container">
-          <div class="home-content">
-            <div class="home-text">
-              <h1>Full Stack<br />Developer</h1>
-              <h2>
-                <div class="typing-container">
-                  <span class="static-text">I CREATE </span>
-                  <span class="dynamic-text"></span>
-                  <span class="cursor">|</span>
-                </div>
-              </h2>
-              <p>
-                Transforming ideas into dynamic, high-performance digital solutions that inspire and
-                engage.
-              </p>
-              <div class="home-buttons">
-                <a href="#portfolio" class="btn">View My Work</a>
-                <a href="#contact" class="btn">Contact</a>
-              </div>
-            </div>
+    <main>
+      <section class="hero wrap" id="home">
+        <h1 class="name">
+          Seif<br />Soliman
+          <span class="sr">— Full Stack Developer &amp; Software Engineer</span>
+        </h1>
+        <div class="hero-foot">
+          <p class="tagline">
+            Full-stack developer. I build the interface, the server and the data behind it.
+          </p>
+          <a class="face-box" href="#about" aria-label="About me">
             <img
-              src="/img/TechStack/output-onlinegiftools.gif"
-              alt="Animated illustration of a full-stack developer coding"
-              class="main-img"
+              class="face intro"
+              src="/img/seif-soliman.jpg"
+              width="600"
+              height="600"
+              alt="Portrait of Seif Soliman"
             />
+            <span class="hi" aria-hidden="true">Hi, I'm Seif</span>
+          </a>
+          <dl class="figures intro" id="figures"></dl>
+        </div>
+      </section>
+
+      <div class="ticker" aria-hidden="true"><div class="track" id="ticker"></div></div>
+
+      <section class="wrap block" id="stack">
+        <div class="head"><h2>What I build with</h2></div>
+        <p class="sub">
+          Choose any tool below and the work underneath narrows to the projects that use it.
+        </p>
+        <div class="layers" id="layers"></div>
+      </section>
+
+      <section class="wrap block" id="work">
+        <div class="head">
+          <h2>Selected work</h2>
+          <div class="view" role="group" aria-label="Layout">
+            <button type="button" data-view="list" aria-pressed="true">List</button>
+            <button type="button" data-view="grid" aria-pressed="false">Grid</button>
+          </div>
+        </div>
+        <p class="count">
+          <span id="count" role="status"></span>
+          <button class="clear" id="clear" type="button" hidden>Clear filter</button>
+        </p>
+        <ul class="works" id="works"></ul>
+      </section>
+
+      <section class="wrap block" id="about">
+        <div class="head"><h2>About</h2></div>
+        <div class="about-grid">
+          <img
+            class="portrait"
+            src="/img/seif-soliman.jpg"
+            width="600"
+            height="600"
+            loading="lazy"
+            alt="Seif Soliman"
+          />
+          <div class="bio">
+            <p class="lead">
+              Hi, I'm Seif Soliman Mohammed, a Computer Networks and Communications Engineering
+              graduate driven by a passion for software engineering, with a keen focus on full-stack
+              development.
+            </p>
+            <p>
+              I specialize in crafting intuitive and engaging digital solutions, always striving for
+              innovation and excellence in every project I undertake.
+            </p>
+            <a class="link" href="/about">More about me</a>
           </div>
         </div>
       </section>
 
-      <!-- About Section -->
-      <section id="about" class="section">
-        <div class="container">
-          <h2>About Me</h2>
-          <div class="about-content">
-            <!-- Profile Image with Hover Effect -->
-            <div class="profile-img-container">
-              <img src="/img/seif-soliman.jpg" alt="Seif Soliman" class="profile-img" />
-            </div>
-            <!-- Bio -->
-            <div class="bio">
-              <p>
-                <span class="hi-im">Hi, I'm Seif Soliman Mohammed</span>, a Computer Networks and
-                Communications Engineering graduate driven by a passion for software engineering,
-                with a keen focus on full-stack development. I specialize in crafting intuitive and
-                engaging digital solutions, always striving for innovation and excellence in every
-                project I undertake.
-              </p>
-              <div class="stats">
-                <div class="stat" data-target="#projects">
-                  <i class="fas fa-code"></i>
-                  <span id="projects-count"></span>
-                </div>
-                <div class="stat" data-target="#portfolio">
-                  <i class="fas fa-award"></i>
-                  <span id="certificates-count"></span>
-                </div>
-                <div class="stat" data-target="#portfolio">
-                  <i class="fas fa-globe"></i>
-                  <span id="years-experience"></span>
-                </div>
-              </div>
-              <a class="cv-btn" href="/cv">See CV </a>
-            </div>
-          </div>
+      <section class="wrap block" id="experience">
+        <div class="head">
+          <h2>Experience</h2>
+          <a class="link road-link" href="/about#road">Walk the career road</a>
         </div>
-      </section>
-      <!-- Portfolio Section -->
-      <section id="portfolio" class="section">
-        <div class="container">
-          <h2>Portfolio</h2>
-          <!-- Tabs -->
-          <div class="tabs">
-            <button class="tab-btn active" data-tab="projects">Projects</button>
-            <button class="tab-btn" data-tab="certificates">Certificates</button>
-            <button class="tab-btn" data-tab="tech-stack">Tech Stack</button>
-          </div>
-
-          <div class="tab-container">
-            <!-- Projects Tab -->
-            <div class="tab-content-wrapper">
-              <div id="projects" class="tab-content active">
-                <div class="projects-grid">
-                  <!-- Project cards -->
-                </div>
-                <button class="load-more-btn" id="load-more-projects">
-                  <span>See All Projects</span>
-                  <i class="fas fa-chevron-down"></i>
-                </button>
-              </div>
-            </div>
-            <div class="tab-content-wrapper">
-              <!-- Certificates Tab -->
-              <div id="certificates" class="tab-content">
-                <div class="certificates-grid">
-                  <!-- Certificate cards -->
-                </div>
-              </div>
-            </div>
-            <div class="tab-content-wrapper">
-              <!-- Tech Stack Tab -->
-              <div id="tech-stack" class="tab-content">
-                <div class="tech-stack-grid">
-                  <!-- Tech stack icons  -->
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <div class="cmap" id="cmap" hidden></div>
+        <div class="xp" id="xp"></div>
       </section>
 
-      <!-- Contact Section -->
-      <section id="contact" class="section">
-        <div class="container">
-          <h2>Contact Me</h2>
+      <section class="wrap block" id="certificates">
+        <div class="head"><h2>Certificates</h2></div>
+        <ul class="certs" id="certs"></ul>
+      </section>
+
+      <section class="wrap block contact" id="contact">
+        <a class="hello" id="hello" href="mailto:byseif21@gmail.com">Say hello</a>
+        <div class="contact-row">
+          <p class="ask">
+            Have a project or an idea? Send a message here, or email
+            <button class="copy" id="copy" type="button" data-email="byseif21@gmail.com">
+              byseif21@gmail.com
+            </button>
+            <span class="copied" id="copied" role="status"></span>
+          </p>
           <form id="contact-form" name="contact" method="POST" netlify netlify-honeypot="bot-field">
             <input type="hidden" name="form-name" value="contact" />
-            <!-- Honeypot Field (Hidden) -->
             <div style="display: none">
               <label>Don’t fill this out if you’re human: <input name="bot-field" /></label>
             </div>
-            <input type="text" name="name" placeholder="Your Name" required />
-            <input type="email" name="email" placeholder="Your Email" required />
-            <textarea name="message" placeholder="Your Message" required></textarea>
-
-            <button type="submit" class="btn">Send Message</button>
+            <label>Your name <input type="text" name="name" autocomplete="name" required /></label>
+            <label
+              >Your email <input type="email" name="email" autocomplete="email" required
+            /></label>
+            <label class="wide"
+              >Message <textarea name="message" rows="4" required></textarea>
+            </label>
+            <button class="send" type="submit">Send message</button>
+            <p id="form-status" class="status" role="status"></p>
           </form>
-          <p id="form-status" class="status-message"></p>
         </div>
       </section>
-      <!-- Footer -->
-      <footer>
-        <div class="social-links">
-          <a href="https://www.linkedin.com/in/-seif-soliman/"><i class="fab fa-linkedin"></i></a>
-          <a href="https://github.com/byseif21"><i class="fab fa-github"></i></a>
-          <a href="https://www.instagram.com/byseif21/"><i class="fab fa-instagram"></i></a>
-        </div>
-        <div class="container">
-          <p>&copy; 2026 Seif Soliman Mohammed. All Rights Reserved.</p>
-        </div>
-      </footer>
-    </div>
+    </main>
 
-    <!-- Certificate Modal -->
-    <div id="certificate-modal" class="modal">
-      <div class="modal-content certificate-modal-content">
-        <span class="close-modal">&times;</span>
-        <div class="certificate-content">
-          <img src="" alt="Certificate" class="certificate-image" />
-          <iframe src="" class="certificate-pdf" style="display: none"></iframe>
-        </div>
-        <div class="modal-links certificate-links">
-          <a href="#" class="btn" target="_blank">View Original</a>
-        </div>
-      </div>
-    </div>
-    <script type="module" src="/js/script.js"></script>
+    <footer class="foot wrap">
+      <p>&copy; 2026 Seif Soliman Mohammed. All rights reserved.</p>
+      <nav aria-label="Social">
+        <a href="https://github.com/byseif21" rel="me noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/-seif-soliman/" rel="me noopener">LinkedIn</a>
+        <a href="https://www.instagram.com/byseif21/" rel="me noopener">Instagram</a>
+      </nav>
+      <a class="totop" href="#top" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+      </a>
+    </footer>
+
+    <img id="peek" alt="" hidden />
+
+    <dialog id="cert-dialog" aria-label="Certificate">
+      <form method="dialog"><button class="close" aria-label="Close">Close</button></form>
+      <div class="cert-view"><img alt="" /><iframe title="Certificate" hidden></iframe></div>
+      <a class="orig" target="_blank" rel="noopener" href="#">Open the original</a>
+    </dialog>
+
+    <script type="module" src="/js/home.js"></script>
   </body>
 </html>

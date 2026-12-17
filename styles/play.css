@@ -1,0 +1,200 @@
+.mark {
+  display: inline-block;
+}
+.confetti {
+  position: fixed;
+  top: 0;
+  z-index: 9999;
+  width: 0.55rem;
+  height: 0.9rem;
+  border-radius: 0.1rem;
+  pointer-events: none;
+}
+.cursor-dot {
+  position: fixed;
+  top: -0.4rem;
+  left: -0.4rem;
+  z-index: 9998;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--sig);
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 0.25s,
+    background 0.2s;
+}
+.cursor-dot.on {
+  opacity: 0.9;
+}
+.cursor-dot.big {
+  opacity: 0.3;
+}
+.cursor-dot.back {
+  opacity: 0.6;
+}
+.cursor-dot.docked {
+  opacity: 0;
+}
+.now {
+  display: flex;
+  align-items: center;
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  transition:
+    max-width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.4s;
+}
+.now.open {
+  max-width: 36rem;
+  opacity: 1;
+}
+.now-in {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--fg);
+}
+@media (max-width: 900px) {
+  .now {
+    flex-basis: 100%;
+    max-width: none;
+    max-height: 0;
+    margin-top: -1rem;
+    white-space: normal;
+    transition:
+      max-height 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+      margin-top 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.4s;
+  }
+  .now.open {
+    max-height: 4rem;
+    margin-top: 0;
+  }
+}
+.now-eq {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 1rem;
+}
+.now.movie .now-eq {
+  display: none;
+}
+.now-film {
+  display: none;
+  flex: none;
+  color: var(--sig);
+}
+.now.movie .now-film {
+  display: block;
+}
+.now-arm {
+  transform-box: view-box;
+  transform-origin: 3px 10px;
+  transform: rotate(-9deg);
+}
+.now.movie .now-arm {
+  animation: now-clap 0.7s 0.15s cubic-bezier(0.3, 0, 0.3, 1) both;
+}
+@keyframes now-clap {
+  0% {
+    transform: rotate(-30deg);
+  }
+  45% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(-9deg);
+  }
+}
+.now-eq i {
+  width: 3px;
+  height: 35%;
+  border-radius: 2px;
+  background: var(--sig);
+}
+.now.live .now-eq i {
+  animation: now-eq 0.9s ease-in-out infinite alternate;
+}
+.now.live .now-eq i:nth-child(2) {
+  animation-delay: -0.3s;
+  animation-duration: 0.7s;
+}
+.now.live .now-eq i:nth-child(3) {
+  animation-delay: -0.6s;
+  animation-duration: 1.1s;
+}
+@keyframes now-eq {
+  from {
+    height: 25%;
+  }
+  to {
+    height: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .now,
+  .now.live .now-eq i,
+  .now.movie .now-arm {
+    transition: none;
+    animation: none;
+  }
+}
+.hello {
+  white-space: nowrap;
+}
+.hello::after {
+  content: '\1F44B';
+  display: inline-block;
+  margin-left: 0.15em;
+  font-size: 0.5em;
+  opacity: 0;
+  transform-origin: 70% 80%;
+  transition: opacity 0.25s;
+}
+.hello:hover::after,
+.hello:focus-visible::after {
+  opacity: 1;
+  animation: wave 1s ease-in-out infinite;
+}
+@keyframes wave {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0deg);
+  }
+  10%,
+  30%,
+  50% {
+    transform: rotate(16deg);
+  }
+  20%,
+  40% {
+    transform: rotate(-10deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hello:hover::after,
+  .hello:focus-visible::after {
+    animation: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .pill,
+  .send {
+    transition:
+      transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+      background 0.2s,
+      color 0.2s,
+      box-shadow 0.2s !important;
+  }
+  .pill:hover,
+  .send:hover {
+    transform: scale(1.07);
+  }
+}

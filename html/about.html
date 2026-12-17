@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>My story | Seif Soliman (byseif21), Full-Stack Developer</title>
+    <meta
+      name="description"
+      content="How I got here, from my career road to my experience, education and languages, plus what I like outside work."
+    />
+    <meta name="author" content="Seif Soliman Mohammed" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#e3e1dc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111114" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://seifsoliman.me/about" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Seif Soliman" />
+    <meta property="og:url" content="https://seifsoliman.me/about" />
+    <meta property="og:title" content="My story | Seif Soliman (byseif21), Full-Stack Developer" />
+    <meta
+      property="og:description"
+      content="How I got here, from my career road to my experience, education and languages, plus what I like outside work."
+    />
+    <meta property="og:image" content="https://seifsoliman.me/img/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://seifsoliman.me/img/og.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles/home.css" />
+    <link rel="stylesheet" href="/styles/cv.css" />
+    <link rel="icon" id="favicon" href="/img/icon-dark.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script>
+      try {
+        document.documentElement.classList.add('js');
+        var t = localStorage.getItem('theme');
+        if (t) document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <script type="speculationrules">
+      { "prerender": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }] }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#cv">Skip to content</a>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+
+    <header class="bar" id="top">
+      <a class="mark" href="/">Seif Soliman</a>
+      <nav aria-label="Primary">
+        <a href="/#work">Work</a>
+        <a href="/#stack">Stack</a>
+        <a href="/#about">About</a>
+        <a href="/#experience">Experience</a>
+        <a href="/#certificates">Certificates</a>
+        <a href="/about" aria-current="page">My story</a>
+        <button class="theme" id="theme" type="button" aria-label="Switch to dark theme">
+          <span aria-hidden="true"></span>
+        </button>
+        <a class="pill" href="/#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main class="wrap" id="cv">
+      <div class="cv-hero">
+        <header class="cv-head">
+          <h1>
+            <span class="w" style="--i: 0">My</span> <span class="w" style="--i: 1">story</span>
+          </h1>
+          <p class="cv-sub" id="tagline">
+            Full Stack Developer. Building robust, scalable, and delightful digital products.
+          </p>
+          <p class="cv-links">
+            <a
+              class="pill"
+              href="https://drive.google.com/file/d/1YEh2i_sf_qytVzCmkX-4lGp1e9acKUiT/view?usp=drive_link"
+              target="_blank"
+              rel="noopener"
+              >Download the PDF</a
+            >
+          </p>
+        </header>
+
+        <dl class="cv-facts">
+          <div>
+            <dt>Based in</dt>
+            <dd>Alexandria, Egypt</dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd><a id="email" href="mailto:byseif21@gmail.com">byseif21@gmail.com</a></dd>
+          </div>
+          <div>
+            <dt>GitHub</dt>
+            <dd><a href="https://github.com/byseif21" rel="me noopener">github.com/byseif21</a></dd>
+          </div>
+        </dl>
+      </div>
+
+      <section class="road" id="road" aria-label="Career road" hidden>
+        <div class="road-track" id="road-track">
+          <div class="road-stage" id="road-stage">
+            <canvas id="road-canvas" aria-hidden="true"></canvas>
+            <div class="road-hud">
+              <h2 class="road-title">The road so far</h2>
+              <p class="road-date" id="road-date"></p>
+              <ul class="road-roles" id="road-roles" aria-label="Roles at this point in time"></ul>
+              <article class="road-card" id="road-card"></article>
+              <ol class="road-stops" id="road-stops" aria-label="Jump to a sign">
+                <li class="road-thumb" id="road-thumb" aria-hidden="true"></li>
+              </ol>
+              <p class="road-hint" id="road-hint" tabindex="0">
+                <span class="road-hint-line" aria-hidden="true"></span>
+                <span class="road-hint-text">Scroll to drive. Scroll back to rewind.</span>
+              </p>
+              <a class="road-skip" href="#experience-chapter">Skip the road</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="chapter" id="experience-chapter">
+        <div class="chapter-inner">
+          <p class="chapter-title">The work</p>
+          <p class="chapter-lead">Freelance gigs, two internships and a lot of Stack Overflow.</p>
+        </div>
+      </div>
+
+      <section class="cv-xp" aria-labelledby="xp-title">
+        <h2 id="xp-title">Experience</h2>
+        <div class="xp" id="jobs"></div>
+      </section>
+
+      <section class="cv-edu" id="edu" aria-labelledby="edu-title" hidden>
+        <h2 id="edu-title">Education</h2>
+        <div id="edu-list"></div>
+      </section>
+
+      <div class="chapter" data-last>
+        <div class="chapter-inner">
+          <p class="chapter-title">Outside work</p>
+          <p class="chapter-lead">
+            Headphones on, football on, or a book I should've finished last week.
+          </p>
+        </div>
+      </div>
+
+      <section class="cv-more" id="more" hidden>
+        <div class="cv-langs" id="langs-box" hidden>
+          <h2>Languages</h2>
+          <ul id="langs"></ul>
+        </div>
+        <div class="cv-hobbies" id="hobbies-box" hidden>
+          <h2>Stuff I like</h2>
+          <ul id="hobbies"></ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot wrap">
+      <p>&copy; 2026 Seif Soliman Mohammed. All rights reserved.</p>
+      <nav aria-label="Social" id="socials">
+        <a href="https://github.com/byseif21" rel="me noopener">GitHub</a>
+      </nav>
+      <a class="totop" href="#top" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+      </a>
+    </footer>
+
+    <script type="module" src="/js/cv.js"></script>
+  </body>
+</html>

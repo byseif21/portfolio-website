@@ -1,262 +1,215 @@
-import { assetUrl, initSiteHeader, initPageTransitions } from './common.js';
+// project page: one project from /data/projects.json, picked with ?id=.
 
-window._attachTransition = initPageTransitions();
+import { asset, esc, short } from './shared/text.js';
+import { getJson } from './shared/data.js';
+import { initTheme } from './shared/theme.js';
+import { initPlay } from './shared/play.js';
+import { reveal } from './shared/reveal.js';
+import { label } from './shared/dates.js';
+import { norm } from './home/util.js';
 
-async function loadProject() {
-  const id = Number(new URLSearchParams(window.location.search).get('id'));
+const $ = (id) => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  let projects = null;
+initTheme();
+initPlay();
+
+async function load() {
+  const id = Number(new URLSearchParams(location.search).get('id'));
   try {
-    const cached = localStorage.getItem('projects');
-    if (cached) projects = JSON.parse(cached);
-  } catch {}
-
-  if (!projects) {
-    try {
-      const raw = await fetch('/data/projects.json').then((r) => r.json());
-      projects = Array.isArray(raw) ? raw : raw?.projects || [];
-    } catch {
-      showNotFound();
-      return;
-    }
+    const [data, site] = await Promise.all([
+      getJson('/data/projects.json'),
+      getJson('/data/site.json'),
+    ]);
+    renderSocials(site.socials);
+    const projects = Array.isArray(data) ? data : data.projects;
+    const i = projects.findIndex((p) => p.id === id);
+    if (i === -1) return showMissing();
+    render(projects[i], projects[i - 1], projects[i + 1]);
+  } catch (e) {
+    console.error('Could not load the project', e);
+    showMissing('The project could not be loaded. Check your connection and try again.');
   }
-
-  const project = projects.find((p) => p.id === id);
-  if (!project) {
-    showNotFound();
-    return;
-  }
-
-  renderProject(project);
 }
 
-function statusBadge(status) {
-  if (!status) return '';
-  const map = {
-    live: { cls: 'badge-live', icon: 'fa-circle', label: 'Live' },
-    private: { cls: 'badge-private', icon: 'fa-lock', label: 'Private' },
-    archived: { cls: 'badge-archived', icon: 'fa-archive', label: 'Archived' },
-    'open source': { cls: 'badge-opensource', icon: 'fa-code-branch', label: 'Open Source' },
-  };
-  const key = status.toLowerCase();
-  const s = map[key] || { cls: 'badge-private', icon: 'fa-tag', label: status };
-  return `<span class="badge ${s.cls}"><i class="fas ${s.icon}"></i> ${s.label}</span>`;
+function showMissing(reason) {
+  if (reason) document.querySelector('#missing p').textContent = reason;
+  document.querySelector('.crumb').hidden = true;
+  $('missing').hidden = false;
+  document.title = 'Project not found | Seif Soliman (byseif21)';
 }
 
-function setMeta(selector, attr, value) {
-  const el = document.head.querySelector(selector);
-  if (el && value) el.setAttribute(attr, value);
+function renderSocials(socials) {
+  if (!socials?.length) return;
+  $('socials').innerHTML = socials
+    .map((x) => `<a href="${esc(x.url)}" rel="me noopener">${esc(x.label)}</a>`)
+    .join('');
 }
 
-function updateSeo(project) {
-  const url = `https://seifsoliman.me/project?id=${project.id}`;
-  const title = `${project.title} — Seif Soliman`;
-  const desc = (project.description || project.longDescription || '').slice(0, 300);
-  const image = /^https?:\/\//.test(project.image || '')
-    ? project.image
-    : `https://seifsoliman.me/${assetUrl(project.image)}`;
+function period(p) {
+  if (!p.start) return '';
+  const from = label(p.start);
+  const to = p.end === 'present' ? 'Present' : label(p.end);
+  return !to || to === from ? from : `${from} – ${to}`;
+}
+
+function updateSeo(p) {
+  const url = `https://seifsoliman.me/project?id=${p.id}`;
+  const title = `${p.title} | Seif Soliman (byseif21)`;
+  const desc = (p.description || p.longDescription || '').slice(0, 300);
+  const image = /^https?:\/\//.test(p.image || '')
+    ? p.image
+    : `https://seifsoliman.me${asset(p.image)}`;
+  const set = (selector, attr, value) =>
+    document.head.querySelector(selector)?.setAttribute(attr, value);
 
   document.title = title;
-  setMeta('meta[name="description"]', 'content', desc);
-  setMeta('link[rel="canonical"]', 'href', url);
-  setMeta('meta[property="og:title"]', 'content', title);
-  setMeta('meta[property="og:description"]', 'content', desc);
-  setMeta('meta[property="og:image"]', 'content', image);
-  setMeta('meta[name="twitter:image"]', 'content', image);
-  // add og:url if missing
-  let ogUrl = document.head.querySelector('meta[property="og:url"]');
-  if (!ogUrl) {
-    ogUrl = document.createElement('meta');
-    ogUrl.setAttribute('property', 'og:url');
-    document.head.appendChild(ogUrl);
-  }
-  ogUrl.setAttribute('content', url);
+  set('meta[name="description"]', 'content', desc);
+  set('link[rel="canonical"]', 'href', url);
+  set('meta[property="og:title"]', 'content', title);
+  set('meta[property="og:description"]', 'content', desc);
+  set('meta[property="og:image"]', 'content', image);
+  set('meta[name="twitter:image"]', 'content', image);
+  const og = document.createElement('meta');
+  og.setAttribute('property', 'og:url');
+  og.content = url;
+  document.head.appendChild(og);
 
-  // Per-project structured data
-  const ld = {
+  const ld = document.createElement('script');
+  ld.type = 'application/ld+json';
+  ld.textContent = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
-    name: project.title,
+    name: p.title,
     description: desc,
     url,
     image,
-    dateCreated: project.year ? String(project.year) : undefined,
-    keywords: (project.techStack || []).join(', '),
+    dateCreated: p.start || String(p.year),
+    keywords: (p.techStack || []).join(', '),
     author: { '@type': 'Person', name: 'Seif Soliman Mohammed', url: 'https://seifsoliman.me/' },
-  };
-  const script = document.createElement('script');
-  script.type = 'application/ld+json';
-  script.textContent = JSON.stringify(ld);
-  document.head.appendChild(script);
+  });
+  document.head.appendChild(ld);
 }
 
-function renderProject(project) {
-  updateSeo(project);
+function linkButtons(p) {
+  const real = (u) => u && u !== '#' && !u.startsWith('javascript:');
+  const demoHosts = ['github.io', 'netlify.app', 'vercel.app', 'herokuapp.com'];
+  const out = [];
+  if (real(p.link)) {
+    const demo = demoHosts.some((d) => p.link.includes(d));
+    out.push(
+      `<a class="pill" href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">${demo ? 'Live demo' : 'Visit site'} <span aria-hidden="true">&nearr;</span></a>`
+    );
+  }
+  if (real(p.github)) {
+    out.push(
+      `<a class="ghost" href="${esc(p.github)}" target="_blank" rel="noopener noreferrer">Source on GitHub <span aria-hidden="true">&nearr;</span></a>`
+    );
+  }
+  return out.join('');
+}
 
-  // Hero
-  const img = document.getElementById('project-img');
-  img.src = assetUrl(project.image);
-  img.alt = project.title;
-  document.getElementById('project-breadcrumb-title').textContent = project.title;
+function renderMedia(p) {
+  const box = $('media');
+  const alt = esc(short(p));
+  if (p.video && !reduce) {
+    box.innerHTML = `<video src="${asset(p.video)}" poster="${asset(p.image)}" autoplay muted loop playsinline aria-label="${alt} screen recording"></video>`;
+  } else {
+    box.innerHTML = `<img src="${asset(p.image)}" alt="${alt}" />`;
+  }
+}
 
-  // Meta row: status, year, role
-  const metaRow = document.getElementById('project-meta-row');
-  let metaHTML = '';
-  if (project.status) metaHTML += statusBadge(project.status);
-  if (project.year)
-    metaHTML += `<span class="badge badge-year"><i class="fas fa-calendar-alt"></i> ${project.year}</span>`;
-  if (project.role)
-    metaHTML += `<span class="badge badge-role"><i class="fas fa-user-cog"></i> ${project.role}</span>`;
-  metaRow.innerHTML = metaHTML;
-
-  // Title
-  document.getElementById('project-title').textContent = project.title;
-
-  // Tech stack
-  document.getElementById('project-tech-stack').innerHTML = (project.techStack || [])
-    .map((t) => `<span>${t}</span>`)
+function renderFacts(p) {
+  const rows = [
+    ['Made for', p.madeFor],
+    ['Role', p.role],
+    ['Type', p.type],
+    ['When', period(p) || p.year],
+    ['Time spent', p.duration],
+    ['Team', p.team],
+    ['Status', p.status],
+  ].filter(([, v]) => v);
+  $('facts').innerHTML = rows
+    .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`)
     .join('');
+}
 
-  // Description: prefer longDescription, render each paragraph separately
-  const descEl = document.getElementById('project-description');
-  descEl.innerHTML = '';
-  const descText = project.longDescription || project.description || '';
-  descText
+function renderBody(p) {
+  $('about').innerHTML = String(p.longDescription || p.description || '')
     .split(/\n\s*\n/)
-    .map((para) => para.trim())
+    .map((t) => t.trim())
     .filter(Boolean)
-    .forEach((para) => {
-      const p = document.createElement('p');
-      p.textContent = para;
-      descEl.appendChild(p);
-    });
-
-  // Features
-  if (project.features && project.features.length) {
-    const featuresSection = document.getElementById('project-features-section');
-    const featuresList = document.getElementById('project-features');
-    featuresList.innerHTML = project.features.map((f) => `<li>${f}</li>`).join('');
-    featuresSection.style.display = '';
+    .map((t) => `<p>${esc(t)}</p>`)
+    .join('');
+  if (p.features?.length) {
+    $('features').innerHTML = p.features.map((f) => `<li>${esc(f)}</li>`).join('');
+    $('features-box').hidden = false;
   }
+  $('tools').innerHTML = (p.techStack || [])
+    .map((t) => `<li><a href="/?tool=${encodeURIComponent(norm(t))}#work">${esc(t)}</a></li>`)
+    .join('');
+  $('tools-box').hidden = !p.techStack?.length;
+}
 
-  // Info card — type, duration, team, tech count (not duplicating the badges)
-  const infoRows = [
-    project.type && ['fa-layer-group', 'Type', project.type],
-    project.duration && ['fa-clock', 'Dev Time', project.duration],
-    project.team && ['fa-users', 'Team', project.team],
-    project.techStack?.length && ['fa-code', 'Technologies', `${project.techStack.length} tools`],
-  ].filter(Boolean);
+function renderMore(prev, next) {
+  const link = (p, label) =>
+    p
+      ? `<a href="/project?id=${p.id}" class="${label === 'Previous' ? 'prev' : 'next'}"><span>${label}</span><strong>${esc(short(p))}</strong></a>`
+      : '<span></span>';
+  $('more').innerHTML = link(prev, 'Previous') + link(next, 'Next');
+}
 
-  if (infoRows.length) {
-    document.getElementById('project-info-card').innerHTML = infoRows
-      .map(
-        ([icon, label, value]) => `
-        <div class="info-row">
-          <span class="info-label"><i class="fas ${icon}"></i> ${label}</span>
-          <span class="info-value">${value}</span>
-        </div>`
-      )
-      .join('');
-  }
+function setupViewer(shots, title) {
+  const box = $('shots');
+  box.innerHTML = shots
+    .map(
+      (src, i) =>
+        `<button type="button" data-i="${i}" aria-label="Open screenshot ${i + 1} of ${shots.length}"><img src="${asset(src)}" alt="${esc(title)} screenshot ${i + 1}" loading="lazy" /></button>`
+    )
+    .join('');
+  $('shots-box').hidden = false;
 
-  // Action buttons
-  const demoDomains = ['github.io', 'netlify.app', 'vercel.app', 'herokuapp.com'];
-  const hasLink = project.link && project.link !== '#' && !project.link.startsWith('javascript:');
-  const isDemo = hasLink && demoDomains.some((d) => project.link.includes(d));
-
-  let buttonsHTML = '';
-  if (hasLink) {
-    buttonsHTML += `<a href="${project.link}" class="btn-project btn-primary" target="_blank" rel="noopener noreferrer">
-      <i class="fas fa-external-link-alt"></i> ${isDemo ? 'Live Demo' : 'Visit Site'}
-    </a>`;
-  }
-  if (project.github) {
-    buttonsHTML += `<a href="${project.github}" class="btn-project btn-secondary" target="_blank" rel="noopener noreferrer">
-      <i class="fab fa-github"></i> View on GitHub
-    </a>`;
-  }
-  buttonsHTML += `<a href="/#portfolio" class="btn-ghost"><i class="fas fa-arrow-left"></i> Back to Projects</a>`;
-
-  const actionsEl = document.getElementById('project-actions');
-  actionsEl.innerHTML = buttonsHTML;
-  actionsEl.querySelectorAll('a[href]').forEach(window._attachTransition);
-
-  // Screenshots gallery
-  const shots = (project.screenshots || []).filter(Boolean);
-  if (shots.length) {
-    const gallerySection = document.getElementById('project-gallery-section');
-    const gallery = document.getElementById('project-gallery');
-    gallery.innerHTML = shots
-      .map(
-        (src, i) => `
-        <div class="gallery-thumb" data-index="${i}">
-          <img src="${assetUrl(src)}" alt="${project.title} screenshot ${i + 1}" loading="lazy" />
-        </div>`
-      )
-      .join('');
-    gallerySection.style.display = '';
-    setupLightbox(shots.map(assetUrl));
-  }
-
-  // Show content
-  document.getElementById('project-detail').style.display = '';
-  requestAnimationFrame(() => {
-    document.getElementById('project-main').classList.add('visible');
+  const viewer = $('viewer');
+  const img = $('viewer-img');
+  let i = 0;
+  const show = (n) => {
+    i = (n + shots.length) % shots.length;
+    img.src = asset(shots[i]);
+    img.alt = `${title} screenshot ${i + 1}`;
+  };
+  box.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    show(Number(b.dataset.i));
+    viewer.showModal();
+  });
+  $('viewer-close').addEventListener('click', () => viewer.close());
+  $('viewer-prev').addEventListener('click', () => show(i - 1));
+  $('viewer-next').addEventListener('click', () => show(i + 1));
+  viewer.addEventListener('click', (e) => {
+    if (e.target === viewer) viewer.close();
+  });
+  viewer.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(i - 1);
+    if (e.key === 'ArrowRight') show(i + 1);
   });
 }
 
-function setupLightbox(shots) {
-  let current = 0;
-  const lb = document.getElementById('lightbox');
-  const lbImg = document.getElementById('lightbox-img');
-
-  function open(index) {
-    current = index;
-    lbImg.src = shots[current];
-    lb.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function close() {
-    lb.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  function prev() {
-    open((current - 1 + shots.length) % shots.length);
-  }
-  function next() {
-    open((current + 1) % shots.length);
-  }
-
-  document.getElementById('project-gallery').addEventListener('click', (e) => {
-    const thumb = e.target.closest('.gallery-thumb');
-    if (thumb) open(Number(thumb.dataset.index));
-  });
-
-  document.getElementById('lightbox-close').addEventListener('click', close);
-  document.getElementById('lightbox-prev').addEventListener('click', prev);
-  document.getElementById('lightbox-next').addEventListener('click', next);
-
-  lb.addEventListener('click', (e) => {
-    if (e.target === lb) close();
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (!lb.classList.contains('open')) return;
-    if (e.key === 'Escape') close();
-    if (e.key === 'ArrowLeft') prev();
-    if (e.key === 'ArrowRight') next();
-  });
+function render(p, before, after) {
+  updateSeo(p);
+  const [name, ...rest] = p.title.split(' - ');
+  $('crumb').textContent = name;
+  $('title').textContent = name;
+  $('sub').textContent = rest.join(' - ') || p.type || '';
+  $('links').innerHTML = linkButtons(p);
+  renderMedia(p);
+  renderFacts(p);
+  renderBody(p);
+  const shots = (p.screenshots || []).filter(Boolean);
+  if (shots.length) setupViewer(shots, name);
+  renderMore(before, after);
+  $('detail').hidden = false;
+  reveal('.p-facts div, .p-about, .p-features, .p-tools h2, .p-tools li, .p-shots, .p-more a');
 }
 
-function showNotFound() {
-  document.getElementById('project-not-found').style.display = '';
-  requestAnimationFrame(() => {
-    document.getElementById('project-main').classList.add('visible');
-  });
-}
-
-initSiteHeader();
-
-loadProject();
+load();

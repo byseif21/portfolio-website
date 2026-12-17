@@ -10,6 +10,13 @@ backend:
 
 local_backend: true
 
+# Every image and file picker in the admin opens Cloudinary.
+media_library:
+  name: cloudinary
+  config:
+    cloud_name: szbnwqtm
+    api_key: '845629829726124'
+
 media_folder: public/img
 public_folder: /img
 
@@ -102,6 +109,33 @@ collections:
               - { name: role, label: Role, widget: string }
               - { name: type, label: Type, widget: string }
               - { name: duration, label: Duration, widget: string }
+              - {
+                  name: start,
+                  label: Start date,
+                  widget: string,
+                  required: false,
+                  hint: 'Optional. YYYY-MM, or YYYY-MM-DD when you know the day, for example 2025-03-20. Used to draw the project on the career map.',
+                }
+              - {
+                  name: end,
+                  label: End date,
+                  widget: string,
+                  required: false,
+                  hint: 'Optional. YYYY-MM or YYYY-MM-DD, or the word present if still going. If empty, the duration field is used.',
+                }
+              - {
+                  name: madeFor,
+                  label: Made for,
+                  widget: string,
+                  required: false,
+                  hint: 'Optional. Why you built it, for example Freelance client work, Open-source contribution, Graduation project or Personal practice. Shown on the project page.',
+                }
+              - name: employer
+                label: Built during (roles)
+                widget: list
+                required: false
+                hint: 'Optional. Add each organization exactly as written in Experience, for example Freelance. The project lights up when that role is hovered on the map.'
+                field: { name: organization, label: Organization, widget: string }
               - { name: team, label: Team, widget: string }
 
   - name: certificates
@@ -161,3 +195,197 @@ collections:
                   public_folder: '/img/TechStack',
                   hint: 'SVG recommended.',
                 }
+
+  - name: site
+    label: Site settings
+    description: Your name, bio, photo, email, links and how tools are grouped.
+    files:
+      - name: profile
+        label: Profile and links
+        file: public/data/site.json
+        format: json
+        fields:
+          - { name: name, label: Name, widget: string }
+          - { name: tagline, label: 'Tagline (home page, under the name)', widget: string }
+          - { name: lead, label: 'About, first paragraph', widget: text }
+          - { name: about, label: 'About, second paragraph', widget: text }
+          - { name: email, label: Contact email, widget: string }
+          - {
+              name: photo,
+              label: Profile photo,
+              widget: image,
+              media_folder: '/public/img',
+              public_folder: '/img',
+              hint: 'Square, about 600x600.',
+            }
+          - {
+              name: startYear,
+              label: Year you started (for the years counter),
+              widget: number,
+              value_type: int,
+            }
+          - name: socials
+            label: Social links
+            widget: list
+            summary: '{{fields.label}}'
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: url, label: URL, widget: string }
+          - name: education
+            label: Education (CV page)
+            widget: list
+            required: false
+            summary: '{{fields.degree}}'
+            fields:
+              - { name: degree, label: Degree, widget: string }
+              - { name: school, label: School, widget: string, required: false }
+              - { name: years, label: Years (e.g. 2019 – 2026), widget: string, required: false }
+          - name: languages
+            label: Languages (CV page)
+            widget: list
+            required: false
+            summary: '{{fields.name}} · {{fields.level}}'
+            fields:
+              - { name: name, label: Language, widget: string }
+              - { name: level, label: 'Level (Native, C2, C1, B2, B1, A2 or A1)', widget: string }
+          - name: hobbies
+            label: Outside the code (CV page)
+            widget: list
+            required: false
+            summary: '{{fields.name}}'
+            fields:
+              - { name: name, label: Hobby, widget: string }
+              - name: groups
+                label: Hover words
+                widget: list
+                required: false
+                summary: '{{fields.phrase}}'
+                hint: 'Each one is a word or phrase from the hobby above. Hovering it shows its cards.'
+                fields:
+                  - { name: phrase, label: Words in the hobby to hover, widget: string }
+                  - {
+                      name: title,
+                      label: Small heading when opened,
+                      widget: string,
+                      required: false,
+                      hint: 'Shown above the cards when the row is opened, like: Some movies I love. Cards with their own Section keep that heading instead.',
+                    }
+                  - name: items
+                    label: Cards
+                    widget: list
+                    summary: '{{fields.label}}'
+                    fields:
+                      - { name: label, label: Text on the card, widget: string }
+                      - { name: note, label: Small text under it, widget: string, required: false }
+                      - {
+                          name: credit,
+                          label: Photo credit,
+                          widget: string,
+                          required: false,
+                          hint: 'For free-licence photos, like: Jane Doe, CC BY 2.0. Shown as a small line under the opened row.',
+                        }
+                      - {
+                          name: creditUrl,
+                          label: Photo credit link,
+                          widget: string,
+                          required: false,
+                        }
+                      - {
+                          name: shape,
+                          label: Card shape,
+                          widget: select,
+                          options: [portrait, square, poster],
+                          default: portrait,
+                          required: false,
+                          hint: 'Square for album covers, poster for film posters, so nothing is cut off.',
+                        }
+                      - {
+                          name: section,
+                          label: Section,
+                          widget: string,
+                          required: false,
+                          hint: 'Cards with the same section sit together under that heading, in the order of this list. Type it exactly like the others, such as Artists, Bands or Favourite albums. A card with no section is shown after all the sections, wherever it is in the list. Hover ignores sections.',
+                        }
+                      - name: audio
+                        label: Audio track
+                        widget: file
+                        required: false
+                        hint: 'For tracks you made. Upload the whole track. Only the part between start and end plays.'
+                      - {
+                          name: start,
+                          label: Audio starts at (seconds),
+                          widget: number,
+                          value_type: float,
+                          min: 0,
+                          required: false,
+                        }
+                      - {
+                          name: end,
+                          label: Audio stops at (seconds),
+                          widget: number,
+                          value_type: float,
+                          min: 0,
+                          required: false,
+                          hint: 'Leave empty to play 20 seconds from the start.',
+                        }
+                      - name: image
+                        label: Image
+                        widget: image
+                        required: false
+                        hint: 'Optional. Without one the card is a colour tile with the text.'
+          - name: layers
+            label: Tool groups
+            widget: list
+            summary: '{{fields.name}}'
+            hint: 'Tools not listed in any group go into the last group.'
+            fields:
+              - { name: name, label: Group name, widget: string }
+              - name: tools
+                label: Tools
+                widget: list
+                required: false
+                field: { name: tool, label: Tool, widget: string }
+
+  - name: experience
+    label: Experience
+    description: Jobs and internships shown on the home page and the CV.
+    files:
+      - name: experience
+        label: Experience
+        file: public/data/experience.json
+        format: json
+        fields:
+          - name: items
+            label: Roles
+            label_singular: Role
+            widget: list
+            summary: '{{fields.role}} · {{fields.period}}'
+            fields:
+              - { name: period, label: Period (e.g. Feb 2025 – Present), widget: string }
+              - { name: role, label: Role, widget: string }
+              - { name: organization, label: Organization, widget: string }
+              - { name: location, label: Location, widget: string, required: false }
+              - {
+                  name: story,
+                  label: My story (shown on the CV page,
+                  blank lines make paragraphs),
+                  widget: text,
+                  required: false,
+                }
+              - name: projects
+                label: What I worked on
+                widget: list
+                summary: '{{fields.title}}'
+                fields:
+                  - { name: title, label: Title, widget: string }
+                  - { name: description, label: Description, widget: text }
+                  - name: achievements
+                    label: Achievements
+                    widget: list
+                    required: false
+                    field: { name: achievement, label: Achievement, widget: string }
+                  - name: skills
+                    label: Skills
+                    widget: list
+                    required: false
+                    field: { name: skill, label: Skill, widget: string }

@@ -8,9 +8,14 @@
   status = 200
 
 [[redirects]]
-  from = "/cv"
-  to = "/html/cv.html"
+  from = "/about"
+  to = "/html/about.html"
   status = 200
+
+[[redirects]]
+  from = "/cv"
+  to = "/about"
+  status = 301
 
 [[redirects]]
   from = "/project"
