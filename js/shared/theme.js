@@ -14,6 +14,10 @@ export function initTheme() {
     document
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute('content', isDark() ? '#111114' : '#e3e1dc');
+    // the tab icon follows the site theme, not the browser one.
+    document.getElementById('favicon').href = isDark()
+      ? '/img/icon-dark.png'
+      : '/img/icon-light.png';
   }
   themeBtn.addEventListener('click', () => {
     root.dataset.theme = isDark() ? 'light' : 'dark';
