@@ -106,7 +106,7 @@ export function initTicker() {
     last = scrollY;
     boost += (1 + Math.min(d / 6, 8) - boost) * 0.08;
     const a = track.getAnimations()[0];
-    if (a) a.playbackRate = boost;
+    if (a && !a.pending) a.playbackRate = boost;
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
