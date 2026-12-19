@@ -28,15 +28,29 @@ addEventListener(
   { passive: true }
 );
 
+let hovering = 0;
+
 export function attachPeek(el, src, { doc = false, enabled = () => true } = {}) {
-  el.addEventListener('mouseenter', () => {
+  el.addEventListener('mouseenter', async () => {
     if (!enabled()) return;
+    const mine = ++hovering;
+    const url = src();
+    if (peek.getAttribute('src') !== url) {
+      peek.classList.remove('on');
+      peek.src = url;
+    }
+    await peek.decode().catch(() => {});
+    if (mine !== hovering) return;
     peek.classList.toggle('doc', doc);
     peek.hidden = false;
-    peek.src = src();
-    requestAnimationFrame(() => peek.classList.add('on'));
+    requestAnimationFrame(() => {
+      if (mine === hovering) peek.classList.add('on');
+    });
   });
-  el.addEventListener('mouseleave', () => peek.classList.remove('on'));
+  el.addEventListener('mouseleave', () => {
+    hovering++;
+    peek.classList.remove('on');
+  });
   el.addEventListener('mousemove', (e) => {
     peek.style.left = e.clientX + 'px';
     peek.style.top = e.clientY + 'px';

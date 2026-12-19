@@ -1,6 +1,7 @@
 import { $, asset, canHover, esc, reduce, short } from './util.js';
 import { state } from './state.js';
 import { attachPeek, peek } from './peek.js';
+import { smooth } from '../shared/smooth.js';
 
 const list = $('works');
 
@@ -97,7 +98,17 @@ function setView(v) {
 export function showTool(tool, { toggle = false } = {}) {
   state.active = toggle && state.active === tool ? null : tool;
   applyFilter(true);
-  if (state.active) $('work').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  if (state.active) toWork();
+}
+
+// filtering shortens the page above the reader, so lenis has to be resynced before it glides up.
+function toWork() {
+  const work = $('work');
+  const lenis = smooth.lenis;
+  if (!lenis) return work.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  const gap = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  lenis.scrollTo(scrollY, { immediate: true });
+  lenis.scrollTo(work.getBoundingClientRect().top + scrollY - gap, { duration: 1.1 });
 }
 
 export function initWork() {
