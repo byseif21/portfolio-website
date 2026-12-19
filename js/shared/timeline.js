@@ -1,6 +1,7 @@
 import { esc } from './text.js';
 import { isWide, reduce } from '../home/util.js';
 
+const MID = 0.55;
 const plain = (s) => `<span>${esc(s)}</span>`;
 
 const skillsOf = (e) => [...new Set((e.projects || []).flatMap((p) => p.skills || []))];
@@ -44,15 +45,42 @@ export function renderTimeline(xp, items, { skill = plain, onSkill, story = fals
   // skill pills live in the cloned panel markup, so one listener on the panel covers them.
   let current = -1;
   let swapTimer = 0;
-  const paint = (i) => {
+  const panelHtml = (i) => {
     const r = items[i];
-    panel.innerHTML = `<p class="pn">${esc(r.period)}</p><h3>${esc(r.role)}</h3><p class="po">${esc(r.organization)}${r.location ? ', ' + esc(r.location) : ''}</p>${rows[i].querySelector('.body').innerHTML}`;
+    return `<p class="pn">${esc(r.period)}</p><h3>${esc(r.role)}</h3><p class="po">${esc(r.organization)}${r.location ? ', ' + esc(r.location) : ''}</p>${rows[i].querySelector('.body').innerHTML}`;
+  };
+  const heights = [];
+  const paint = (i) => {
+    panel.innerHTML = panelHtml(i);
     // under the role heading in the panel these are real level 4s; in the list they follow the section title.
     panel.querySelectorAll('h4').forEach((h) => h.removeAttribute('aria-level'));
     [...panel.children].forEach((el, k) => el.style.setProperty('--k', k));
+    if (heights.length) panel.style.setProperty('--xp-h', heights[i] + 'px');
     panel.classList.remove('swap', 'out');
     void panel.offsetWidth;
     panel.classList.add('swap');
+  };
+  const fit = () => {
+    heights.length = 0;
+    rows[0].style.minHeight = '';
+    panel.style.removeProperty('--xp-h');
+    if (story || !isWide()) return;
+    const probe = panel.cloneNode(false);
+    probe.removeAttribute('aria-live');
+    probe.className = 'xp-panel';
+    probe.style.cssText = `position:absolute;visibility:hidden;grid-area:auto;width:${panel.offsetWidth}px`;
+    xp.appendChild(probe);
+    items.forEach((_, i) => {
+      probe.innerHTML = panelHtml(i);
+      heights.push(probe.offsetHeight);
+    });
+    probe.remove();
+    panel.style.setProperty('--xp-h', heights[0] + 'px');
+    const stuckAt = parseFloat(getComputedStyle(panel).top);
+    const dotBelowTop = dots[0].getBoundingClientRect().top - xp.getBoundingClientRect().top;
+    const base = parseFloat(getComputedStyle(rows[0]).minHeight);
+    rows[0].style.minHeight = base + Math.max(0, innerHeight * MID - dotBelowTop - stuckAt) + 'px';
+    panel.style.setProperty('--xp-h', heights[Math.max(current, 0)] + 'px');
   };
   const show = (i) => {
     if (i === current) return;
@@ -79,7 +107,7 @@ export function renderTimeline(xp, items, { skill = plain, onSkill, story = fals
   const auto = new Set();
   const update = () => {
     const r = xp.getBoundingClientRect();
-    const mid = innerHeight * 0.55;
+    const mid = innerHeight * MID;
     // the rail ends at the last role, not at the bottom of the empty space below it.
     const end = dots[dots.length - 1].getBoundingClientRect().top - r.top + 6;
     rail.style.height = end + 'px';
@@ -100,8 +128,13 @@ export function renderTimeline(xp, items, { skill = plain, onSkill, story = fals
       show(last);
     }
   };
+  const layout = () => {
+    fit();
+    update();
+  };
   addEventListener('scroll', update, { passive: true });
-  addEventListener('resize', update);
+  addEventListener('resize', layout);
   xp.addEventListener('toggle', update, true);
-  update();
+  document.fonts?.ready.then(layout);
+  layout();
 }

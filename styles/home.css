@@ -1385,7 +1385,7 @@ textarea:focus-visible {
     grid-column: 2;
     grid-row: 1 / span 20;
     position: sticky;
-    top: 22vh;
+    top: min(22vh, calc(100vh - var(--xp-h, 0px) - 1.5rem));
     align-self: start;
     border-top: 2px solid var(--fg);
     padding-top: 1.2rem;
