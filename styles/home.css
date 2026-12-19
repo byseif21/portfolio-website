@@ -1156,6 +1156,8 @@ textarea:focus-visible {
   }
   .portrait {
     max-width: 16rem;
+    height: auto;
+    aspect-ratio: 4 / 5;
   }
   .xp summary {
     grid-template-columns: 1fr auto;
