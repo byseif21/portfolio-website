@@ -1,6 +1,6 @@
 import { $, asset, canHover, esc, reduce, short } from './util.js';
 import { state } from './state.js';
-import { attachPeek, peek } from './peek.js';
+import { attachPeek, hover, peek } from './peek.js';
 import { smooth } from '../shared/smooth.js';
 
 const list = $('works');
@@ -74,8 +74,7 @@ export function renderWork() {
         a.classList.remove('playing');
         v.pause();
       };
-      a.addEventListener('mouseenter', play);
-      a.addEventListener('mouseleave', stop);
+      hover(a, play, stop);
       a.addEventListener('focus', play);
       a.addEventListener('blur', stop);
     }

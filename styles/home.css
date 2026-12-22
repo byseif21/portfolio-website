@@ -502,7 +502,7 @@ h2 {
   text-decoration: none;
   transition: padding 0.25s;
 }
-.work a:hover,
+.work a.hot,
 .work a:focus-visible {
   padding-left: 1rem;
 }
@@ -526,12 +526,12 @@ h2 {
   text-align: right;
   transition: transform 0.25s;
 }
-.work a:hover .t,
+.work a.hot .t,
 .work a:focus-visible .t,
-.work a:hover .ar {
+.work a.hot .ar {
   color: var(--sig);
 }
-.work a:hover .ar {
+.work a.hot .ar {
   transform: translateX(0.3rem);
 }
 .work.off {
@@ -629,7 +629,7 @@ h2 {
   font-weight: 400;
   font-size: 0.95rem;
 }
-.works.grid a:hover .shot {
+.works.grid a.hot .shot {
   outline: 3px solid var(--sig);
 }
 
@@ -838,7 +838,7 @@ h2 {
   font-weight: 700;
   white-space: nowrap;
 }
-.cert:hover strong,
+.cert.hot strong,
 .cert:focus-visible strong {
   color: var(--sig);
 }
@@ -1695,7 +1695,7 @@ textarea:focus-visible {
 }
 .link:hover,
 .link:focus-visible,
-.cert:hover em,
+.cert.hot em,
 .cert:focus-visible em,
 .copy:hover,
 .copy:focus-visible,
