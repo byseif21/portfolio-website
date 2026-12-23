@@ -15,6 +15,9 @@ export function buildSitemap() {
     url('/', '1.0'),
     url('/about', '0.8'),
     ...projects.map((p) => url(`/project?id=${p.id}`, '0.7')),
+    ...projects
+      .filter((p) => p.section === 'Both')
+      .map((p) => url(`/project?id=${p.id}&amp;side=hardware`, '0.7')),
     '</urlset>',
     '',
   ].join('\n');

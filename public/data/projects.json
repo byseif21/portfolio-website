@@ -126,33 +126,61 @@
       "team": "Solo"
     },
     {
-      "longDescription": "MedLens combines augmented reality with medical data management. The system uses facial recognition to identify a patient in real time and shows their key health information, like allergies, medication history and emergency contacts, in AR glasses worn by healthcare staff. The web platform manages patient profiles, recognition events and medical records, with a Python/FastAPI backend running the AI inference and Supabase storing the data.",
+      "longDescription": "MedLens is for the moment when a patient can't tell you who they are. It looks at their face, finds them, and opens their record with their blood type, allergies, conditions, medication and who to call.\n\nWhen someone signs up, the app asks for five photos of their face: front, left, right, up and down. The server turns them into one set of numbers and saves it with their record. Every new photo goes through the same steps and gets compared with everyone who is registered. If nobody is close enough, the app says it doesn't know the person.\n\nI built the web app, the server and the database behind it. When the glasses find someone, the app opens that person's record by itself.",
       "start": "2025-11-13",
       "github": "",
-      "screenshots": [],
-      "techStack": ["React", "Python", "FastAPI", "Supabase"],
+      "screenshots": [
+        "https://res.cloudinary.com/szbnwqtm/image/upload/f_auto,q_auto/v1798055015/portfolio/projects/medlens/app/1-recognized.webp",
+        "https://res.cloudinary.com/szbnwqtm/image/upload/f_auto,q_auto/v1798055015/portfolio/projects/medlens/app/2-privacy.webp",
+        "https://res.cloudinary.com/szbnwqtm/image/upload/f_auto,q_auto/v1798055017/portfolio/projects/medlens/app/3-face-id.webp"
+      ],
+      "techStack": ["React", "Python", "FastAPI", "OpenCV", "Supabase"],
       "status": "Live",
       "duration": "~9 months",
       "madeFor": "Graduation project",
       "role": "Full-Stack Developer",
-      "title": "MedLens - Medical AR Glasses System",
-      "type": "AI / Healthcare System",
+      "title": "MedLens - Patient Face Recognition",
+      "type": "AI / Healthcare",
       "link": "https://medlens.live",
       "video": "https://res.cloudinary.com/szbnwqtm/video/upload/v1797450031/portfolio/projects/MedLens.mp4",
       "end": "2026-08",
       "id": 8,
       "image": "https://res.cloudinary.com/szbnwqtm/image/upload/f_auto,q_auto/v1797450025/portfolio/projects/MedLens.png",
-      "description": "A medical facial recognition system that shows patient information, like allergies and medication history, in AR glasses. Meant to help reduce medication errors.",
+      "description": "A web app that finds a patient by their face and opens their medical record. The photo can come from the MedLens glasses, a webcam or an upload.",
       "year": 2025,
       "features": [
-        "Real-time facial recognition for patient identification",
-        "AR overlay of critical patient health data",
-        "Patient profile and medical record management",
-        "Python/FastAPI inference pipeline for face recognition",
-        "Patient data stored in Supabase",
-        "Meant to help reduce medication errors in clinical settings"
+        "Asks for another photo if the face is blurry, too far away, or not the only one in the picture",
+        "Critical patients are marked in red as soon as they are found",
+        "You can sign in with your face, then confirm with your password",
+        "Everyone picks what other users can see about them, like their age or phone number",
+        "Family members can link their accounts, once the other person accepts"
       ],
-      "team": "Team of 3"
+      "section": "Both",
+      "hardware": {
+        "title": "MedLens Glasses - Patient Info in Front of Your Eye",
+        "type": "Hardware / Wearable",
+        "role": "Firmware Developer",
+        "status": "",
+        "link": "",
+        "description": "3D printed glasses with a camera, a small display and a hand sensor. Wave at them and they show you who you are looking at.",
+        "longDescription": "These are the glasses that go with the MedLens app. The frame is 3D printed, and an ESP32 board on it runs the camera, a 128x64 display and an infrared sensor on the side.\n\nYou wave a hand past the sensor and the glasses start a scan. The board doesn't recognise the face itself. The photo goes over Wi-Fi to the server, and the answer comes back to the display: the name, the blood type, and an allergy if there is one. For a critical patient the text blinks faster.\n\nI wrote the firmware in C++, and helped with the wiring and the design. The first time you turn the glasses on, they open their own Wi-Fi network. You join it from your phone, choose your real Wi-Fi, and they remember it from then on.",
+        "features": [
+          "Waits five seconds between scans, so one wave doesn't count twice",
+          "Tells you what went wrong on the display: no face, hold still, or too many faces",
+          "Works on the same Wi-Fi as the app, or over the internet",
+          "The Wi-Fi can be reset from the app when you move somewhere else"
+        ],
+        "techStack": ["ESP32", "C++", "OLED Display", "3D Printing"],
+        "image": "https://res.cloudinary.com/szbnwqtm/image/upload/f_auto,q_auto/v1798055017/portfolio/projects/medlens/cover.webp",
+        "video": "https://res.cloudinary.com/szbnwqtm/video/upload/v1798055018/portfolio/projects/medlens/preview.mp4",
+        "screenshots": [
+          "https://res.cloudinary.com/szbnwqtm/image/upload/f_auto,q_auto/v1798055020/portfolio/projects/medlens/1-match-found.webp",
+          "https://res.cloudinary.com/szbnwqtm/image/upload/f_auto,q_auto/v1798055020/portfolio/projects/medlens/2-display-and-camera.webp",
+          "https://res.cloudinary.com/szbnwqtm/image/upload/f_auto,q_auto/v1798055021/portfolio/projects/medlens/3-hand-sensor.webp",
+          "https://res.cloudinary.com/szbnwqtm/image/upload/f_auto,q_auto/v1798055022/portfolio/projects/medlens/4-frame-front.webp",
+          "https://res.cloudinary.com/szbnwqtm/image/upload/f_auto,q_auto/v1798055022/portfolio/projects/medlens/5-frame-back.webp"
+        ]
+      }
     },
     {
       "longDescription": "My portfolio, rebuilt from scratch with no framework: plain JavaScript, HTML and CSS bundled with Vite. The home page is a scroll-driven career road, and the projects can be filtered by the tools used on them. All the content lives in JSON files that I edit through Decap CMS, so changing a project or a photo doesn't mean touching code.",
@@ -465,6 +493,42 @@
         "Admin dashboard for content management"
       ],
       "team": "Solo"
+    },
+    {
+      "longDescription": "The phone plugs into the transmitter with a normal headphone jack. An amplifier drives the laser with the music, so the beam gets brighter and dimmer with the sound, too fast for the eye to notice.\n\nOn the other side a small solar panel catches the beam and turns the light back into a voltage. A second amplifier makes that strong enough for the speaker. Move the laser off the panel and the music stops.\n\nIt started as two breadboards on the floor, using a well-known audio amplifier circuit, and ended up in a box with the panel and the speaker on the front.",
+      "start": "2024-12-04",
+      "github": "",
+      "screenshots": [
+        "https://res.cloudinary.com/szbnwqtm/image/upload/f_auto,q_auto/v1798055023/portfolio/projects/laser-speaker/8-working-on-it.webp#bottom",
+        "https://res.cloudinary.com/szbnwqtm/image/upload/f_auto,q_auto/v1798055024/portfolio/projects/laser-speaker/1-receiver.webp",
+        "https://res.cloudinary.com/szbnwqtm/image/upload/f_auto,q_auto/v1798055025/portfolio/projects/laser-speaker/2-transmitter.webp",
+        "https://res.cloudinary.com/szbnwqtm/image/upload/f_auto,q_auto/v1798055025/portfolio/projects/laser-speaker/3-finished-box.webp",
+        "https://res.cloudinary.com/szbnwqtm/image/upload/f_auto,q_auto/v1798055026/portfolio/projects/laser-speaker/4-the-idea.webp",
+        "https://res.cloudinary.com/szbnwqtm/image/upload/f_auto,q_auto/v1798055027/portfolio/projects/laser-speaker/5-how-it-works.webp",
+        "https://res.cloudinary.com/szbnwqtm/image/upload/f_auto,q_auto/v1798055027/portfolio/projects/laser-speaker/6-transmitter-circuit.webp",
+        "https://res.cloudinary.com/szbnwqtm/image/upload/f_auto,q_auto/v1798055028/portfolio/projects/laser-speaker/7-receiver-circuit.webp"
+      ],
+      "techStack": ["LM386", "Laser Diode", "Solar Panel", "Breadboard"],
+      "status": "Archived",
+      "duration": "~2 weeks",
+      "madeFor": "University project",
+      "role": "Circuit Building & Testing",
+      "title": "Laser Speaker - Music Over a Beam of Light",
+      "type": "Hardware",
+      "link": "",
+      "video": "https://res.cloudinary.com/szbnwqtm/video/upload/v1798055029/portfolio/projects/laser-speaker/preview.mp4",
+      "end": "2024-12-17",
+      "id": 16,
+      "image": "https://res.cloudinary.com/szbnwqtm/image/upload/f_auto,q_auto/v1798055030/portfolio/projects/laser-speaker/cover.webp",
+      "description": "A speaker that plays music from a phone with no cable and no Bluetooth. The sound travels on a laser beam.",
+      "year": 2024,
+      "features": [
+        "Plays from anything with a headphone jack",
+        "Transmitter and receiver are separate circuits, each on its own 9V battery",
+        "A knob on each board, to set the laser level and the volume",
+        "All analog, there is no code in it"
+      ],
+      "section": "Hardware"
     }
   ]
 }

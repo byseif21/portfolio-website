@@ -485,9 +485,42 @@ h2 {
 
 /* ---------- Work ---------- */
 .count {
-  margin: 1rem 0 0.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.6rem 2rem;
+  margin: 1rem 0 clamp(1.8rem, 3vw, 3.5rem);
   color: var(--mute);
   min-height: 1.5em;
+}
+.jump {
+  display: flex;
+  gap: 1.6rem;
+  font-weight: 600;
+}
+.jump[hidden] {
+  display: none;
+}
+.jump a {
+  color: var(--fg);
+  text-underline-offset: 0.3em;
+}
+.jump a:hover {
+  color: var(--sig);
+}
+.jump sup {
+  color: var(--mute);
+}
+.group:not([hidden]) + .group {
+  margin-top: clamp(3rem, 6vw, 7rem);
+}
+.group h3 {
+  margin-bottom: 1rem;
+  font-stretch: 70%;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(1.7rem, 3vw, 4.2rem);
+  line-height: 1;
 }
 .clear[hidden] {
   display: none;

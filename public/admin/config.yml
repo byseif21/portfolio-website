@@ -108,6 +108,69 @@ collections:
                 options: [Live, Private, Archived, Open Source]
               - { name: role, label: Role, widget: string }
               - { name: type, label: Type, widget: string }
+              - name: section
+                label: Section
+                widget: select
+                required: false
+                options: [Software, Hardware, Both]
+                hint: 'Where it goes under Selected work. Empty means Software. Both needs the Hardware side filled in below.'
+              - name: hardware
+                label: Hardware side (only for Both)
+                widget: object
+                required: false
+                collapsed: true
+                hint: 'The page and row people see when they open the project from Hardware. The fields above are the software side.'
+                fields:
+                  - { name: title, label: Title, widget: string, required: false }
+                  - { name: type, label: Type, widget: string, required: false }
+                  - { name: role, label: Role, widget: string, required: false }
+                  - { name: status, label: Status, widget: string, required: false }
+                  - { name: link, label: Live link, widget: string, required: false }
+                  - { name: description, label: Short description, widget: text, required: false }
+                  - {
+                      name: longDescription,
+                      label: Long description,
+                      widget: text,
+                      required: false,
+                    }
+                  - name: features
+                    label: Features
+                    widget: list
+                    required: false
+                    field: { name: feature, label: Feature, widget: string }
+                  - name: techStack
+                    label: Tech stack
+                    widget: list
+                    required: false
+                    field: { name: tech, label: Tech, widget: string }
+                  - {
+                      name: image,
+                      label: Hero image,
+                      widget: image,
+                      required: false,
+                      media_folder: '/public/img/projects',
+                      public_folder: '/img/projects',
+                    }
+                  - {
+                      name: video,
+                      label: Hover preview video,
+                      widget: file,
+                      required: false,
+                      media_folder: '/public/img/projects',
+                      public_folder: '/img/projects',
+                    }
+                  - name: screenshots
+                    label: Photos (gallery)
+                    widget: list
+                    required: false
+                    field:
+                      {
+                        name: shot,
+                        label: Photo,
+                        widget: image,
+                        media_folder: '/public/img/projects',
+                        public_folder: '/img/projects',
+                      }
               - { name: duration, label: Duration, widget: string }
               - {
                   name: start,
@@ -136,7 +199,7 @@ collections:
                 required: false
                 hint: 'Optional. Add each organization exactly as written in Experience, for example Freelance. The project lights up when that role is hovered on the map.'
                 field: { name: organization, label: Organization, widget: string }
-              - { name: team, label: Team, widget: string }
+              - { name: team, label: Team, widget: string, required: false }
 
   - name: certificates
     label: Certificates

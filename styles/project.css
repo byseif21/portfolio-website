@@ -202,6 +202,9 @@
   object-fit: cover;
   object-position: top;
 }
+.p-shots img[src$='#bottom'] {
+  object-position: bottom;
+}
 
 /* ---------- Next and previous ---------- */
 .p-more {

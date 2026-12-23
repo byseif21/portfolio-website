@@ -190,11 +190,21 @@
             <button type="button" data-view="grid" aria-pressed="false">Grid</button>
           </div>
         </div>
-        <p class="count">
-          <span id="count" role="status"></span>
-          <button class="clear" id="clear" type="button" hidden>Clear filter</button>
-        </p>
-        <ul class="works" id="works"></ul>
+        <div class="count">
+          <p>
+            <span id="count" role="status"></span>
+            <button class="clear" id="clear" type="button" hidden>Clear filter</button>
+          </p>
+          <nav class="jump" id="jump" aria-label="Kinds of work"></nav>
+        </div>
+        <div class="group" id="software">
+          <h3>Software</h3>
+          <ul class="works" id="works"></ul>
+        </div>
+        <div class="group" id="hardware">
+          <h3>Hardware</h3>
+          <ul class="works" id="hardware-works"></ul>
+        </div>
       </section>
 
       <section class="wrap block" id="about">

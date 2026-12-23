@@ -1,14 +1,19 @@
-import { $, asset, canHover, esc, reduce, short } from './util.js';
+import { $, asset, canHover, esc, norm, reduce, short } from './util.js';
 import { state } from './state.js';
 import { attachPeek, hover, peek } from './peek.js';
+import { inSide, projectUrl, sideOf } from '../shared/sides.js';
 import { smooth } from '../shared/smooth.js';
 
-const list = $('works');
+const groups = [
+  { id: 'software', name: 'Software', list: $('works') },
+  { id: 'hardware', name: 'Hardware', list: $('hardware-works') },
+];
 
 export function applyFilter(animate = false) {
   let shown = 0;
+  const ids = new Set();
   const used = new Set();
-  const items = [...list.querySelectorAll('.work')];
+  const items = [...document.querySelectorAll('#work .work')];
   items.forEach((li) => {
     const stack = li.dataset.stack.split('|');
     const ok = !state.active || stack.includes(state.active);
@@ -29,30 +34,49 @@ export function applyFilter(animate = false) {
           }
         );
       shown++;
+      ids.add(li.dataset.id);
     }
   });
+  groups.forEach((g) => {
+    $(g.id).hidden = !g.list.querySelector('.work:not(.off)');
+  });
+  $('jump').hidden = !!state.active;
   document.querySelectorAll('.node').forEach((b) => {
     const on = b.dataset.tool === state.active;
     b.setAttribute('aria-pressed', String(on));
     b.classList.toggle('dim', !!state.active && !used.has(b.dataset.tool));
   });
   $('count').textContent = state.active
-    ? `${shown} of ${state.projects.length} projects use ${state.active}.`
+    ? `${ids.size} of ${state.projects.length} projects use ${state.active}.`
     : `${state.projects.length} projects. Choose a tool above to narrow them down.`;
   $('clear').hidden = !state.active;
 }
 
 export function renderWork() {
+  $('jump').innerHTML = groups
+    .map(
+      (g) =>
+        `<a href="#${g.id}">${g.name} <sup>${state.projects.filter((p) => inSide(p, g.id)).length}</sup></a>`
+    )
+    .join('');
+  groups.forEach(renderGroup);
+}
+
+function renderGroup({ id, list }) {
+  const isGrid = () => list.classList.contains('grid');
   list.innerHTML = '';
-  state.projects.forEach((p, i) => {
+  const shown = state.projects.filter((p) => inSide(p, id)).map((p) => sideOf(p, id));
+  shown.forEach((p, i) => {
+    const stack = [...new Set(p.techStack.map(norm))];
     const li = document.createElement('li');
     li.className = 'work';
-    li.dataset.stack = p.stack.join('|');
-    li.innerHTML = `<a href="/project?id=${p.id}" aria-label="${esc(short(p))}, ${esc(p.type)}, ${p.year}">
+    li.dataset.stack = stack.join('|');
+    li.dataset.id = p.id;
+    li.innerHTML = `<a href="${projectUrl(p, id)}" aria-label="${esc(short(p))}, ${esc(p.type)}, ${p.year}">
       <span class="n">${String(i + 1).padStart(2, '0')}</span>
       <span class="shot"><img src="${asset(p.image)}" alt="" loading="lazy" /></span>
       <span class="t">${esc(short(p))}</span>
-      <span class="k">${esc(p.stack.slice(0, 3).join(', '))}</span>
+      <span class="k">${esc(stack.slice(0, 3).join(', '))}</span>
       <span class="y">${p.year}</span>
       <span class="ar" aria-hidden="true">&rarr;</span>
     </a>`;
@@ -66,7 +90,7 @@ export function renderWork() {
       v.preload = 'none';
       a.querySelector('.shot').appendChild(v);
       const play = () => {
-        if (!list.classList.contains('grid')) return;
+        if (!isGrid()) return;
         a.classList.add('playing');
         v.play().catch(() => {});
       };
@@ -79,14 +103,14 @@ export function renderWork() {
       a.addEventListener('blur', stop);
     }
     if (canHover) {
-      attachPeek(a, () => asset(p.image), { enabled: () => !list.classList.contains('grid') });
+      attachPeek(a, () => asset(p.image), { enabled: () => !isGrid() });
     }
     list.appendChild(li);
   });
 }
 
 function setView(v) {
-  list.classList.toggle('grid', v === 'grid');
+  groups.forEach((g) => g.list.classList.toggle('grid', v === 'grid'));
   peek.classList.remove('on');
   document
     .querySelectorAll('.view button')

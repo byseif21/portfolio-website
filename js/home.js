@@ -32,7 +32,10 @@ Promise.all(
   .then(([p, c, x, site]) => {
     state.layers = site.layers;
     applySite(site);
-    state.projects = p.projects.map((q) => ({ ...q, stack: [...new Set(q.techStack.map(norm))] }));
+    state.projects = p.projects.map((q) => ({
+      ...q,
+      stack: [...new Set([...q.techStack, ...(q.hardware?.techStack || [])].map(norm))],
+    }));
     state.projects.forEach((q) =>
       q.stack.forEach((t) => state.techs.set(t, (state.techs.get(t) || 0) + 1))
     );

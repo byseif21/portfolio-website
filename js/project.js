@@ -4,6 +4,7 @@ import { asset, esc, short } from './shared/text.js';
 import { getJson } from './shared/data.js';
 import { initTheme } from './shared/theme.js';
 import { initPlay } from './shared/play.js';
+import { inSide, projectUrl, sideOf } from './shared/sides.js';
 import { createLightbox } from './shared/lightbox.js';
 import { reveal } from './shared/reveal.js';
 import { label } from './shared/dates.js';
@@ -16,7 +17,8 @@ initTheme();
 initPlay();
 
 async function load() {
-  const id = Number(new URLSearchParams(location.search).get('id'));
+  const query = new URLSearchParams(location.search);
+  const id = Number(query.get('id'));
   try {
     const [data, site] = await Promise.all([
       getJson('/data/projects.json'),
@@ -24,9 +26,13 @@ async function load() {
     ]);
     renderSocials(site.socials);
     const projects = Array.isArray(data) ? data : data.projects;
-    const i = projects.findIndex((p) => p.id === id);
-    if (i === -1) return showMissing();
-    render(projects[i], projects[i - 1], projects[i + 1]);
+    const found = projects.find((p) => p.id === id);
+    if (!found) return showMissing();
+    const hard = found.section === 'Hardware' || query.get('side') === 'hardware';
+    const side = hard && inSide(found, 'hardware') ? 'hardware' : 'software';
+    const list = projects.filter((p) => inSide(p, side)).map((p) => sideOf(p, side));
+    const i = list.findIndex((p) => p.id === id);
+    render(list[i], list[i - 1], list[i + 1], side);
   } catch (e) {
     console.error('Could not load the project', e);
     showMissing('The project could not be loaded. Check your connection and try again.');
@@ -54,8 +60,8 @@ function period(p) {
   return !to || to === from ? from : `${from} – ${to}`;
 }
 
-function updateSeo(p) {
-  const url = `https://seifsoliman.me/project?id=${p.id}`;
+function updateSeo(p, side) {
+  const url = `https://seifsoliman.me${projectUrl(p, side)}`;
   const title = `${p.title} | Seif Soliman (byseif21)`;
   const desc = (p.description || p.longDescription || '').slice(0, 300);
   const image = /^https?:\/\//.test(p.image || '')
@@ -92,7 +98,7 @@ function updateSeo(p) {
   document.head.appendChild(ld);
 }
 
-function linkButtons(p) {
+function linkButtons(p, side) {
   const real = (u) => u && u !== '#' && !u.startsWith('javascript:');
   const demoHosts = ['github.io', 'netlify.app', 'vercel.app', 'herokuapp.com'];
   const out = [];
@@ -105,6 +111,13 @@ function linkButtons(p) {
   if (real(p.github)) {
     out.push(
       `<a class="ghost" href="${esc(p.github)}" target="_blank" rel="noopener noreferrer">Source on GitHub <span aria-hidden="true">&nearr;</span></a>`
+    );
+  }
+  if (p.section === 'Both') {
+    const other = side === 'hardware' ? 'software' : 'hardware';
+    const look = out.length ? 'ghost' : 'pill';
+    out.push(
+      `<a class="${look}" href="${projectUrl(p, other)}">See the ${other} <span aria-hidden="true">&rarr;</span></a>`
     );
   }
   return out.join('');
@@ -152,27 +165,27 @@ function renderBody(p) {
   $('tools-box').hidden = !p.techStack?.length;
 }
 
-function renderMore(prev, next) {
+function renderMore(prev, next, side) {
   const link = (p, label) =>
     p
-      ? `<a href="/project?id=${p.id}" class="${label === 'Previous' ? 'prev' : 'next'}"><span>${label}</span><strong>${esc(short(p))}</strong></a>`
+      ? `<a href="${projectUrl(p, side)}" class="${label === 'Previous' ? 'prev' : 'next'}"><span>${label}</span><strong>${esc(short(p))}</strong></a>`
       : '<span></span>';
   $('more').innerHTML = link(prev, 'Previous') + link(next, 'Next');
 }
 
-function setupViewer(shots, title) {
+function setupViewer(shots, title, word) {
   const box = $('shots');
   box.innerHTML = shots
     .map(
       (src, i) =>
-        `<button type="button" data-i="${i}" aria-label="Open screenshot ${i + 1} of ${shots.length}"><img src="${asset(src)}" alt="${esc(title)} screenshot ${i + 1}" loading="lazy" /></button>`
+        `<button type="button" data-i="${i}" aria-label="Open ${word} ${i + 1} of ${shots.length}"><img src="${asset(src)}" alt="${esc(title)} ${word} ${i + 1}" loading="lazy" /></button>`
     )
     .join('');
   $('shots-box').hidden = false;
 
   const viewer = createLightbox({
-    label: 'Screenshot',
-    items: shots.map((src, i) => ({ src, alt: `${title} screenshot ${i + 1}` })),
+    label: word === 'photo' ? 'Photo' : 'Screenshot',
+    items: shots.map((src, i) => ({ src, alt: `${title} ${word} ${i + 1}` })),
     from: (i) => box.children[i].firstElementChild,
   });
   box.addEventListener('click', (e) => {
@@ -181,19 +194,21 @@ function setupViewer(shots, title) {
   });
 }
 
-function render(p, before, after) {
-  updateSeo(p);
+function render(p, before, after, side) {
+  updateSeo(p, side);
   const [name, ...rest] = p.title.split(' - ');
   $('crumb').textContent = name;
   $('title').textContent = name;
   $('sub').textContent = rest.join(' - ') || p.type || '';
-  $('links').innerHTML = linkButtons(p);
+  $('links').innerHTML = linkButtons(p, side);
   renderMedia(p);
   renderFacts(p);
   renderBody(p);
   const shots = (p.screenshots || []).filter(Boolean);
-  if (shots.length) setupViewer(shots, name);
-  renderMore(before, after);
+  const word = side === 'hardware' ? 'photo' : 'screenshot';
+  if (word === 'photo') $('shots-title').textContent = 'Photos';
+  if (shots.length) setupViewer(shots, name, word);
+  renderMore(before, after, side);
   $('detail').hidden = false;
   reveal('.p-facts div, .p-about, .p-features, .p-tools h2, .p-tools li, .p-shots, .p-more a');
 }
