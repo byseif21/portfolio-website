@@ -1,7 +1,7 @@
 import { spot } from './spot.js';
 
 const REACTS = 'a, button, input, textarea, label, .part, .card';
-const PILLS = '.pill, .send, .mark';
+const PILLS = '.pill, .ghost, .send, .mark';
 
 export function initCursor() {
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;

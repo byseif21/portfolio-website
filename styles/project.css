@@ -63,11 +63,13 @@
   text-decoration: none;
   transition:
     background 0.2s,
+    border-color 0.2s,
     color 0.2s;
 }
 .p-links .ghost:hover {
-  background: var(--fg);
-  color: var(--bg);
+  background: var(--sig);
+  border-color: var(--sig);
+  color: var(--on-sig);
 }
 .p-links a:focus-visible,
 .p-more a:focus-visible,
