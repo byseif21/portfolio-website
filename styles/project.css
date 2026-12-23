@@ -1,4 +1,4 @@
-/* project page. builds on home.css for the tokens, header, footer and dialog. */
+/* project page. builds on home.css for the tokens, header, footer and photo viewer. */
 .crumb {
   padding-top: clamp(1.2rem, 2.4vw, 3rem);
   color: var(--mute);
@@ -201,25 +201,6 @@
   height: 100%;
   object-fit: cover;
   object-position: top;
-}
-
-.viewer-nav {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 0.8rem;
-}
-.viewer-nav button {
-  all: unset;
-  cursor: pointer;
-  font-weight: 700;
-  padding: 0.3rem 0.9rem;
-  border: 2px solid var(--fg);
-  border-radius: 99px;
-}
-.viewer-nav button:focus-visible,
-dialog .close:focus-visible {
-  outline: 3px solid var(--sig);
-  outline-offset: 3px;
 }
 
 /* ---------- Next and previous ---------- */

@@ -850,46 +850,143 @@ h2 {
   outline-offset: 3px;
 }
 
-dialog {
+/* ---------- Photo viewer ---------- */
+html:has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+  background: color-mix(in srgb, var(--bg) 8%, #0b0b0d);
+}
+.lightbox {
+  --bg: #111114;
+  --fg: #ecebe6;
+  --sig: #8d99ff;
+  --on-sig: #111114;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 1.2rem 5.5rem 3.6rem;
   border: 0;
-  padding: 1rem;
-  background: var(--bg);
+  overflow: hidden;
+  background: none;
   color: var(--fg);
-  width: min(94vw, 62rem);
-  max-height: 92vh;
-  border-radius: 0.5rem;
+  touch-action: pinch-zoom;
 }
-dialog::backdrop {
-  background: #000a;
+.lightbox::backdrop {
+  background: #0b0b0d;
+  opacity: 0.92;
+  transition: opacity 0.3s;
 }
-dialog .close {
-  all: unset;
-  cursor: pointer;
-  float: right;
-  font-weight: 700;
-  padding: 0.3rem 0.9rem;
+@starting-style {
+  .lightbox[open]::backdrop {
+    opacity: 0;
+  }
+}
+.lightbox.out::backdrop {
+  opacity: 0;
+}
+.lightbox figure {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+.lightbox img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 6px;
+  transform-origin: 0 0;
+  user-select: none;
+}
+.lightbox iframe {
+  width: min(100%, 62rem);
+  height: 100%;
+  border: 0;
+  background: #fff;
+}
+.lightbox [hidden] {
+  display: none;
+}
+.lightbox button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
   border: 2px solid var(--fg);
   border-radius: 99px;
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
 }
-dialog .cert-view {
-  clear: both;
-  padding-top: 0.8rem;
+.lightbox button:hover {
+  background: var(--sig);
+  border-color: var(--sig);
+  color: var(--on-sig);
 }
-dialog .cert-view img,
-dialog .cert-view iframe {
-  width: 100%;
-  max-height: 72vh;
-  object-fit: contain;
-  border: 0;
-  height: 72vh;
+.lightbox button:focus-visible,
+.lightbox a:focus-visible {
+  outline: 3px solid var(--sig);
+  outline-offset: 3px;
 }
-dialog .cert-view img {
-  height: auto;
+.lightbox svg {
+  width: 1.3rem;
 }
-dialog .orig {
-  display: inline-block;
-  margin-top: 0.8rem;
+.lb-close {
+  top: 1.2rem;
+  right: 1.2rem;
+}
+.lb-prev,
+.lb-next {
+  inset-block: 0;
+  margin-block: auto;
+}
+.lb-prev {
+  left: 1.2rem;
+}
+.lb-next {
+  right: 1.2rem;
+}
+.lightbox p {
+  position: absolute;
+  inset: auto 0 1.1rem;
+  display: flex;
+  justify-content: center;
+  gap: 1.4rem;
+  margin: 0;
   font-weight: 700;
+  pointer-events: none;
+}
+.lightbox p a {
+  color: inherit;
+  pointer-events: auto;
+}
+.lightbox button,
+.lightbox p {
+  transition: opacity 0.2s;
+}
+.lightbox.out button,
+.lightbox.out p {
+  opacity: 0;
+}
+@media (max-width: 700px) {
+  .lightbox {
+    padding: 5rem 0.8rem;
+  }
+  .lb-prev,
+  .lb-next {
+    inset-block: auto 1rem;
+    margin: 0;
+  }
+  .lightbox p {
+    bottom: 1.8rem;
+  }
 }
 
 /* ---------- Contact ---------- */

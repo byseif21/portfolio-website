@@ -4,6 +4,7 @@ import { asset, esc, short } from './shared/text.js';
 import { getJson } from './shared/data.js';
 import { initTheme } from './shared/theme.js';
 import { initPlay } from './shared/play.js';
+import { createLightbox } from './shared/lightbox.js';
 import { reveal } from './shared/reveal.js';
 import { label } from './shared/dates.js';
 import { norm } from './home/util.js';
@@ -169,29 +170,14 @@ function setupViewer(shots, title) {
     .join('');
   $('shots-box').hidden = false;
 
-  const viewer = $('viewer');
-  const img = $('viewer-img');
-  let i = 0;
-  const show = (n) => {
-    i = (n + shots.length) % shots.length;
-    img.src = asset(shots[i]);
-    img.alt = `${title} screenshot ${i + 1}`;
-  };
+  const viewer = createLightbox({
+    label: 'Screenshot',
+    items: shots.map((src, i) => ({ src, alt: `${title} screenshot ${i + 1}` })),
+    from: (i) => box.children[i].firstElementChild,
+  });
   box.addEventListener('click', (e) => {
     const b = e.target.closest('button');
-    if (!b) return;
-    show(Number(b.dataset.i));
-    viewer.showModal();
-  });
-  $('viewer-close').addEventListener('click', () => viewer.close());
-  $('viewer-prev').addEventListener('click', () => show(i - 1));
-  $('viewer-next').addEventListener('click', () => show(i + 1));
-  viewer.addEventListener('click', (e) => {
-    if (e.target === viewer) viewer.close();
-  });
-  viewer.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') show(i - 1);
-    if (e.key === 'ArrowRight') show(i + 1);
+    if (b) viewer.open(Number(b.dataset.i));
   });
 }
 
