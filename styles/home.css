@@ -489,6 +489,9 @@ h2 {
   color: var(--mute);
   min-height: 1.5em;
 }
+.clear[hidden] {
+  display: none;
+}
 .works {
   border-top: 2px solid var(--fg);
 }
