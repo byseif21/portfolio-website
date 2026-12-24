@@ -34,11 +34,11 @@
       ]
     },
     {
-      "period": "Oct 2024 – May 2025",
+      "period": "Nov 2024 – May 2025",
       "organization": "Digital Egypt Pioneers Initiative (DEPI)",
       "location": "Alexandria, Egypt",
       "role": "Software Engineer Intern",
-      "story": "DEPI was a .NET full-stack program, and from October 2024 to May 2025 I learned the stack first and then built with it. The project was Styleza, where I wrote most of the core features and guided a team of six. Moving it into Docker made our deployments a lot less error-prone, and I spent time tuning the APIs and the SQL to make it faster.",
+      "story": "DEPI was a .NET full-stack program, and from November 2024 to May 2025 I learned the stack first and then built with it. The project was Styleza, where I wrote most of the core features and guided a team of six. Moving it into Docker made our deployments a lot less error-prone, and I spent time tuning the APIs and the SQL to make it faster.",
       "projects": [
         {
           "title": "Full Stack .NET Web Application Development",
