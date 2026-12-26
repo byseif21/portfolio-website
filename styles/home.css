@@ -883,6 +883,49 @@ h2 {
   outline-offset: 3px;
 }
 
+/* ---------- Reviews ---------- */
+.reviews {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2.2rem, 3.5vw, 4.5rem) clamp(1.8rem, 3.5vw, 4.5rem);
+  margin-bottom: clamp(2rem, 3vw, 3.5rem);
+}
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 1.4rem;
+}
+.review:first-child {
+  grid-column: 1 / -1;
+  border-top: 2px solid var(--fg);
+  padding-top: clamp(1.4rem, 2.4vw, 3rem);
+}
+.review blockquote {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.review:first-child blockquote {
+  max-width: 34em;
+  font-size: clamp(1.4rem, 2.5vw, 3.4rem);
+  line-height: 1.25;
+  font-weight: 500;
+}
+.review .by {
+  margin-top: auto;
+}
+.review .by span {
+  display: block;
+  color: var(--mute);
+}
+.review .by a {
+  text-underline-offset: 0.3em;
+}
+.review .by a:hover {
+  color: var(--sig);
+}
+
 /* ---------- Photo viewer ---------- */
 html:has(dialog[open]) {
   overflow: hidden;
@@ -1284,7 +1327,8 @@ textarea:focus-visible {
   }
   .layer,
   .about-grid,
-  .contact-row {
+  .contact-row,
+  .reviews {
     grid-template-columns: 1fr;
   }
   .portrait {

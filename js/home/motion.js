@@ -81,7 +81,7 @@ export function initReveal() {
   const watch = (root = document) =>
     root
       .querySelectorAll(
-        '.head h2, .layer, .work, .xp details, .certs li, .about-grid, .contact-row, .hello'
+        '.head h2, .layer, .work, .xp details, .certs li, .review, .about-grid, .contact-row, .hello'
       )
       .forEach((el) => {
         if (el.dataset.rv) return;
